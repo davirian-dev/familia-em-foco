@@ -31,6 +31,95 @@
 button, a {
   user-select: none;
   -webkit-touch-callout: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:active, [role="button"]:active {
+  transform: scale(0.98);
+}
+
+/* Profitize Visual & Motion System — Family & Wellbeing */
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+  font-feature-settings: "ss01", "cv01";
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.25);
+  color: inherit;
+}
+
+.profitize-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.profitize-aurora::before,
+.profitize-aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.16;
+  animation: profitize-float 18s ease-in-out infinite alternate;
+}
+
+.profitize-aurora::before {
+  width: 44vw;
+  height: 44vw;
+  top: -12vw;
+  left: -8vw;
+  background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
+}
+
+.profitize-aurora::after {
+  width: 38vw;
+  height: 38vw;
+  bottom: -10vw;
+  right: -6vw;
+  background: radial-gradient(circle, #10b981 0%, rgba(245, 158, 11, 0.35) 55%, transparent 75%);
+  animation-delay: -9s;
+}
+
+@keyframes profitize-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, 4%, 0) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profitize-aurora::before,
+  .profitize-aurora::after {
+    animation: none;
+  }
+  button:active, [role="button"]:active {
+    transform: none;
+  }
+}
+
+.profitize-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.profitize-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(79, 70, 229, 0.12),
+    transparent 65%
+  );
+}
+
+.profitize-spotlight:hover::before {
+  opacity: 1;
 }
 
 @keyframes fadeIn {
