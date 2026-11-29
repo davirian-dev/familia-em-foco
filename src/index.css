@@ -130,3 +130,19 @@ h1, h2, h3, h4 {
 .animate-fade-in {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Niche Identity: Family & Wellbeing */
+.profitize-spotlight {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.profitize-spotlight:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -8px rgba(79, 70, 229, 0.14), 0 4px 12px -4px rgba(245, 158, 11, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profitize-spotlight:hover {
+    transform: none;
+  }
+}
