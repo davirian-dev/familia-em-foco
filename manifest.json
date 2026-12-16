@@ -2,7 +2,7 @@
   "name": "Família em Foco",
   "short_name": "FamíliaFoco",
   "description": "Gestão Familiar, Centro de Estudos, Finanças com Amortização e Compras Inteligentes",
-  "start_url": "./index.html",
+  "start_url": "/app",
   "display": "standalone",
   "background_color": "#090D16",
   "theme_color": "#4F46E5",
@@ -25,5 +25,6 @@
       "sizes": "180x180",
       "type": "image/png"
     }
-  ]
+  ],
+  "scope": "/"
 }

@@ -2,7 +2,7 @@
   "name": "Família em Foco - Gestão & Crescimento",
   "short_name": "FamíliaEmFoco",
   "description": "Aplicativo de desenvolvimento pessoal, metas, hábitos e marcos para toda a família",
-  "start_url": "/",
+  "start_url": "/app",
   "display": "standalone",
   "background_color": "#0F172A",
   "theme_color": "#4F46E5",
@@ -24,5 +24,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "/"
 }
