@@ -118,7 +118,7 @@ details p{color:var(--muted);margin-top:12px}
 footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 .foot{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}
 .foot a{font-weight:700;color:var(--navy2)}
-.sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:none}
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:none;transform:translateY(140%);transition:transform .3s ease}.sticky-cta.show{transform:none}
 .sticky-cta a{display:flex;justify-content:center;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;font-weight:900;font-size:1.12rem;padding:19px;border-radius:999px;box-shadow:0 16px 36px rgba(10,124,107,.42)}
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .4s ease,transform .4s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -140,7 +140,7 @@ footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 <p class="lead">O ecossistema definitivo de crescimento familiar: acompanhe a faculdade dos pais, a escola das crianças, finanças com amortização e compras inteligentes — tudo num lugar só.</p>
 <div class="hero-ctas">
 <a class="btn btn-main" href="/app">Começar grátis →</a>
-<a class="btn btn-ghost" href="https://github.com/davirian-dev/familia-em-foco/releases/download/v1.0.0/familia-em-foco.apk">📱 Baixar app Android</a>
+<a class="btn btn-ghost" href="/app">📱 Instalar app atualizado (PWA)</a>
 </div>
 <div class="chips"><span class="chip">✓ Cadastro grátis</span><span class="chip">📱 Celular • 💻 PC • Tablet</span><span class="chip">🔒 Dados neste aparelho</span></div>
 </div>
@@ -208,7 +208,7 @@ footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 
 <section style="padding-top:0"><div class="wrap">
 <div class="sec-head reveal"><span class="badge">❓ Perguntas frequentes</span><h2>Dúvidas de quem está chegando</h2></div>
-<details class="reveal"><summary>Preciso instalar alguma coisa?</summary><p>Não. No computador, é só abrir no navegador. No celular, você pode instalar o aplicativo (PWA) sem ocupar espaço na memória, O APK Android disponível é uma versão antiga (1.0.0); prefira o app web/PWA, que é o atualizado. Instalar APK fora da loja pede permissão do Android — só baixe do link oficial desta página.</p></details>
+<details class="reveal"><summary>Preciso instalar alguma coisa?</summary><p>Não. No computador, é só abrir no navegador. No celular, você pode instalar o aplicativo (PWA) sem ocupar espaço na memória, O APK Android antigo (1.0.0) saiu da vitrine: o app atualizado é o web/PWA, que instala em tela cheia pelo navegador e atualiza sozinho.</p></details>
 <details class="reveal"><summary>Meus dados ficam salvos e seguros?</summary><p>Os dados ficam salvos neste aparelho (conta local ou sem conta). Não há sincronização automática entre aparelhos: pra trocar de celular, exporte o backup no app e importe no aparelho novo. Guarde esse arquivo com cuidado — quem tiver ele lê os dados.</p></details>
 <details class="reveal"><summary>Serve pra quem estuda e tem filhos?</summary><p>Sim — ele foi feito exatamente pra isso: faculdade dos pais, escola das crianças, calendário de consultas e vacinas, finanças do casal e compras da casa no mesmo lugar.</p></details>
 <details class="reveal"><summary>O Premium está à venda?</summary><p>Ainda não. A venda está pausada até a ativação e a restauração em outro aparelho estarem provadas. A versão grátis segue completa neste aparelho, sem cobrança.</p></details>
@@ -237,5 +237,6 @@ els.forEach(function(e){io.observe(e)});})();
 window.dataLayer=window.dataLayer||[];dataLayer.push({event:'entrou',origem_site:'familia_em_foco',mundo:'tech'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;if(h.indexOf('utm_source=')>-1||/wa\.me|chat\.whatsapp\.com/.test(h)){dataLayer.push({event:'cta_click',origem_site:'familia_em_foco',mundo:'tech',cta_id:a.getAttribute('data-track')||(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),destino:h.split('?')[0]});}},true);
 </script>
+<script>addEventListener('scroll',function(){document.querySelector('.sticky-cta').classList.toggle('show',scrollY>620);},{passive:true});</script>
 </body>
 </html>
