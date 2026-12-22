@@ -1,5 +1,5 @@
-// Service Worker Oficial - Família em Foco v4.2
-const CACHE_NAME = 'familia-em-foco-v4.2';
+// Service Worker Oficial - Família em Foco v4.3
+const CACHE_NAME = 'familia-em-foco-v4.3';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -8,7 +8,11 @@ const ASSETS_TO_CACHE = [
   './icon-192.png',
   './icon-512.png',
   './favicon.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './app',
+  './app.html',
+  './vendor/tailwindcss.min.js',
+  './vendor/gsap.min.js'
 ];
 
 // Instalação: baixa os arquivos e ativa imediatamente
@@ -16,7 +20,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return Promise.allSettled(ASSETS_TO_CACHE.map(function(u){return cache.add(u);}));
     })
   );
 });

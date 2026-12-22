@@ -9,7 +9,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        app: 'app.html'
+        app: 'app.html',
+        privacidade: 'privacidade.html',
+        termos: 'termos.html'
       }
     }
   },
@@ -22,6 +24,7 @@ export default defineConfig({
       workbox: {
         // Fallback de navegação continua sendo o app, mas nunca a raiz
         // (landing) nem as páginas legais.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json}'],
         navigateFallback: 'app.html',
         navigateFallbackDenylist: [/^\/$/, /^\/(privacidade|termos)(\.html)?$/]
       },
@@ -38,17 +41,17 @@ export default defineConfig({
         orientation: 'portrait',
         icons: [
           {
-            src: 'pwa-192x192.png',
+            src: 'icon-192.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'icon-512.png',
             sizes: '512x512',
             type: 'image/png'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'
