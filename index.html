@@ -222,7 +222,7 @@ footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 
 <footer><div class="wrap foot">
 <span>🏡 <strong>Família em Foco</strong> • Gestão, Estudos &amp; Crescimento</span>
-<span><a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="https://wa.me/5571996815876">Suporte no WhatsApp</a></span>
+<span><a href="https://tech.davirian.live/?utm_source=familia_em_foco&utm_medium=cross_link&utm_campaign=ecossistema_tech" data-track="tech">Davi Rian Tech</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="https://wa.me/5571996815876">Suporte no WhatsApp</a></span>
 </div></footer>
 
 <div class="sticky-cta"><a href="/app">Começar grátis →</a></div>
@@ -231,6 +231,11 @@ footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
 els.forEach(function(e){io.observe(e)});})();
+</script>
+<!-- ecossistema: funil entrou -> cta_click (GTM/dataLayer existente) -->
+<script>
+window.dataLayer=window.dataLayer||[];dataLayer.push({event:'entrou',origem_site:'familia_em_foco',mundo:'tech'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;if(h.indexOf('utm_source=')>-1||/wa\.me|chat\.whatsapp\.com/.test(h)){dataLayer.push({event:'cta_click',origem_site:'familia_em_foco',mundo:'tech',cta_id:a.getAttribute('data-track')||(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),destino:h.split('?')[0]});}},true);
 </script>
 </body>
 </html>
