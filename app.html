@@ -217,6 +217,44 @@
     }
   }
   </script>
+
+<style id="familia-5abas-css">
+.pilar-card{border:1px solid #e2e8f0;border-top:4px solid var(--pilar);border-radius:16px;padding:14px 12px;background:#f8fafc;color:#0f172a;display:flex;flex-direction:column;gap:4px;min-height:118px}
+html.dark .pilar-card{background:#0f172a;border-color:#1e293b;border-top-color:var(--pilar);color:#f1f5f9}
+.pilar-card strong{font-size:13px;line-height:1.3}
+.pilar-card span:last-child{font-size:11.5px;line-height:1.45;color:#475569}
+html.dark .pilar-card span:last-child{color:#94a3b8}
+.pilar-icone{font-size:22px;line-height:1}
+.hub-head{margin:4px 0 2px}
+.hub-head h2{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#0f172a;margin:0}
+html.dark .hub-head h2{color:#f8fafc}
+.hub-head p{font-size:13px;color:#64748b;margin:4px 0 0;line-height:1.5}
+html.dark .hub-head p{color:#94a3b8}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:768px){.hub-grid{grid-template-columns:repeat(3,1fr)}}
+.hub-card{position:relative;text-align:left;border:1px solid #e2e8f0;border-radius:20px;padding:16px 14px;background:#fff;color:#0f172a;cursor:pointer;min-height:104px;display:flex;flex-direction:column;gap:4px;font:inherit;transition:border-color .15s,transform .15s}
+.hub-card:hover{border-color:#818cf8}
+.hub-card:active{transform:scale(.98)}
+html.dark .hub-card{background:#0f172a;border-color:#1e293b;color:#f1f5f9}
+.hub-card .hub-icone{font-size:24px;line-height:1}
+.hub-card strong{font-size:14px;line-height:1.3}
+.hub-card span:last-of-type{font-size:11.5px;line-height:1.45;color:#64748b}
+html.dark .hub-card span:last-of-type{color:#94a3b8}
+.hub-card:focus-visible,.hub-personalizar:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.hub-oculto{display:none!important}
+.hub-editando .hub-oculto{display:flex!important;opacity:.45}
+.hub-toggle{display:none;position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;border:1px solid #c7d2fe;color:#4338ca;background:#eef2ff;border-radius:999px;padding:4px 9px;cursor:pointer}
+html.dark .hub-toggle{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca}
+.hub-editando .hub-toggle{display:block}
+.hub-personalizar{border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;font-weight:800;font-size:12px;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:44px}
+html.dark .hub-personalizar{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca}
+#mobileNav5 button{min-height:52px;border-radius:14px}
+#mobileNav5 button.aba-ativa{color:#4f46e5;background:#eef2ff}
+html.dark #mobileNav5 button.aba-ativa{color:#a5b4fc;background:#1e1b4b}
+.sidebar-grupo{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#64748b;padding:12px 8px 4px;display:flex;align-items:center;gap:6px}
+html.dark .sidebar-grupo{color:#94a3b8}
+@media (prefers-reduced-motion:reduce){.hub-card{transition:none}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
 <style id="ff-skeleton-css">
@@ -429,8 +467,8 @@ document.addEventListener('DOMContentLoaded',function(){
         <button onclick="navigate('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left text-sm transition-all tab-active">
           <span class="text-base">📊</span>
           <div class="flex-1 min-w-0">
-            <div class="font-bold truncate">Visão Geral</div>
-            <div class="text-[11px] opacity-80 truncate">Resumo da família</div>
+            <div class="font-bold truncate">Hoje</div>
+            <div class="text-[11px] opacity-80 truncate">Visão geral e hábitos do dia</div>
           </div>
         </button>
 
@@ -439,7 +477,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button onclick="toggleSidebarAccordion('acc-health')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
             <span class="flex items-center space-x-2">
               <span class="text-emerald-500">💪</span>
-              <span>Saúde & Performance</span>
+              <span>Corpo</span>
             </span>
             <span id="arrow-acc-health" class="text-[10px] text-slate-400 transform transition-transform duration-200">▼</span>
           </button>
@@ -461,7 +499,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button onclick="toggleSidebarAccordion('acc-finance')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
             <span class="flex items-center space-x-2">
               <span class="text-amber-500">💰</span>
-              <span>Gestão & Finanças</span>
+              <span>Vida</span>
             </span>
             <span id="arrow-acc-finance" class="text-[10px] text-slate-400 transform transition-transform duration-200">▼</span>
           </button>
@@ -483,7 +521,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button onclick="toggleSidebarAccordion('acc-edu')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
             <span class="flex items-center space-x-2">
               <span class="text-indigo-500">📚</span>
-              <span>Educação & Foco</span>
+              <span>Mente</span>
             </span>
             <span id="arrow-acc-edu" class="text-[10px] text-slate-400 transform transition-transform duration-200">▼</span>
           </button>
@@ -508,7 +546,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button onclick="toggleSidebarAccordion('acc-family')" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
             <span class="flex items-center space-x-2">
               <span class="text-pink-500">👨‍👩‍👧‍👦</span>
-              <span>Família & Filhos</span>
+              <span>Família</span>
             </span>
             <span id="arrow-acc-family" class="text-[10px] text-slate-400 transform transition-transform duration-200">▼</span>
           </button>
@@ -588,6 +626,59 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
       </div>
 
+      <!-- ================= HUBS 5 ABAS (Hoje/Corpo/Mente/Vida/Família) ================= -->
+      <section id="tab-hub-corpo" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="💪 Corpo">
+        <div class="hub-head"><h2>💪 Corpo</h2><p>Treino, medidas e saúde da família num lugar só.</p></div>
+        <div class="hub-grid">
+        <button type="button" class="hub-card" data-hub-card="fitness" onclick="navigate('fitness')"><span class="hub-toggle" data-hub-toggle="fitness" role="button" tabindex="0" aria-label="Mostrar ou esconder Treino, Medidas & Fit">ocultar</span><span class="hub-icone" aria-hidden="true">🏋️</span><strong>Treino, Medidas & Fit</strong><span>Fichas, treino do dia e medidas</span></button>
+        <button type="button" class="hub-card" data-hub-card="members" onclick="navigate('members')"><span class="hub-toggle" data-hub-toggle="members" role="button" tabindex="0" aria-label="Mostrar ou esconder Membros & IMC">ocultar</span><span class="hub-icone" aria-hidden="true">📏</span><strong>Membros & IMC</strong><span>Peso, altura e IMC de cada um</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida-nutricao" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-nutricao" role="button" tabindex="0" aria-label="Mostrar ou esconder Nutrição">ocultar</span><span class="hub-icone" aria-hidden="true">🥗</span><strong>Nutrição</strong><span>Código de barras e macros na Minha Evolução</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida-passos" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-passos" role="button" tabindex="0" aria-label="Mostrar ou esconder Passos & relógio">ocultar</span><span class="hub-icone" aria-hidden="true">⌚</span><strong>Passos & relógio</strong><span>Saúde do celular na Minha Evolução</span></button>
+        </div>
+        <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
+      </section>
+
+      <section id="tab-hub-mente" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="🧠 Mente">
+        <div class="hub-head"><h2>🧠 Mente</h2><p>Estudos, foco e aprendizado.</p></div>
+        <div class="hub-grid">
+        <button type="button" class="hub-card" data-hub-card="studies" onclick="navigate('studies')"><span class="hub-toggle" data-hub-toggle="studies" role="button" tabindex="0" aria-label="Mostrar ou esconder Centro de Estudos">ocultar</span><span class="hub-icone" aria-hidden="true">🎓</span><strong>Centro de Estudos</strong><span>Faculdade, escola, notas e provas</span></button>
+        <button type="button" class="hub-card" data-hub-card="pomodoro" onclick="navigate('pomodoro')"><span class="hub-toggle" data-hub-toggle="pomodoro" role="button" tabindex="0" aria-label="Mostrar ou esconder Timer de Foco & Pomodoro">ocultar</span><span class="hub-icone" aria-hidden="true">⏱️</span><strong>Timer de Foco & Pomodoro</strong><span>Sessões de foco de 25 min</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida-livros" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-livros" role="button" tabindex="0" aria-label="Mostrar ou esconder Livros & podcasts">ocultar</span><span class="hub-icone" aria-hidden="true">📚</span><strong>Livros & podcasts</strong><span>Progresso de leitura na Minha Evolução</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida-notas" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-notas" role="button" tabindex="0" aria-label="Mostrar ou esconder Bloco de notas & Deus">ocultar</span><span class="hub-icone" aria-hidden="true">📝</span><strong>Bloco de notas & Deus</strong><span>Notas e registro de Deus na Minha Evolução</span></button>
+        </div>
+        <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
+      </section>
+
+      <section id="tab-hub-vida" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="🌱 Vida">
+        <div class="hub-head"><h2>🌱 Vida</h2><p>Dinheiro, compras, evolução e lazer.</p></div>
+        <div class="hub-grid">
+        <button type="button" class="hub-card" data-hub-card="finances" onclick="navigate('finances')"><span class="hub-toggle" data-hub-toggle="finances" role="button" tabindex="0" aria-label="Mostrar ou esconder Gestão Financeira">ocultar</span><span class="hub-icone" aria-hidden="true">💰</span><strong>Gestão Financeira</strong><span>Contas, dívidas e amortização (com PIN)</span></button>
+        <button type="button" class="hub-card" data-hub-card="shopping" onclick="navigate('shopping')"><span class="hub-toggle" data-hub-toggle="shopping" role="button" tabindex="0" aria-label="Mostrar ou esconder Lista de Compras">ocultar</span><span class="hub-icone" aria-hidden="true">🛒</span><strong>Lista de Compras</strong><span>Mercado & farmácia</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida" role="button" tabindex="0" aria-label="Mostrar ou esconder Minha Evolução (XP)">ocultar</span><span class="hub-icone" aria-hidden="true">🌱</span><strong>Minha Evolução (XP)</strong><span>Barrinhas, tarefas, sonhos e mídia</span></button>
+        <button type="button" class="hub-card" data-hub-card="trophies" onclick="navigate('trophies')"><span class="hub-toggle" data-hub-toggle="trophies" role="button" tabindex="0" aria-label="Mostrar ou esconder Troféus & Conquistas">ocultar</span><span class="hub-icone" aria-hidden="true">🏆</span><strong>Troféus & Conquistas</strong><span>Medalhas e vitórias</span></button>
+        <button type="button" class="hub-card" data-hub-card="rewards" onclick="navigate('rewards')"><span class="hub-toggle" data-hub-toggle="rewards" role="button" tabindex="0" aria-label="Mostrar ou esconder Loja de Recompensas">ocultar</span><span class="hub-icone" aria-hidden="true">🎁</span><strong>Loja de Recompensas</strong><span>Troca de moedas das crianças</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida-jogos" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-jogos" role="button" tabindex="0" aria-label="Mostrar ou esconder Jogos, filmes & séries">ocultar</span><span class="hub-icone" aria-hidden="true">🎮</span><strong>Jogos, filmes & séries</strong><span>Quero, jogando/assistindo e zerado/visto</span></button>
+        </div>
+        <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
+      </section>
+
+      <section id="tab-hub-familia" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="👨‍👩‍👧‍👦 Família">
+        <div class="hub-head"><h2>👨‍👩‍👧‍👦 Família</h2><p>Crianças, calendário e recados da casa.</p></div>
+        <div class="hub-grid">
+        <button type="button" class="hub-card" data-hub-card="calendar" onclick="navigate('calendar')"><span class="hub-toggle" data-hub-toggle="calendar" role="button" tabindex="0" aria-label="Mostrar ou esconder Calendário Familiar">ocultar</span><span class="hub-icone" aria-hidden="true">📅</span><strong>Calendário Familiar</strong><span>Consultas, vacinas e provas</span></button>
+        <button type="button" class="hub-card" data-hub-card="kids" onclick="navigate('kids')"><span class="hub-toggle" data-hub-toggle="kids" role="button" tabindex="0" aria-label="Mostrar ou esconder Missões das Crianças">ocultar</span><span class="hub-icone" aria-hidden="true">⭐</span><strong>Missões das Crianças</strong><span>Moedas & tarefas</span></button>
+        <button type="button" class="hub-card" data-hub-card="milestones" onclick="navigate('milestones')"><span class="hub-toggle" data-hub-toggle="milestones" role="button" tabindex="0" aria-label="Mostrar ou esconder Diário do Theo / Bebê">ocultar</span><span class="hub-icone" aria-hidden="true">👶</span><strong>Diário do Theo / Bebê</strong><span>Marcos e crescimento</span></button>
+        <button type="button" class="hub-card" data-hub-card="mural" onclick="navigate('mural')"><span class="hub-toggle" data-hub-toggle="mural" role="button" tabindex="0" aria-label="Mostrar ou esconder Mural de Afeto & Recados">ocultar</span><span class="hub-icone" aria-hidden="true">💌</span><strong>Mural de Afeto & Recados</strong><span>Recados da família</span></button>
+        <button type="button" class="hub-card" data-hub-card="members" onclick="navigate('members')"><span class="hub-toggle" data-hub-toggle="members" role="button" tabindex="0" aria-label="Mostrar ou esconder Membros da família">ocultar</span><span class="hub-icone" aria-hidden="true">👥</span><strong>Membros da família</strong><span>Quem faz parte da casa</span></button>
+        <button type="button" class="hub-card" data-hub-card="developer" onclick="navigate('developer')"><span class="hub-toggle" data-hub-toggle="developer" role="button" tabindex="0" aria-label="Mostrar ou esconder Apoio ao projeto">ocultar</span><span class="hub-icone" aria-hidden="true">💚</span><strong>Apoio ao projeto</strong><span>Doação opcional, sem cobrança</span></button>
+        </div>
+        <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
+      </section>
+
       <!-- ================= 1. DASHBOARD COM CAPA DO APLICATIVO ================= -->
       <section id="tab-dashboard" class="space-y-6 mobile-safe-bottom">
         
@@ -599,7 +690,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.6.1
+                  <span>✨</span> Família em Foco • Versão 2.7
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -774,18 +865,26 @@ document.addEventListener('DOMContentLoaded',function(){
               </span>
               <span class="text-[10px] text-indigo-500 font-mono font-semibold">Rotina Positiva</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative group aspect-[3/2] bg-slate-900 shadow-xs">
-                <img src="./assets/habito_leitura_familiar.webp" alt="Leitura em Família" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="pilaresHabitosGrid">
+              <div class="pilar-card" style="--pilar:#6366f1">
+                <span class="pilar-icone" aria-hidden="true">📚</span>
+                <strong>Leitura em Família</strong>
+                <span>30 min de leitura antes de dormir</span>
               </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative group aspect-[3/2] bg-slate-900 shadow-xs">
-                <img src="./assets/habito_alimentacao_saudavel.webp" alt="Alimentação Saudável" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="pilar-card" style="--pilar:#10b981">
+                <span class="pilar-icone" aria-hidden="true">🥗</span>
+                <strong>Alimentação Saudável</strong>
+                <span>Feira e refeições planejadas sem desperdício</span>
               </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative group aspect-[3/2] bg-slate-900 shadow-xs">
-                <img src="./assets/habito_organizacao_quarto.webp" alt="Organização do Quarto" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="pilar-card" style="--pilar:#f59e0b">
+                <span class="pilar-icone" aria-hidden="true">🧸</span>
+                <strong>Quarto Organizado</strong>
+                <span>Tarefas de casa viram missões com pontos</span>
               </div>
-              <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 relative group aspect-[3/2] bg-slate-900 shadow-xs">
-                <img src="./assets/habito_atividades_ao_ar_livre.webp" alt="Atividades ao Ar Livre" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <div class="pilar-card" style="--pilar:#0ea5e9">
+                <span class="pilar-icone" aria-hidden="true">🌳</span>
+                <strong>Ao Ar Livre</strong>
+                <span>Brincar, passear e se movimentar em família</span>
               </div>
             </div>
           </div>
@@ -1334,6 +1433,11 @@ text-decoration:none;padding:12px;margin:8px 0}
   }
 
   /* ---------- eventos ---------- */
+  document.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter'&&ev.key!==' ')return;
+    var t=ev.target.closest?ev.target.closest('[data-hub-toggle]'):null;
+    if(!t)return; ev.preventDefault(); t.click();
+  });
   document.addEventListener('click',function(ev){
     var root=el('guiasModulo'); if(!root||!root.contains(ev.target))return;
     var tabBtn=ev.target.closest('[data-g-tab]');
@@ -2756,7 +2860,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.6.1</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.7</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -2765,26 +2869,21 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- NAVEGAÇÃO INFERIOR MOBILE ERGONÔMICA (PADRÃO ANDROID / IOS) -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-1.5 px-2 shadow-lg" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
-    <button onclick="navigate('dashboard')" id="mNav-dashboard" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 transition">
-      <span class="text-xl">📊</span>
-      <span>Início</span>
+  <nav id="mobileNav5" aria-label="Navegação principal" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 flex items-center justify-around py-1.5 px-2 shadow-lg" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <button onclick="navigate('dashboard')" id="mNav-hoje" class="aba-ativa flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 transition" aria-label="Hoje">
+      <span class="text-xl" aria-hidden="true">🏠</span><span>Hoje</span>
     </button>
-    <button onclick="navigate('fitness')" id="mNav-fitness" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">
-      <span class="text-xl">🏋️</span>
-      <span>Fitness</span>
+    <button onclick="navigate('hub-corpo')" id="mNav-corpo" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 transition" aria-label="Corpo">
+      <span class="text-xl" aria-hidden="true">💪</span><span>Corpo</span>
     </button>
-    <button onclick="navigate('finances')" id="mNav-finances" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">
-      <span class="text-xl">💰</span>
-      <span>Finanças</span>
+    <button onclick="navigate('hub-mente')" id="mNav-mente" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 transition" aria-label="Mente">
+      <span class="text-xl" aria-hidden="true">🧠</span><span>Mente</span>
     </button>
-    <button onclick="navigate('habits-goals')" id="mNav-habits-goals" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">
-      <span class="text-xl">🎯</span>
-      <span>Hábitos</span>
+    <button onclick="navigate('hub-vida')" id="mNav-vida" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 transition" aria-label="Vida">
+      <span class="text-xl" aria-hidden="true">🌱</span><span>Vida</span>
     </button>
-    <button onclick="toggleMobileMoreMenu()" id="mNav-more" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 transition">
-      <span class="text-xl">☰</span>
-      <span>Mais</span>
+    <button onclick="navigate('hub-familia')" id="mNav-familia" class="flex-1 flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 transition" aria-label="Família">
+      <span class="text-xl" aria-hidden="true">👨‍👩‍👧‍👦</span><span>Família</span>
     </button>
   </nav>
 
@@ -5171,7 +5270,9 @@ text-decoration:none;padding:12px;margin:8px 0}
         return;
       }
 
-      const tabs = ['dashboard', 'studies', 'members', 'calendar', 'shopping', 'finances', 'pomodoro', 'mural', 'habits-goals', 'fitness', 'trophies', 'kids', 'milestones', 'rewards', 'developer', 'vida'];
+      const tabs = ['dashboard', 'studies', 'members', 'calendar', 'shopping', 'finances', 'pomodoro', 'mural', 'habits-goals', 'fitness', 'trophies', 'kids', 'milestones', 'rewards', 'developer', 'vida', 'hub-corpo', 'hub-mente', 'hub-vida', 'hub-familia'];
+      const grupo5 = {'dashboard':'hoje','habits-goals':'hoje','fitness':'corpo','members':'corpo','hub-corpo':'corpo','studies':'mente','pomodoro':'mente','hub-mente':'mente','finances':'vida','shopping':'vida','vida':'vida','trophies':'vida','rewards':'vida','hub-vida':'vida','calendar':'familia','kids':'familia','milestones':'familia','mural':'familia','developer':'familia','hub-familia':'familia'}[tabId];
+      ['hoje','corpo','mente','vida','familia'].forEach(g=>{const b=document.getElementById('mNav-'+g);if(b){b.classList.toggle('aba-ativa',g===grupo5);if(g===grupo5)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});
       tabs.forEach(t => {
         const sec = document.getElementById('tab-' + t);
         if (sec) sec.style.display = (t === tabId) ? 'block' : 'none';
@@ -9647,6 +9748,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             Relatório gerado pelo aplicativo Família em Foco PRO • Suporte: Davi Rian (linktr.ee/daviriann)
           </div>
         
+
 </body>
         </html>
       `);
@@ -11544,7 +11646,7 @@ Todos os recursos avançados estão disponíveis para você:
 button,a,input,select,textarea{touch-action:manipulation}
 </style>
 <script>
-/* Família em Foco v2.6.1 — lote auditoria completa 22/12/2026.
+/* Família em Foco v2.7 — lote auditoria completa 22/12/2026.
    Segurança/honestidade + Hoje da família + backup seguro + compartilhar + .ics.
    Sem venda: nada aqui ativa cobrança ou liberação. */
 (function(){
@@ -12436,5 +12538,78 @@ else setTimeout(init,600);
 })();
 </script>
 
+<script id="familia-5abas-js">
+(function(){
+  var CHAVE='ff_hub_cartoes_ocultos';
+  function ocultos(){try{var v=JSON.parse(localStorage.getItem(CHAVE)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+  function aplicar(){
+    var o=ocultos();
+    document.querySelectorAll('[data-hub-card]').forEach(function(c){
+      var id=c.getAttribute('data-hub-card')+'|'+(c.closest('section')?c.closest('section').id:'');
+      c.classList.toggle('hub-oculto',o.indexOf(id)>=0);
+      var t=c.querySelector('[data-hub-toggle]');
+      if(t)t.textContent=o.indexOf(id)>=0?'mostrar':'ocultar';
+    });
+  }
+  window.alternarPersonalizarHub=function(btn){
+    var sec=btn.closest('section'); if(!sec)return;
+    var editando=sec.classList.toggle('hub-editando');
+    btn.textContent=editando?'Pronto':'Personalizar cartões';
+  };
+  document.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter'&&ev.key!==' ')return;
+    var t=ev.target.closest?ev.target.closest('[data-hub-toggle]'):null;
+    if(!t)return; ev.preventDefault(); t.click();
+  });
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-hub-toggle]'):null;
+    if(!t)return;
+    ev.preventDefault(); ev.stopPropagation();
+    var card=t.closest('[data-hub-card]'); if(!card)return;
+    var id=card.getAttribute('data-hub-card')+'|'+(card.closest('section')?card.closest('section').id:'');
+    var o=ocultos(); var i=o.indexOf(id);
+    if(i>=0)o.splice(i,1); else o.push(id);
+    try{localStorage.setItem(CHAVE,JSON.stringify(o));}catch(e){}
+    aplicar();
+  },true);
+  // Sidebar desktop: reagrupa os itens existentes nas 5 abas, sem esconder função.
+  function reagruparSidebar(){
+    var mapa={'nav-dashboard':'hoje','nav-habits-goals':'hoje','nav-fitness':'corpo','nav-members':'corpo',
+      'nav-studies':'mente','nav-pomodoro':'mente','nav-finances':'vida','nav-shopping':'vida','nav-vida':'vida',
+      'nav-trophies':'vida','nav-rewards':'vida','nav-calendar':'familia','nav-kids':'familia',
+      'nav-milestones':'familia','nav-mural':'familia','nav-developer':'familia'};
+    var destinos={'hoje':'content-acc-health','corpo':'content-acc-health','mente':'content-acc-edu','vida':'content-acc-finance','familia':'content-acc-family'};
+    // Hoje: hábitos entra logo abaixo do botão Hoje (fora dos acordeões)
+    var hojeBtn=document.getElementById('nav-dashboard');
+    var habitos=document.getElementById('nav-habits-goals');
+    if(hojeBtn&&habitos&&habitos.parentNode!==hojeBtn.parentNode){
+      habitos.classList.add('mt-1');
+      hojeBtn.parentNode.insertBefore(habitos,hojeBtn.nextSibling);
+    }
+    Object.keys(mapa).forEach(function(id){
+      if(id==='nav-dashboard'||id==='nav-habits-goals')return;
+      var el=document.getElementById(id); var dest=document.getElementById(destinos[mapa[id]]);
+      if(el&&dest&&el.parentNode!==dest)dest.appendChild(el);
+    });
+    // Ordem dentro de cada grupo
+    var ordem={'content-acc-health':['nav-fitness','nav-members'],
+      'content-acc-edu':['nav-studies','nav-pomodoro'],
+      'content-acc-finance':['nav-finances','nav-shopping','nav-vida','nav-trophies','nav-rewards'],
+      'content-acc-family':['nav-calendar','nav-kids','nav-milestones','nav-mural','nav-developer']};
+    Object.keys(ordem).forEach(function(cid){
+      var c=document.getElementById(cid); if(!c)return;
+      ordem[cid].forEach(function(id){var el=document.getElementById(id);if(el)c.appendChild(el);});
+    });
+    // Ordem dos grupos igual às 5 abas: Hoje, Corpo, Mente, Vida, Família
+    var cont=document.getElementById('sidebarAccordionContainer');
+    var edu=document.getElementById('content-acc-edu'), fin=document.getElementById('content-acc-finance');
+    if(cont&&edu&&fin&&edu.parentNode&&fin.parentNode&&edu.parentNode!==fin.parentNode){
+      cont.insertBefore(edu.parentNode,fin.parentNode);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){aplicar();reagruparSidebar();});
+  else{aplicar();reagruparSidebar();}
+})();
+</script>
 </body>
 </html>

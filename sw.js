@@ -1,5 +1,5 @@
-// Service Worker Oficial - Família em Foco v4.5
-const CACHE_NAME = 'familia-em-foco-v4.5';
+// Service Worker Oficial - Família em Foco v4.6
+const CACHE_NAME = 'familia-em-foco-v4.6';
 
 const ASSETS_TO_CACHE = [
   './',
