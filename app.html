@@ -1800,6 +1800,7 @@
             <input id="vidaTaskWhen" type="datetime-local" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" title="Lembrete (opcional)">
             <button onclick="vidaAddTask()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
           </div>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “Treinar A/B/C às 11:30” (Força), “Estudar ADS 45 min” (Inteligência), “Ligar pro Guilherme” (Família), “Abordar 5 negócios do Pacote Local” (Dinheiro). Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           <div id="vidaTasks" class="space-y-2"></div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="vidaSeedDay()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Montar meu dia (cronograma)</button>
@@ -1813,7 +1814,8 @@
             <h4 class="font-black text-base">🙏 Deus — momento do dia</h4>
             <textarea id="vidaFaithText" rows="3" placeholder="Oração, leitura, gratidão e intenção de hoje..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
             <button onclick="vidaAddFaith()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl">Registrar (+10 XP Fé)</button>
-            <div id="vidaFaith" class="space-y-2 text-sm"></div>
+            <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “Gratidão pela saúde da família. Leitura curta. Intenção: paciência com os filhos hoje.” Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
+          <div id="vidaFaith" class="space-y-2 text-sm"></div>
           </div>
 
           <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
@@ -1825,7 +1827,8 @@
               </select>
               <button onclick="vidaAddBook()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
             </div>
-            <div id="vidaBooks" class="space-y-2"></div>
+            <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> livro que tu estás lendo com % de progresso, podcast de dev/negócio, curso da faculdade — concluir vale XP de Inteligência. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
+          <div id="vidaBooks" class="space-y-2"></div>
           </div>
         </div>
 
@@ -1834,6 +1837,7 @@
           <input id="vidaNoteTitle" type="text" placeholder="Título da nota" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
           <textarea id="vidaNoteText" rows="4" placeholder="Escreve aqui. Salva neste aparelho, sem sair daqui." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
           <button onclick="vidaAddNote()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm rounded-xl">Salvar nota</button>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> ideia que surgiu na rua, lista de compras da casa, frase que tu ouviste, roteiro de vídeo, sonho de compra com preço. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           <div id="vidaNotes" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
@@ -1849,8 +1853,309 @@
           </div>
           <input id="vidaProjNext" type="text" placeholder="Próximo passo (um só, concreto)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
           <button onclick="vidaSeedProjects()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Carregar meus projetos atuais</button>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “App de treino pra academia do bairro — próximo passo: conversar com o dono”, “Canal de freestyle — próximo passo: gravar 3 vídeos”. Ideia estacionada não se perde. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           <div id="vidaProjects" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+          <h4 class="font-black text-base">🎮 Jogos, filmes, séries &amp; vídeos</h4>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> jogo que falta zerar, filme pra ver com a Marina, série onde tu parou no episódio, vídeo do YouTube pra ver depois e anotar o que aprendeu. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
+          
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vidaMediaTitle" type="text" placeholder="Título do jogo/filme/série/vídeo" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+            <select id="vidaMediaKind" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+              <option value="Jogo">🎮 Jogo</option><option value="Filme">🎬 Filme</option><option value="Série">📺 Série</option><option value="Vídeo">▶️ Vídeo</option>
+            </select>
+            <select id="vidaMediaStatus" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+              <option value="Quero">📌 Quero</option><option value="Em andamento">▶️ Em andamento</option><option value="Concluído">✅ Concluído</option>
+            </select>
+            <button onclick="vidaAddMedia()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
+          </div>
+          <div id="vidaMedia" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+<!-- ===== VIDA COMPLETA: casal/permissões, treino+descanso, nutrição, calendário, sonhos, mídia, backup =====
+     Inserir dentro de <section id="tab-vida">, depois da área de jogos/filmes.
+     Dados locais, chave própria familia_vida2_v1. Compartilhamento desligado por padrão. -->
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+  <h4 class="font-black text-base">🚀 Começar em 1 minuto</h4>
+  <p class="text-sm text-slate-500">1) Monta teu dia. 2) Marca o que fez e ganha XP. 3) Convida quem tu quiseres e libera só o que tu escolheres. Exemplo em cada área: viu uma vez, já pegou a ideia.</p>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="vidaSeedDay&&vidaSeedDay()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Montar meu dia</button>
+    <button onclick="v2Font()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🔠 Fonte grande</button>
+    <button onclick="v2Essential()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🧭 Só o essencial</button>
+  </div>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+  <h4 class="font-black text-base">💑 Casal, família e amigos — tu decides o que cada um vê</h4>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> Marina vê metas e sonhos; teus pais veem aniversários; Juan vê projetos. Bloco de notas só se tu liberares. Desligado por padrão, revogável a qualquer hora. PIN e localização nunca.</p>
+  <div class="flex flex-col sm:flex-row gap-2">
+    <input id="v2PersonName" type="text" placeholder="Nome (ex.: Marina, Juan, Mãe)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <select id="v2PersonRel" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+      <option>Esposa/marido</option><option>Pai/mãe</option><option>Filho(a)</option><option>Amigo(a)</option><option>Comunidade</option>
+    </select>
+    <button onclick="v2AddPerson()" class="px-4 py-2.5 bg-pink-600 text-white font-bold text-sm rounded-xl">Convidar</button>
+  </div>
+  <div id="v2People" class="space-y-2"></div>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="v2ExportShare()" class="px-3 py-2 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-800 text-pink-700 dark:text-pink-300 text-xs font-bold">Exportar resumo liberado</button>
+    <label class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Importar resumo recebido<input id="v2ShareFile" type="file" accept=".json" class="hidden" onchange="v2ImportShare(this)"></label>
+    <button onclick="v2RevokeAll()" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold">Revogar tudo</button>
+  </div>
+  <div id="v2Shared" class="text-sm"></div>
+  <p class="text-[11px] text-slate-400">Hoje a troca é por arquivo de resumo (só categorias liberadas). Conta conectada com convite/aceite é a próxima etapa, testada com 2 contas antes de ligar.</p>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 v2-advanced">
+  <h4 class="font-black text-base">🏋️ Treino, descanso muscular e freestyle</h4>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> treinou tríceps hoje, amanhã ele aparece “recuperando” e o app não monta tríceps de novo. Grupo descansado 48h+ volta pra “pronto”.</p>
+  <div id="v2Muscles" class="flex flex-wrap gap-1.5"></div>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="v2Workout('A')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Concluir Treino A</button>
+    <button onclick="v2Workout('B')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Concluir Treino B</button>
+    <button onclick="v2Workout('C')" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Concluir Treino C</button>
+    <button onclick="v2Workout('Freestyle')" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Concluir Freestyle</button>
+    <button onclick="v2Workout('Corrida')" class="px-3 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Concluir Corrida leve</button>
+  </div>
+  <div id="v2Exercises" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"></div>
+  <h5 class="font-black text-sm pt-1">⚽ Manobras de freestyle — toca pra avançar o estado</h5>
+  <div id="v2Tricks" class="flex flex-wrap gap-1.5"></div>
+  <div id="v2WorkoutLog" class="text-xs text-slate-500"></div>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 v2-advanced">
+  <h4 class="font-black text-base">🥗 Nutrição — comida, água e peso</h4>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> digita o código de barras do alimento e o app busca calorias/proteína; comida caseira entra manual. Meta inicial editável: 3.000 kcal e 160g de proteína.</p>
+  <div id="v2FoodToday" class="text-sm font-bold"></div>
+  <div class="flex flex-col sm:flex-row gap-2">
+    <input id="v2Barcode" type="text" inputmode="numeric" placeholder="Código de barras (EAN)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <button onclick="v2LookupBarcode()" class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl">Buscar alimento</button>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+    <input id="v2FoodName" type="text" placeholder="Alimento" class="col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2FoodKcal" type="number" placeholder="kcal" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2FoodProt" type="number" placeholder="proteína g" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <button onclick="v2AddFood()" class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl">Adicionar</button>
+  </div>
+  <div class="flex flex-wrap items-center gap-2 text-sm">
+    <button onclick="v2Water(250)" class="px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-xs font-bold">💧 +250 ml de água</button>
+    <span id="v2WaterToday" class="font-bold"></span>
+    <input id="v2Weight" type="number" step="0.1" placeholder="Peso kg" class="w-28 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <button onclick="v2AddWeight()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Registrar peso</button>
+    <span id="v2WeightInfo" class="text-xs text-slate-500"></span>
+  </div>
+  <div id="v2Foods" class="space-y-1.5 text-sm"></div>
+  <p class="text-[11px] text-slate-400">Base de código de barras: Open Food Facts (colaborativa, pode faltar produto brasileiro — confere no rótulo e corrige). Orientação geral, não prescrição: nutricionista quando der.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 v2-advanced">
+  <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+    <h4 class="font-black text-base">🗓️ Calendário da família e resenha</h4>
+    <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> aniversário do Saul, consulta do Theo, resenha com Juan e Guilherme — cada pessoa com sua cor.</p>
+    <div class="flex flex-col gap-2">
+      <input id="v2EventTitle" type="text" placeholder="Evento (ex.: Aniversário do Saul)" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+      <div class="flex gap-2">
+        <input id="v2EventDate" type="date" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+        <select id="v2EventKind" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+          <option>Aniversário</option><option>Consulta</option><option>Resenha</option><option>Família</option><option>Trabalho</option>
+        </select>
+        <button onclick="v2AddEvent()" class="px-4 py-2.5 bg-indigo-600 text-white font-bold text-sm rounded-xl">Adicionar</button>
+      </div>
+    </div>
+    <div id="v2Events" class="space-y-1.5 text-sm"></div>
+  </div>
+  <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+    <h4 class="font-black text-base">🛒 Lista de compras e tarefas da casa</h4>
+    <div class="flex gap-2">
+      <input id="v2ShopItem" type="text" placeholder="Ex.: ovos, frango, arroz" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+      <button onclick="v2AddShop()" class="px-4 py-2.5 bg-indigo-600 text-white font-bold text-sm rounded-xl">Adicionar</button>
+    </div>
+    <div id="v2Shopping" class="space-y-1.5 text-sm"></div>
+  </div>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 v2-advanced">
+  <h4 class="font-black text-base">🌠 Sonhos e compras — agora, depois e sonho grande</h4>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> “Relógio — R$ 400 — 2 meses” vira guardar R$ 200/mês. Sem preço e prazo é desejo, não meta. Compra não essencial espera 7 dias.</p>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+    <input id="v2DreamName" type="text" placeholder="Sonho/compra" class="col-span-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2DreamPrice" type="number" placeholder="Preço R$" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2DreamMonths" type="number" placeholder="Meses" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <select id="v2DreamBox" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+      <option>Agora</option><option>Depois</option><option>Sonho grande</option>
+    </select>
+  </div>
+  <button onclick="v2AddDream()" class="px-4 py-2.5 bg-amber-500 text-white font-bold text-sm rounded-xl">Adicionar sonho</button>
+  <div id="v2Dreams" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 v2-advanced">
+  <h4 class="font-black text-base">🎬 Mídia com capa e retrospectiva</h4>
+  <div class="flex flex-col sm:flex-row gap-2">
+    <input id="v2CoverTitle" type="text" placeholder="Título" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2CoverUrl" type="url" placeholder="URL da capa (opcional)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <button onclick="v2AddCover()" class="px-4 py-2.5 bg-slate-800 text-white font-bold text-sm rounded-xl">Adicionar</button>
+  </div>
+  <div id="v2Covers" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  <p id="v2Retro" class="text-xs text-slate-500"></p>
+</div>
+
+<div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+  <h4 class="font-black text-base">💾 Backup, privacidade e acessibilidade</h4>
+  <p class="text-sm text-slate-500">Teus dados ficam neste aparelho. Exporta o backup e guarda onde tu quiseres; importa pra restaurar. Apagar tudo aqui apaga só este módulo.</p>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="v2ExportBackup()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Exportar backup</button>
+    <label class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Importar backup<input type="file" accept=".json" class="hidden" onchange="v2ImportBackup(this)"></label>
+    <button onclick="v2Erase()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Apagar dados deste módulo</button>
+  </div>
+</div>
+
+<script>
+/* ===== Vida Completa ===== */
+(function(){
+  var KEY='familia_vida2_v1';
+  var CATS=['metas','sonhos','cronograma','notas','habitos','treino','saude','financas','projetos','aniversarios'];
+  var MUSCLES=['Peito','Costas','Perna','Glúteo','Ombro','Bíceps','Tríceps','Core','Panturrilha'];
+  var WORKOUTS={
+    A:{groups:['Perna','Peito','Costas','Glúteo','Panturrilha','Core'],ex:['Agachamento com mochila 3x8-12','Flexão 3x8-15','Remada unilateral 3x10','Ponte de glúteo 3x12','Panturrilha no degrau 3x15','Prancha 3x30-45s']},
+    B:{groups:['Perna','Tríceps','Costas','Glúteo','Ombro','Core'],ex:['Afundo reverso 3x8','Flexão fechada 3x8-12','Remada curvada 3x10','Terra romeno com mochila 3x10','Elevação lateral com garrafas 3x12','Dead bug 3x8']},
+    C:{groups:['Perna','Peito','Costas','Glúteo','Core'],ex:['Agachamento com pausa 3x8','Flexão com pausa 3x8','Remada unilateral 3x10','Subida no degrau 3x8','Ponte unilateral 3x10','Prancha lateral 3x30s']},
+    Freestyle:{groups:['Perna','Core','Panturrilha'],ex:['Embaixadinhas 8 min','Truque da semana 12 min','Combo final filmando 1 tentativa']},
+    Corrida:{groups:['Perna','Panturrilha'],ex:['Corrida leve 20-30 min em ritmo de conversa']}
+  };
+  var TRICKS=['20 embaixadinhas alternando','Levantada com a sola','Footstall 3s','50 embaixadinhas','Volta ao mundo (ATW)','Neck stall','Crossover','Combo completo'];
+  var TRICK_STATES=['Não iniciado','Conhecendo','Praticando','Quase lá','Aprendida','Dominando','Ensinando'];
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.people)return d;}catch(e){}
+    return {people:[],workouts:[],tricks:{},foods:[],water:{},weights:[],events:[],shopping:[],dreams:[],covers:[],shared:null,goals:{kcal:3000,prot:160}};}
+  var S=load();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function el(i){return document.getElementById(i);}
+  function download(name,obj){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+
+  function muscleState(g){
+    var last=0;S.workouts.forEach(function(w){if(w.groups.indexOf(g)>=0)last=Math.max(last,w.ts);});
+    if(!last)return['Esquecido','bg-rose-100 text-rose-700'];
+    var h=(Date.now()-last)/36e5;
+    if(h<48)return['Recuperando '+Math.round(48-h)+'h','bg-amber-100 text-amber-700'];
+    if(h>24*7)return['Esquecido','bg-rose-100 text-rose-700'];
+    return['Pronto','bg-emerald-100 text-emerald-700'];
+  }
+  function render(){
+    if(!el('v2People'))return;
+    el('v2People').innerHTML=S.people.length?S.people.map(function(p){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-center gap-2"><p class="flex-1 text-sm font-black">'+esc(p.name)+' <span class="text-[11px] font-bold text-slate-400">'+esc(p.rel)+'</span></p>'+
+      '<button onclick="v2DelPerson(\''+p.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-1" aria-label="Remover pessoa">✕</button></div>'+
+      '<div class="flex flex-wrap gap-1.5 mt-2">'+CATS.map(function(c){
+        var on=p.perms&&p.perms[c];
+        return '<button onclick="v2TogglePerm(\''+p.id+'\',\''+c+'\')" class="px-2 py-1 rounded-full text-[11px] font-bold '+(on?'bg-pink-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-500')+'">'+(on?'✓ ':'')+c+'</button>';
+      }).join('')+'</div></div>';
+    }).join(''):'<p class="text-sm text-slate-400">Ninguém convidado ainda. Começa pela Marina.</p>';
+    el('v2Shared').innerHTML=S.shared?'<div class="p-3 rounded-2xl bg-pink-50 dark:bg-pink-950/30 border border-pink-100 dark:border-pink-900/50"><b>Resumo recebido</b> de '+esc(S.shared.from||'alguém')+' em '+esc(S.shared.date||'')+': '+esc(Object.keys(S.shared.data||{}).join(', ')||'nada liberado')+'</div>':'';
+    el('v2Muscles').innerHTML=MUSCLES.map(function(g){var st=muscleState(g);
+      return '<span class="px-2.5 py-1 rounded-full text-[11px] font-black '+st[1]+'">'+g+': '+st[0]+'</span>';}).join('');
+    el('v2Exercises').innerHTML=Object.keys(WORKOUTS).map(function(k){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><p class="font-black text-sm">Treino '+k+'</p>'+
+      WORKOUTS[k].ex.map(function(e){var q=encodeURIComponent('como fazer '+e.replace(/[0-9x\-smin]+$/,''));
+        return '<p class="text-xs mt-1">'+esc(e)+' · <a class="text-emerald-600 font-bold" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">ver execução ▶</a></p>';}).join('')+'</div>';
+    }).join('');
+    el('v2Tricks').innerHTML=TRICKS.map(function(t){var st=S.tricks[t]||0;
+      return '<button onclick="v2Trick(\''+esc(t)+'\')" class="px-2.5 py-1.5 rounded-full text-[11px] font-black '+(st>=4?'bg-emerald-600 text-white':st>0?'bg-amber-100 text-amber-700':'bg-slate-100 dark:bg-slate-800 text-slate-500')+'">'+esc(t)+' · '+TRICK_STATES[st]+'</button>';}).join('');
+    el('v2WorkoutLog').textContent=S.workouts.length?'Últimos treinos: '+S.workouts.slice(0,5).map(function(w){return w.type+' '+w.date;}).join(' · '):'Nenhum treino registrado ainda.';
+    var td=today(),foods=S.foods.filter(function(f){return f.date===td;});
+    var kcal=foods.reduce(function(a,f){return a+(+f.kcal||0);},0),prot=foods.reduce(function(a,f){return a+(+f.prot||0);},0);
+    el('v2FoodToday').textContent='Hoje: '+kcal+' / '+S.goals.kcal+' kcal · '+prot+' / '+S.goals.prot+'g proteína'+(kcal<S.goals.kcal?' · faltam '+(S.goals.kcal-kcal)+' kcal pra meta':' · meta de caloria batida ✅');
+    el('v2Foods').innerHTML=foods.map(function(f){return '<p>'+esc(f.name)+' — '+f.kcal+' kcal · '+f.prot+'g proteína</p>';}).join('')||'<p class="text-slate-400">Nada registrado hoje ainda.</p>';
+    el('v2WaterToday').textContent='💧 '+(S.water[td]||0)+' ml hoje (meta 2.600–3.500)';
+    var w=S.weights.slice(-2);
+    el('v2WeightInfo').textContent=w.length?('Último peso: '+w[w.length-1].kg+' kg'+(w.length>1?' · variação '+(w[1].kg-w[0].kg).toFixed(1)+' kg':'')):'Pesa 1x por semana, mesmo horário.';
+    var ev=S.events.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+    el('v2Events').innerHTML=ev.length?ev.map(function(e){return '<p><b>'+esc(e.date)+'</b> · '+esc(e.kind)+' · '+esc(e.title)+' <button onclick="v2Del(\'events\',\''+e.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold">✕</button></p>';}).join(''):'<p class="text-slate-400">Nenhum evento ainda.</p>';
+    el('v2Shopping').innerHTML=S.shopping.length?S.shopping.map(function(i){return '<label class="flex items-center gap-2"><input type="checkbox" '+(i.done?'checked':'')+' onchange="v2ShopToggle(\''+i.id+'\')" class="w-5 h-5"><span class="'+(i.done?'line-through opacity-50':'')+'">'+esc(i.item)+'</span></label>';}).join(''):'<p class="text-slate-400">Lista vazia.</p>';
+    el('v2Dreams').innerHTML=S.dreams.length?S.dreams.map(function(d){
+      var per=d.months>0?Math.ceil((d.price-d.saved)/d.months):d.price,pct=d.price>0?Math.min(100,Math.round(d.saved/d.price*100)):0;
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><p class="text-sm font-black">'+esc(d.box)+' · '+esc(d.name)+'</p>'+
+      '<p class="text-xs text-slate-500">R$ '+d.saved+' de R$ '+d.price+' ('+pct+'%) · guardar R$ '+per+'/mês por '+d.months+' meses</p>'+
+      '<div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden"><div class="h-full bg-amber-500" style="width:'+pct+'%"></div></div>'+
+      '<button onclick="v2DreamSave(\''+d.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-amber-500 text-white text-[11px] font-bold">Guardei R$ 50</button> '+
+      '<button onclick="v2Del(\'dreams\',\''+d.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">Apagar</button></div>';
+    }).join(''):'<p class="text-sm text-slate-400">Nenhum sonho ainda. Lista com a Marina: agora, depois e sonho grande.</p>';
+    el('v2Covers').innerHTML=S.covers.map(function(c){
+      return '<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">'+(c.url?'<img src="'+esc(c.url)+'" alt="Capa de '+esc(c.title)+'" class="w-full h-28 object-cover" loading="lazy">':'<div class="w-full h-28 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl">🎬</div>')+
+      '<p class="text-xs font-black p-2">'+esc(c.title)+'</p></div>';}).join('');
+    el('v2Retro').textContent='Retrospectiva: '+S.covers.length+' mídias com capa · '+S.workouts.length+' treinos registrados · '+Object.keys(S.tricks).filter(function(t){return S.tricks[t]>=4;}).length+' manobras aprendidas.';
+  }
+  window.v2Font=function(){document.documentElement.style.fontSize=document.documentElement.style.fontSize==='20px'?'':'20px';};
+  window.v2Essential=function(){document.querySelectorAll('.v2-advanced').forEach(function(n){n.style.display=n.style.display==='none'?'':'none';});};
+  window.v2AddPerson=function(){var n=el('v2PersonName').value.trim();if(!n)return;
+    S.people.unshift({id:id(),name:n,rel:el('v2PersonRel').value,perms:{}});el('v2PersonName').value='';save();render();};
+  window.v2DelPerson=function(pid){S.people=S.people.filter(function(p){return p.id!==pid;});save();render();};
+  window.v2TogglePerm=function(pid,c){var p=S.people.filter(function(x){return x.id===pid;})[0];if(!p)return;p.perms=p.perms||{};p.perms[c]=!p.perms[c];save();render();};
+  window.v2RevokeAll=function(){S.people.forEach(function(p){p.perms={};});save();render();alert('Tudo revogado. Ninguém vê nada até tu liberares de novo.');};
+  window.v2ExportShare=function(){
+    var vida={};try{vida=JSON.parse(localStorage.getItem('familia_vida_v1')||'{}');}catch(e){}
+    var allowed={};S.people.forEach(function(p){Object.keys(p.perms||{}).forEach(function(c){if(p.perms[c])allowed[c]=1;});});
+    var data={};
+    if(allowed.metas||allowed.cronograma)data.tarefas=(vida.tasks||[]).map(function(t){return t.title;});
+    if(allowed.notas)data.notas=(vida.notes||[]).map(function(n){return n.title;});
+    if(allowed.projetos)data.projetos=(vida.projects||[]).map(function(p){return p.name+' — '+p.status;});
+    if(allowed.sonhos)data.sonhos=S.dreams.map(function(d){return d.box+': '+d.name;});
+    if(allowed.aniversarios)data.eventos=S.events.map(function(e){return e.date+' '+e.title;});
+    if(allowed.treino)data.treinos=S.workouts.slice(0,10).map(function(w){return w.type+' '+w.date;});
+    download('resumo-familia-liberado.json',{from:'Família em Foco',date:today(),data:data});
+  };
+  window.v2ImportShare=function(input){var f=input.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{S.shared=JSON.parse(r.result);save();render();}catch(e){alert('Arquivo inválido.');}};r.readAsText(f);};
+  window.v2Workout=function(type){var w=WORKOUTS[type];if(!w)return;
+    S.workouts.unshift({id:id(),type:type,groups:w.groups,date:today(),ts:Date.now()});save();render();
+    alert('Treino '+type+' registrado 💪 Grupos entram em recuperação por 48h.');};
+  window.v2Trick=function(t){S.tricks[t]=Math.min(TRICK_STATES.length-1,(S.tricks[t]||0)+1);save();render();};
+  window.v2LookupBarcode=function(){var code=el('v2Barcode').value.trim();if(!code)return;
+    fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,nutriments')
+    .then(function(r){return r.json();}).then(function(j){
+      if(j.status!==1||!j.product){alert('Produto não achado na base. Registra manual pelo rótulo.');return;}
+      var n=j.product.nutriments||{};
+      el('v2FoodName').value=j.product.product_name||'Alimento '+code;
+      el('v2FoodKcal').value=Math.round(n['energy-kcal_100g']||0);
+      el('v2FoodProt').value=Math.round(n.proteins_100g||0);
+      alert('Achado (valores por 100g). Ajusta pra porção que tu comeste e adiciona.');
+    }).catch(function(){alert('Sem conexão ou base fora do ar. Registra manual.');});};
+  window.v2AddFood=function(){var n=el('v2FoodName').value.trim();if(!n)return;
+    S.foods.unshift({id:id(),date:today(),name:n,kcal:+el('v2FoodKcal').value||0,prot:+el('v2FoodProt').value||0});
+    el('v2FoodName').value='';el('v2FoodKcal').value='';el('v2FoodProt').value='';save();render();};
+  window.v2Water=function(ml){var td=today();S.water[td]=(S.water[td]||0)+ml;save();render();};
+  window.v2AddWeight=function(){var kg=parseFloat(el('v2Weight').value);if(!kg)return;
+    S.weights.push({date:today(),kg:kg});el('v2Weight').value='';save();render();};
+  window.v2AddEvent=function(){var t=el('v2EventTitle').value.trim(),d=el('v2EventDate').value;if(!t||!d)return;
+    S.events.push({id:id(),title:t,date:d,kind:el('v2EventKind').value});el('v2EventTitle').value='';save();render();};
+  window.v2AddShop=function(){var i=el('v2ShopItem').value.trim();if(!i)return;
+    S.shopping.push({id:id(),item:i,done:false});el('v2ShopItem').value='';save();render();};
+  window.v2ShopToggle=function(iid){var i=S.shopping.filter(function(x){return x.id===iid;})[0];if(i)i.done=!i.done;save();render();};
+  window.v2AddDream=function(){var n=el('v2DreamName').value.trim();if(!n)return;
+    S.dreams.unshift({id:id(),name:n,price:+el('v2DreamPrice').value||0,months:+el('v2DreamMonths').value||1,box:el('v2DreamBox').value,saved:0});
+    el('v2DreamName').value='';el('v2DreamPrice').value='';el('v2DreamMonths').value='';save();render();};
+  window.v2DreamSave=function(did){var d=S.dreams.filter(function(x){return x.id===did;})[0];if(d)d.saved=Math.min(d.price,d.saved+50);save();render();};
+  window.v2AddCover=function(){var t=el('v2CoverTitle').value.trim();if(!t)return;
+    S.covers.unshift({id:id(),title:t,url:el('v2CoverUrl').value.trim()});el('v2CoverTitle').value='';el('v2CoverUrl').value='';save();render();};
+  window.v2Del=function(kind,iid){S[kind]=S[kind].filter(function(x){return x.id!==iid;});save();render();};
+  window.v2ExportBackup=function(){var vida=null;try{vida=JSON.parse(localStorage.getItem('familia_vida_v1')||'null');}catch(e){}
+    download('backup-familia-em-foco.json',{exportedAt:new Date().toISOString(),vida:vida,vida2:S});};
+  window.v2ImportBackup=function(input){var f=input.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var j=JSON.parse(r.result);
+      if(j.vida2){S=j.vida2;save();}
+      if(j.vida)localStorage.setItem('familia_vida_v1',JSON.stringify(j.vida));
+      render();if(window.vidaRender)vidaRender();alert('Backup restaurado ✅');
+    }catch(e){alert('Arquivo inválido.');}};r.readAsText(f);};
+  window.v2Erase=function(){if(!confirm('Apagar os dados deste módulo neste aparelho?'))return;
+    localStorage.removeItem(KEY);S=load();render();};
+  document.addEventListener('DOMContentLoaded',render);
+  if(document.readyState!=='loading')render();
+  window.v2Render=render;
+})();
+</script>
+
       </section>
 
       <!-- RODAPÉ INSTITUCIONAL & CONFORMIDADE LGPD -->
@@ -8750,7 +9055,46 @@
           <div class="footer">
             Relatório gerado pelo aplicativo Família em Foco PRO • Suporte: Davi Rian (linktr.ee/daviriann)
           </div>
-        </body>
+        
+<!-- ===== FALTAS: onboarding, push, conta/recuperacao, capa automatica, retrospectiva, convite casal ===== -->
+<script>
+(function(){
+ var KEY='familia_vida3_v1';
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+ var S=Object.assign({onboarded:false,name:'',goal:'',push:false,invites:[]},load());
+ function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function card(){
+  var host=document.getElementById('tab-vida'); if(!host||document.getElementById('v3Card'))return;
+  var d=document.createElement('div'); d.id='v3Card';
+  d.className='p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4';
+  d.innerHTML=
+  '<h4 class="font-black text-base">✨ Começar, conectar e recuperar</h4>'+
+  '<p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> em 1 minuto tu dizes teu nome e objetivo, montas o dia, ativares lembretes e guardas teu kit de recuperação. Casal/família entra por convite e só vê o que tu liberares.</p>'+
+  '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><input id="v3Name" placeholder="Teu nome" value="'+esc(S.name)+'" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><select id="v3Goal" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><option>Saúde e treino</option><option>Família presente</option><option>Dinheiro e projetos</option><option>Estudo e intelecto</option><option>Fé e hábitos</option></select><button onclick="v3Onboard()" class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl">Começar em 1 minuto</button></div>'+
+  '<div class="flex flex-wrap gap-2"><button onclick="v3Push()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">🔔 Ativar lembretes</button><button onclick="v3Recovery()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">🛟 Baixar kit de recuperação</button><label class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer">Restaurar kit<input type="file" accept=".json" class="hidden" onchange="v3Restore(this)"></label><button onclick="v3Invite()" class="px-3 py-2 rounded-xl bg-pink-600 text-white text-xs font-bold">💑 Criar convite casal/família</button></div>'+
+  '<div id="v3Status" class="text-xs text-slate-500">'+(S.onboarded?'✅ Começo feito'+(S.name?', '+esc(S.name):'')+'.':'Ainda não fizeste o começo de 1 minuto.')+'</div>'+
+  '<div class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2"><h5 class="font-black text-sm">🎬 Capa automática</h5><div class="flex flex-col sm:flex-row gap-2"><input id="v3CoverQ" placeholder="Título do filme, série, jogo ou livro" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><select id="v3CoverType" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"><option value="movie">Filme/jogo</option><option value="tv">Série</option><option value="book">Livro</option></select><button onclick="v3Cover()" class="px-4 py-2.5 bg-slate-800 text-white font-bold text-sm rounded-xl">Buscar capa</button></div><div id="v3CoverOut" class="text-sm"></div></div>'+
+  '<div class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2"><h5 class="font-black text-sm">🌟 Retrospectiva compartilhável</h5><button onclick="v3Retro()" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">Gerar card do meu progresso</button><div id="v3RetroOut"></div></div>'+
+  '<p class="text-[11px] text-slate-400">Lembretes usam a permissão do aparelho/PWA. Push de servidor com app totalmente fechado exige backend de notificações; aqui fica a base pronta e honesta, sem fingir envio. Conta conectada em nuvem só liga com backend e teste de privacidade entre 2 contas.</p>';
+  host.appendChild(d);
+  if(S.goal){var g=document.getElementById('v3Goal'); if(g)g.value=S.goal;}
+  // aceitar convite vindo no link
+  try{var m=location.hash.match(/convite=([A-Za-z0-9\-_]+)/); if(m){var inv=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); S.invites.push(inv); save(); document.getElementById('v3Status').textContent='💑 Convite de '+(inv.from||'família')+' recebido. Categorias liberadas: '+(inv.cats||[]).join(', ')+'. Aceitar sincronização em nuvem só quando o backend estiver testado.';}}catch(e){}
+ }
+ window.v3Onboard=function(){S.name=(document.getElementById('v3Name').value||'').trim();S.goal=document.getElementById('v3Goal').value;S.onboarded=true;save();if(window.vidaSeedDay)try{vidaSeedDay()}catch(e){} document.getElementById('v3Status').textContent='✅ Pronto'+(S.name?', '+S.name:'')+'! Dia montado. Objetivo: '+S.goal+'. Marca o que fizeres e ganha XP.';};
+ window.v3Push=async function(){var st=document.getElementById('v3Status'); if(!('Notification' in window)){st.textContent='Este aparelho/navegador não suporta notificações.';return;} var p=await Notification.requestPermission(); S.push=(p==='granted'); save(); if(p!=='granted'){st.textContent='Permissão de lembrete não concedida. Podes ativar depois nas configurações do aparelho.';return;} try{var reg=('serviceWorker' in navigator)?await navigator.serviceWorker.ready:null; if(reg&&reg.showNotification)await reg.showNotification('Família em Foco',{body:'Lembretes ativados. Bora cuidar da vida um dia de cada vez 🌱',icon:'icon-192.png'}); else new Notification('Família em Foco',{body:'Lembretes ativados 🌱'}); st.textContent='🔔 Lembretes ativados neste aparelho.';}catch(e){st.textContent='Permissão ok, mas o aparelho bloqueou o teste: '+e.message;}};
+ function allData(){var o={};['familia_vida_v1','familia_vida2_v1','familia_vida3_v1'].forEach(function(k){try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o}
+ window.v3Recovery=function(){var data={app:'Familia em Foco',kind:'kit-recuperacao',createdAt:new Date().toISOString(),name:S.name,data:allData()};var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='familia-em-foco-kit-recuperacao.json';a.click();document.getElementById('v3Status').textContent='🛟 Kit baixado. Guarda em lugar seguro: ele restaura teus dados neste módulo ao trocar de celular.';};
+ window.v3Restore=function(input){var f=input.files&&input.files[0];if(!f)return;f.text().then(function(t){var j=JSON.parse(t);var data=j.data||j;Object.keys(data).forEach(function(k){if(k.indexOf('familia_vida')===0)localStorage.setItem(k,JSON.stringify(data[k]))});document.getElementById('v3Status').textContent='✅ Kit restaurado. Recarrega a página pra ver tudo.';}).catch(function(e){document.getElementById('v3Status').textContent='Arquivo inválido: '+e.message;});};
+ window.v3Invite=function(){var cats=['metas','sonhos','cronograma','aniversarios'];var inv={from:S.name||'Família',cats:cats,createdAt:new Date().toISOString()};var code=btoa(unescape(encodeURIComponent(JSON.stringify(inv)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');var link=location.origin+location.pathname+'#convite='+code;var st=document.getElementById('v3Status'); if(navigator.share){navigator.share({title:'Convite Família em Foco',text:'Entra comigo no Família em Foco 💑 Só vais ver: '+cats.join(', '),url:link}).catch(function(){});} if(navigator.clipboard)navigator.clipboard.writeText(link); st.innerHTML='💑 Convite criado e copiado. Categorias liberadas: '+cats.join(', ')+'. Notas, saúde e finanças continuam privadas.';};
+ window.v3Cover=async function(){var q=document.getElementById('v3CoverQ').value.trim(),type=document.getElementById('v3CoverType').value,out=document.getElementById('v3CoverOut');if(!q)return;out.textContent='Buscando capa…';try{var title=q,img='';if(type==='book'){var r=await fetch('https://openlibrary.org/search.json?limit=1&title='+encodeURIComponent(q));var j=await r.json();var doc=j.docs&&j.docs[0];if(doc){title=doc.title;if(doc.cover_i)img='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-M.jpg';}}else if(type==='tv'){var r2=await fetch('https://api.tvmaze.com/singlesearch/shows?q='+encodeURIComponent(q));var j2=await r2.json();title=j2.name||q;img=(j2.image&&(j2.image.medium||j2.image.original))||'';}else{var r3=await fetch('https://itunes.apple.com/search?limit=1&term='+encodeURIComponent(q));var j3=await r3.json();var it=j3.results&&j3.results[0];if(it){title=it.trackName||it.collectionName||q;img=(it.artworkUrl100||'').replace('100x100','600x600');}}if(!img){out.textContent='Não achei capa automática pra “'+q+'”. Podes colar URL manual na área de mídia.';return;}out.innerHTML='<div class="flex gap-3 items-center"><img src="'+esc(img)+'" alt="Capa de '+esc(title)+'" class="w-20 h-28 object-cover rounded-xl" loading="lazy"><div><b>'+esc(title)+'</b><br><button class="mt-2 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold" onclick="v3SaveCover(this)" data-title="'+esc(title)+'" data-img="'+esc(img)+'">Guardar na minha mídia</button></div></div>';}catch(e){out.textContent='Busca falhou agora. Confere a internet e tenta de novo.';}};
+ window.v3SaveCover=function(btn){try{var k='familia_vida2_v1';var d=JSON.parse(localStorage.getItem(k)||'{}');d.covers=d.covers||[];d.covers.unshift({title:btn.dataset.title,url:btn.dataset.img});localStorage.setItem(k,JSON.stringify(d));btn.textContent='✅ Guardada';if(window.v2Render)try{v2Render()}catch(e){}}catch(e){btn.textContent='Erro ao guardar';}};
+ window.v3Retro=function(){var v1={},v2={};try{v1=JSON.parse(localStorage.getItem('familia_vida_v1')||'{}')}catch(e){}try{v2=JSON.parse(localStorage.getItem('familia_vida2_v1')||'{}')}catch(e){}var tasks=(v1.tasks||[]).filter(function(t){return t.done}).length;var xp=Object.values(v1.xp||{}).reduce(function(a,b){return a+(+b||0)},0);var treinos=(v2.workouts||[]).length;var manobras=Object.keys(v2.tricks||{}).filter(function(t){return v2.tricks[t]>=4}).length;var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');x.fillStyle='#14532d';x.fillRect(0,0,1080,1350);x.fillStyle='#fbbf24';x.font='bold 64px sans-serif';x.fillText('🌱 Minha Evolução',70,140);x.fillStyle='#fff';x.font='44px sans-serif';var lines=[(S.name||'Família em Foco'),'','⭐ '+xp+' XP','✅ '+tasks+' tarefas concluídas','🏋️ '+treinos+' treinos registrados','⚽ '+manobras+' manobras aprendidas','','Um dia de cada vez.','Deus na frente, família presente.'];lines.forEach(function(l,i){x.fillText(l,70,260+i*78)});var url=c.toDataURL('image/png');document.getElementById('v3RetroOut').innerHTML='<img src="'+url+'" alt="Card retrospectiva" class="w-56 rounded-2xl mt-2"><br><a href="'+url+'" download="minha-evolucao-familia.png" class="inline-block mt-2 px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Baixar / compartilhar card</a>';};
+ document.addEventListener('DOMContentLoaded',card); if(document.readyState!=='loading')card();
+})();
+</script>
+</body>
         </html>
       `);
       printWindow.document.close();
@@ -10971,8 +11315,8 @@ else setTimeout(init,600);
   var KEY='familia_vida_v1';
   var ATTRS={forca:['💪 Força','#059669'],inteligencia:['🧠 Inteligência','#4f46e5'],fe:['🙏 Fé','#7c3aed'],familia:['👨‍👩‍👧 Família','#db2777'],dinheiro:['💰 Dinheiro','#d97706'],disciplina:['🎯 Disciplina','#0f766e']};
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.tasks)return d;}catch(e){}
-    return {tasks:[],faith:[],books:[],notes:[],projects:[],xp:{forca:0,inteligencia:0,fe:0,familia:0,dinheiro:0,disciplina:0}};}
-  var S=load();
+    return {tasks:[],faith:[],books:[],notes:[],projects:[],media:[],xp:{forca:0,inteligencia:0,fe:0,familia:0,dinheiro:0,disciplina:0}};}
+  var S=load();if(!S.media)S.media=[];
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -11031,6 +11375,12 @@ else setTimeout(init,600);
         (p.next?'<p class="text-xs text-slate-500 mt-1">Próximo passo: '+esc(p.next)+'</p>':'')+
         '<button onclick="vidaProjTask(\''+p.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Virar tarefa de hoje</button></div>';
     }).join('')||'<p class="text-sm text-slate-400">Nenhum projeto ainda. Carrega os teus atuais ou adiciona uma ideia.</p>';
+    var vm=document.getElementById('vidaMedia');
+    if(vm)vm.innerHTML=S.media.map(function(m){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-start gap-2">'+
+        '<p class="flex-1 text-sm font-black">'+esc(m.kind)+' · '+esc(m.title)+'</p><span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">'+esc(m.status)+'</span>'+
+        '<button onclick="vidaDel(\'media\',\''+m.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-1" aria-label="Apagar">✕</button></div></div>';
+    }).join('')||'<p class="text-sm text-slate-400">Nada aqui ainda. Adiciona o jogo que falta zerar ou o filme da semana.</p>';
   }
 
   window.vidaAddTask=function(){
@@ -11097,6 +11447,11 @@ else setTimeout(init,600);
     var p=S.projects.filter(function(x){return x.id===pid;})[0];if(!p)return;
     S.tasks.unshift({id:id(),title:p.name+(p.next?': '+p.next:''),attr:'dinheiro',when:'',done:false});
     save();render();window.scrollTo({top:0,behavior:'smooth'});
+  };
+  window.vidaAddMedia=function(){
+    var t=document.getElementById('vidaMediaTitle').value.trim();if(!t)return;
+    S.media.unshift({id:id(),title:t,kind:document.getElementById('vidaMediaKind').value,status:document.getElementById('vidaMediaStatus').value});
+    document.getElementById('vidaMediaTitle').value='';save();render();
   };
   window.vidaDel=function(kind,iid){S[kind]=S[kind].filter(function(x){return x.id!==iid;});save();render();};
   window.vidaNotifyPerm=function(){
