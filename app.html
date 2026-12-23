@@ -445,6 +445,9 @@
             <button onclick="navigate('habits-goals')" id="nav-habits-goals" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-xs transition hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
               <span>🎯</span><span>Metas & Hábitos</span>
             </button>
+            <button onclick="navigate('vida')" id="nav-vida" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-xs transition hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <span>🌱</span><span>Minha Evolução (XP)</span>
+            </button>
           </div>
         </div>
 
@@ -1776,6 +1779,80 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="rewardsList"></div>
       </section>
 
+      <!-- ================= MINHA EVOLUÇÃO: TAREFAS, XP, DEUS, LIVROS, NOTAS, PROJETOS ================= -->
+      <section id="tab-vida" style="display: none;" class="space-y-6 mobile-safe-bottom">
+        <div class="p-6 rounded-3xl text-white bg-gradient-to-r from-emerald-700 to-teal-600 shadow-lg">
+          <h3 class="text-2xl font-black">Minha Evolução</h3>
+          <p class="text-xs text-emerald-100 mt-1">Tarefas com XP, lembretes, Deus, livros e podcasts, notas, projetos e ideias. Tudo salvo neste aparelho.</p>
+          <div id="vidaXpBars" class="mt-4 space-y-2"></div>
+          <p id="vidaXpTotal" class="mt-3 text-xs font-bold"></p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+          <h4 class="font-black text-base">✅ Tarefas de hoje <span class="text-xs font-bold text-slate-400">(concluir = +10 XP no atributo)</span></h4>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vidaTaskTitle" type="text" placeholder="O que fazer? Ex.: treinar, estudar ADS, ligar pro Guilherme" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+            <select id="vidaTaskAttr" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+              <option value="forca">💪 Força</option><option value="inteligencia">🧠 Inteligência</option>
+              <option value="fe">🙏 Fé</option><option value="familia">👨‍👩‍👧 Família</option>
+              <option value="dinheiro">💰 Dinheiro</option><option value="disciplina" selected>🎯 Disciplina</option>
+            </select>
+            <input id="vidaTaskWhen" type="datetime-local" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" title="Lembrete (opcional)">
+            <button onclick="vidaAddTask()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
+          </div>
+          <div id="vidaTasks" class="space-y-2"></div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="vidaSeedDay()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Montar meu dia (cronograma)</button>
+            <button onclick="vidaNotifyPerm()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">🔔 Ativar lembretes no aparelho</button>
+          </div>
+          <p class="text-[11px] text-slate-400">Lembrete com hora aparece aqui e, se tu ativares, vira notificação enquanto o app estiver aberto/instalado. Tarefa atrasada fica marcada, sem culpa: reagenda ou faz a versão mínima de 5 min.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+            <h4 class="font-black text-base">🙏 Deus — momento do dia</h4>
+            <textarea id="vidaFaithText" rows="3" placeholder="Oração, leitura, gratidão e intenção de hoje..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+            <button onclick="vidaAddFaith()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl">Registrar (+10 XP Fé)</button>
+            <div id="vidaFaith" class="space-y-2 text-sm"></div>
+          </div>
+
+          <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+            <h4 class="font-black text-base">📚 Livros &amp; podcasts</h4>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="vidaBookTitle" type="text" placeholder="Título do livro/podcast" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+              <select id="vidaBookKind" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+                <option value="Livro">📖 Livro</option><option value="Podcast">🎧 Podcast</option><option value="Curso">🎓 Curso</option>
+              </select>
+              <button onclick="vidaAddBook()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
+            </div>
+            <div id="vidaBooks" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+          <h4 class="font-black text-base">🗒️ Bloco de notas</h4>
+          <input id="vidaNoteTitle" type="text" placeholder="Título da nota" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+          <textarea id="vidaNoteText" rows="4" placeholder="Escreve aqui. Salva neste aparelho, sem sair daqui." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></textarea>
+          <button onclick="vidaAddNote()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm rounded-xl">Salvar nota</button>
+          <div id="vidaNotes" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+          <h4 class="font-black text-base">🚀 Projetos &amp; ideias</h4>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vidaProjName" type="text" placeholder="Nome do projeto ou ideia" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+            <select id="vidaProjStatus" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+              <option value="Ideia">💡 Ideia</option><option value="Em andamento">🔨 Em andamento</option>
+              <option value="Pausado">⏸️ Pausado</option><option value="Pronto">✅ Pronto</option>
+            </select>
+            <button onclick="vidaAddProj()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
+          </div>
+          <input id="vidaProjNext" type="text" placeholder="Próximo passo (um só, concreto)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+          <button onclick="vidaSeedProjects()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Carregar meus projetos atuais</button>
+          <div id="vidaProjects" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
       <!-- RODAPÉ INSTITUCIONAL & CONFORMIDADE LGPD -->
       <footer class="mt-12 mb-20 md:mb-6 pt-6 pb-4 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
         <div class="flex flex-wrap items-center justify-center gap-4 mb-2">
@@ -1839,6 +1916,10 @@
           <span class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white text-[11px] font-bold shrink-0 shadow-xs">Instalar ⬇️</span>
         </button>
 
+        <button onclick="navigate('vida'); toggleMobileMoreMenu();" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center space-x-2.5 text-left hover:border-emerald-500 transition">
+          <span class="text-xl">🌱</span>
+          <div><div class="font-bold text-xs">Minha Evolução</div><div class="text-[10px] text-slate-400">Tarefas, XP, Deus, notas</div></div>
+        </button>
         <button onclick="navigate('studies'); toggleMobileMoreMenu();" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center space-x-2.5 text-left hover:border-indigo-500 transition">
           <span class="text-xl">🎓</span>
           <div>
@@ -4194,7 +4275,7 @@
         return;
       }
 
-      const tabs = ['dashboard', 'studies', 'members', 'calendar', 'shopping', 'finances', 'pomodoro', 'mural', 'habits-goals', 'fitness', 'trophies', 'kids', 'milestones', 'rewards', 'developer'];
+      const tabs = ['dashboard', 'studies', 'members', 'calendar', 'shopping', 'finances', 'pomodoro', 'mural', 'habits-goals', 'fitness', 'trophies', 'kids', 'milestones', 'rewards', 'developer', 'vida'];
       tabs.forEach(t => {
         const sec = document.getElementById('tab-' + t);
         if (sec) sec.style.display = (t === tabId) ? 'block' : 'none';
@@ -10882,6 +10963,168 @@ else setTimeout(init,600);
 
 })();
 
+</script>
+<script>
+/* ===== Minha Evolução (tarefas/XP/lembretes/Deus/livros/notas/projetos) =====
+   Dados locais neste aparelho, chave própria: não mistura com contas do app. */
+(function(){
+  var KEY='familia_vida_v1';
+  var ATTRS={forca:['💪 Força','#059669'],inteligencia:['🧠 Inteligência','#4f46e5'],fe:['🙏 Fé','#7c3aed'],familia:['👨‍👩‍👧 Família','#db2777'],dinheiro:['💰 Dinheiro','#d97706'],disciplina:['🎯 Disciplina','#0f766e']};
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.tasks)return d;}catch(e){}
+    return {tasks:[],faith:[],books:[],notes:[],projects:[],xp:{forca:0,inteligencia:0,fe:0,familia:0,dinheiro:0,disciplina:0}};}
+  var S=load();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function level(xp){return Math.floor(Math.sqrt((xp||0)/100))+1;}
+  function barPct(xp){var l=level(xp),cur=(l-1)*(l-1)*100,next=l*l*100;return Math.min(100,Math.round(((xp||0)-cur)/(next-cur)*100));}
+  function addXp(attr,n){if(!ATTRS[attr])attr='disciplina';S.xp[attr]=(S.xp[attr]||0)+n;save();render();}
+  function fmtWhen(w){if(!w)return'';var d=new Date(w);return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+
+  function render(){
+    var bars=document.getElementById('vidaXpBars');if(!bars)return;
+    var total=0;
+    bars.innerHTML=Object.keys(ATTRS).map(function(k){
+      var xp=S.xp[k]||0;total+=xp;
+      return '<div class="flex items-center gap-2 text-xs font-bold"><span class="w-32 shrink-0">'+ATTRS[k][0]+' · Nv '+level(xp)+'</span>'+
+        '<span class="flex-1 h-2.5 rounded-full bg-white/25 overflow-hidden"><span class="block h-full rounded-full" style="width:'+barPct(xp)+'%;background:'+ATTRS[k][1]+'"></span></span>'+
+        '<span class="w-16 text-right">'+xp+' XP</span></div>';
+    }).join('');
+    document.getElementById('vidaXpTotal').textContent='XP total: '+total+' · nível geral '+level(total)+' — XP só sobe com ação registrada, nunca cai.';
+
+    var now=Date.now();
+    var tasks=S.tasks.slice().sort(function(a,b){return (a.done-b.done)||String(a.when||'9999').localeCompare(String(b.when||'9999'));});
+    document.getElementById('vidaTasks').innerHTML=tasks.length?tasks.map(function(t){
+      var late=!t.done&&t.when&&new Date(t.when).getTime()<now;
+      return '<div class="flex items-center gap-2 p-3 rounded-2xl border '+(late?'border-rose-300 bg-rose-50 dark:bg-rose-950/30':'border-slate-200 dark:border-slate-800')+'">'+
+        '<input type="checkbox" '+(t.done?'checked':'')+' onchange="vidaToggleTask(\''+t.id+'\')" class="w-5 h-5 shrink-0" aria-label="Concluir tarefa">'+
+        '<div class="flex-1 min-w-0"><p class="text-sm font-bold '+(t.done?'line-through opacity-50':'')+'">'+esc(t.title)+'</p>'+
+        '<p class="text-[11px] text-slate-400">'+ATTRS[t.attr][0]+(t.when?' · 🔔 '+fmtWhen(t.when)+(late?' · atrasada':''):'')+'</p></div>'+
+        '<button onclick="vidaDel(\'tasks\',\''+t.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-2" aria-label="Apagar tarefa">✕</button></div>';
+    }).join(''):'<p class="text-sm text-slate-400">Nenhuma tarefa ainda. Adiciona a primeira ou monta teu dia no botão abaixo.</p>';
+
+    document.getElementById('vidaFaith').innerHTML=S.faith.slice(0,7).map(function(f){
+      return '<div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50"><p class="text-[11px] font-bold text-indigo-500">'+esc(f.date)+'</p><p>'+esc(f.text)+'</p></div>';
+    }).join('')||'<p class="text-sm text-slate-400">Nenhum registro ainda. 10 min: oração, leitura curta, gratidão, intenção do dia.</p>';
+
+    document.getElementById('vidaBooks').innerHTML=S.books.length?S.books.map(function(b){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-center gap-2">'+
+        '<p class="flex-1 text-sm font-bold">'+esc(b.kind)+' · '+esc(b.title)+'</p>'+
+        '<button onclick="vidaDel(\'books\',\''+b.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-2" aria-label="Apagar">✕</button></div>'+
+        '<div class="flex items-center gap-2 mt-2"><input type="range" min="0" max="100" step="5" value="'+(b.pct||0)+'" onchange="vidaBookPct(\''+b.id+'\',this.value)" class="flex-1" aria-label="Progresso">'+
+        '<span class="text-xs font-black w-12 text-right">'+(b.pct||0)+'%</span></div>'+
+        ((b.pct||0)>=100?'<p class="text-[11px] font-bold text-emerald-600 mt-1">✅ Concluído (+20 XP Inteligência já contado)</p>':'')+'</div>';
+    }).join(''):'<p class="text-sm text-slate-400">Nenhum livro/podcast ainda. Adiciona o que tu estás lendo ou ouvindo.</p>';
+
+    document.getElementById('vidaNotes').innerHTML=S.notes.map(function(n){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-start gap-2">'+
+        '<p class="flex-1 text-sm font-black">'+esc(n.title||'Sem título')+'</p>'+
+        '<button onclick="vidaDel(\'notes\',\''+n.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-1" aria-label="Apagar nota">✕</button></div>'+
+        '<p class="text-sm whitespace-pre-wrap mt-1">'+esc(n.text)+'</p><p class="text-[11px] text-slate-400 mt-2">'+esc(n.date)+'</p></div>';
+    }).join('')||'<p class="text-sm text-slate-400">Nenhuma nota ainda.</p>';
+
+    document.getElementById('vidaProjects').innerHTML=S.projects.map(function(p){
+      return '<div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800"><div class="flex items-start gap-2">'+
+        '<p class="flex-1 text-sm font-black">'+esc(p.name)+'</p><span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">'+esc(p.status)+'</span>'+
+        '<button onclick="vidaDel(\'projects\',\''+p.id+'\')" class="text-slate-400 hover:text-rose-500 font-bold px-1" aria-label="Apagar projeto">✕</button></div>'+
+        (p.next?'<p class="text-xs text-slate-500 mt-1">Próximo passo: '+esc(p.next)+'</p>':'')+
+        '<button onclick="vidaProjTask(\''+p.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">Virar tarefa de hoje</button></div>';
+    }).join('')||'<p class="text-sm text-slate-400">Nenhum projeto ainda. Carrega os teus atuais ou adiciona uma ideia.</p>';
+  }
+
+  window.vidaAddTask=function(){
+    var t=document.getElementById('vidaTaskTitle').value.trim();if(!t)return;
+    S.tasks.unshift({id:id(),title:t,attr:document.getElementById('vidaTaskAttr').value,when:document.getElementById('vidaTaskWhen').value||'',done:false});
+    document.getElementById('vidaTaskTitle').value='';document.getElementById('vidaTaskWhen').value='';save();render();
+  };
+  window.vidaToggleTask=function(tid){
+    var t=S.tasks.filter(function(x){return x.id===tid;})[0];if(!t)return;
+    t.done=!t.done;
+    if(t.done&&!t.xpGiven){t.xpGiven=true;addXp(t.attr,10);return;}
+    save();render();
+  };
+  window.vidaSeedDay=function(){
+    var day=[['🙏 Deus: oração, leitura e gratidão (06:10)','fe'],['💪 Treino do dia ou freestyle (11:30)','forca'],
+      ['💻 Programar sem celular (08:00)','dinheiro'],['📚 Estudar ADS + inglês (16:15)','inteligencia'],
+      ['👨‍👩‍👧 Presença sem celular: esposa e filhos (19:00)','familia'],['🎯 Check-in do dia e planejar amanhã (20:50)','disciplina']];
+    var have={};S.tasks.forEach(function(t){have[t.title]=1;});
+    day.forEach(function(d){if(!have[d[0]])S.tasks.push({id:id(),title:d[0],attr:d[1],when:'',done:false});});
+    save();render();
+  };
+  window.vidaAddFaith=function(){
+    var t=document.getElementById('vidaFaithText').value.trim();if(!t)return;
+    S.faith.unshift({id:id(),date:today(),text:t});document.getElementById('vidaFaithText').value='';
+    addXp('fe',10);
+  };
+  window.vidaAddBook=function(){
+    var t=document.getElementById('vidaBookTitle').value.trim();if(!t)return;
+    S.books.unshift({id:id(),title:t,kind:document.getElementById('vidaBookKind').value,pct:0,xpGiven:false});
+    document.getElementById('vidaBookTitle').value='';save();render();
+  };
+  window.vidaBookPct=function(bid,v){
+    var b=S.books.filter(function(x){return x.id===bid;})[0];if(!b)return;
+    b.pct=parseInt(v,10)||0;
+    if(b.pct>=100&&!b.xpGiven){b.xpGiven=true;addXp('inteligencia',20);return;}
+    save();render();
+  };
+  window.vidaAddNote=function(){
+    var t=document.getElementById('vidaNoteText').value.trim();if(!t)return;
+    S.notes.unshift({id:id(),title:document.getElementById('vidaNoteTitle').value.trim(),text:t,date:today()});
+    document.getElementById('vidaNoteTitle').value='';document.getElementById('vidaNoteText').value='';save();render();
+  };
+  window.vidaAddProj=function(){
+    var n=document.getElementById('vidaProjName').value.trim();if(!n)return;
+    S.projects.unshift({id:id(),name:n,status:document.getElementById('vidaProjStatus').value,next:document.getElementById('vidaProjNext').value.trim()});
+    document.getElementById('vidaProjName').value='';document.getElementById('vidaProjNext').value='';save();render();
+  };
+  window.vidaSeedProjects=function(){
+    var seed=[['Rian Bot (bot WhatsApp)','Em andamento','Testar com cliente real e vender'],
+      ['Pacote Local (negócio de bairro)','Em andamento','Abordar os 5 primeiros negócios'],
+      ['Biblioteca de prompts','Em andamento','Divulgar e medir cliques'],
+      ['Bola na Rede: Carreira','Em andamento','Gate: jogar no dedo + Pix real'],
+      ['FutGamer (comunidade)','Em andamento','Enxugar grupos e bot nos 8'],
+      ['Família em Foco (este app)','Em andamento','Marina instalar e usar junto'],
+      ['Canais e redes (fut/gamer/tech)','Em andamento','Semana 1: postar âncoras'],
+      ['FutStore Brasil','Pausado','Item e link reais antes de divulgar'],
+      ['Modelos CapCut','Em andamento','1 modelo novo por semana'],
+      ['Faculdade ADS','Em andamento','Passar disciplinas e datas pro app']];
+    var have={};S.projects.forEach(function(p){have[p.name]=1;});
+    seed.forEach(function(s){if(!have[s[0]])S.projects.push({id:id(),name:s[0],status:s[1],next:s[2]});});
+    save();render();
+  };
+  window.vidaProjTask=function(pid){
+    var p=S.projects.filter(function(x){return x.id===pid;})[0];if(!p)return;
+    S.tasks.unshift({id:id(),title:p.name+(p.next?': '+p.next:''),attr:'dinheiro',when:'',done:false});
+    save();render();window.scrollTo({top:0,behavior:'smooth'});
+  };
+  window.vidaDel=function(kind,iid){S[kind]=S[kind].filter(function(x){return x.id!==iid;});save();render();};
+  window.vidaNotifyPerm=function(){
+    if(!('Notification' in window)){alert('Este aparelho/navegador não suporta notificação aqui. Os lembretes continuam aparecendo na lista.');return;}
+    Notification.requestPermission().then(function(p){
+      alert(p==='granted'?'Lembretes ativados neste aparelho.':'Permissão não concedida. Os lembretes continuam na lista do app.');
+    });
+  };
+  /* Lembretes: confere a cada minuto enquanto o app está aberto */
+  var notified={};
+  setInterval(function(){
+    var now=Date.now();
+    S.tasks.forEach(function(t){
+      if(t.done||!t.when||notified[t.id])return;
+      var w=new Date(t.when).getTime();
+      if(w<=now&&now-w<10*60*1000){
+        notified[t.id]=1;
+        if('Notification' in window&&Notification.permission==='granted'){
+          try{new Notification('Família em Foco — lembrete',{body:t.title});}catch(e){}
+        }
+        render();
+      }
+    });
+  },60000);
+  document.addEventListener('DOMContentLoaded',render);
+  if(document.readyState!=='loading')render();
+  window.vidaRender=render;
+})();
 </script>
 </body>
 </html>
