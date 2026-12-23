@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.7
+                  <span>✨</span> Família em Foco • Versão 2.8
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2860,7 +2860,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.7</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -11043,7 +11043,7 @@ Todos os recursos avançados estão disponíveis para você:
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Multi-dispositivo`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -11855,7 +11855,7 @@ window.renderHoje=renderHoje;
 window.apagarDadosAparelho=function(){
   if(!confirm('Apagar TODOS os dados do Família em Foco deste aparelho?\n\nContas locais, família, hábitos, finanças e backups guardados aqui serão removidos. Exporte um backup antes se quiser guardar.'))return;
   if(!confirm('Tem certeza? Essa ação não tem volta neste aparelho.'))return;
-  Object.keys(localStorage).filter(function(k){return k.indexOf('family_app_')===0;}).forEach(function(k){localStorage.removeItem(k);});
+  Object.keys(localStorage).filter(function(k){return k.indexOf('family_app_')===0||k.indexOf('ff_')===0;}).forEach(function(k){localStorage.removeItem(k);});
   location.reload();
 };
 
@@ -12609,6 +12609,334 @@ else setTimeout(init,600);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){aplicar();reagruparSidebar();});
   else{aplicar();reagruparSidebar();}
+})();
+</script>
+<style id="familia-essencial-css">
+/* Modo Essencial + presets por objetivo + busca de função (v2.8) */
+.ff-secundario{}
+body.ff-essencial .ff-secundario{display:none!important}
+#ffBuscaWrap{margin:0 0 14px;position:relative}
+#ffBuscaWrap label{display:block;font-size:12px;font-weight:800;color:#4338ca;margin:0 0 6px}
+html.dark #ffBuscaWrap label{color:#a5b4fc}
+#ffBusca{width:100%;box-sizing:border-box;min-height:48px;border:2px solid #c7d2fe;border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;background:#fff;color:#0f172a}
+html.dark #ffBusca{background:#0f172a;border-color:#4338ca;color:#f1f5f9}
+#ffBusca:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+#ffBuscaResultados{list-style:none;margin:8px 0 0;padding:6px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.14)}
+html.dark #ffBuscaResultados{background:#0f172a;border-color:#1e293b}
+#ffBuscaResultados li{display:flex;gap:8px;align-items:stretch}
+#ffBuscaResultados button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px}
+#ffBuscaResultados .ff-busca-item{flex:1;text-align:left;border:0;background:transparent;color:#0f172a;padding:9px 10px;font-size:14px;font-weight:700}
+html.dark #ffBuscaResultados .ff-busca-item{color:#f1f5f9}
+#ffBuscaResultados .ff-busca-item small{display:block;font-size:11.5px;font-weight:500;color:#64748b;margin-top:2px}
+html.dark #ffBuscaResultados .ff-busca-item small{color:#94a3b8}
+#ffBuscaResultados .ff-busca-item:hover,#ffBuscaResultados .ff-busca-item:focus-visible{background:#eef2ff;outline:3px solid #6366f1;outline-offset:-3px}
+html.dark #ffBuscaResultados .ff-busca-item:hover,html.dark #ffBuscaResultados .ff-busca-item:focus-visible{background:#1e1b4b}
+#ffBuscaResultados .ff-busca-ligar{align-self:center;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;font-weight:800;font-size:12px;padding:8px 12px;white-space:nowrap}
+html.dark #ffBuscaResultados .ff-busca-ligar{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca}
+#ffBuscaResultados .ff-busca-ligar:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+.ff-off{display:inline-block;font-size:10px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+html.dark .ff-off{color:#fcd34d;background:#451a03}
+#ffPainel{border:1px solid #e2e8f0;border-radius:20px;padding:14px;background:#fff;color:#0f172a}
+html.dark #ffPainel{background:#0f172a;border-color:#1e293b;color:#f1f5f9}
+#ffPainel h2{font-size:16px;font-weight:900;margin:0}
+#ffPainel p{font-size:12.5px;color:#64748b;line-height:1.5;margin:4px 0 10px}
+html.dark #ffPainel p{color:#94a3b8}
+.ff-modo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ff-modo-btn{font:inherit;cursor:pointer;min-height:44px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;font-weight:800;font-size:13px;border-radius:999px;padding:9px 16px}
+html.dark .ff-modo-btn{background:#1e1b4b;color:#c7d2fe;border-color:#4338ca}
+.ff-modo-btn[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ff-modo-btn:focus-visible,.ff-chip:focus-visible,.ff-aplicar:focus-visible{outline:3px solid #6366f1;outline-offset:2px}
+#ffPainel details{margin-top:10px}
+#ffPainel summary{font-weight:800;font-size:13px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ff-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ff-chip{font:inherit;cursor:pointer;min-height:44px;border:1px solid #c7d2fe;background:#fff;color:#0f172a;font-weight:700;font-size:13px;border-radius:999px;padding:9px 14px}
+html.dark .ff-chip{background:#0f172a;color:#f1f5f9;border-color:#4338ca}
+.ff-chip[aria-pressed="true"]{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ff-aplicar{font:inherit;cursor:pointer;min-height:44px;border:0;background:#059669;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:9px 16px}
+.ff-status{font-size:12px;font-weight:700;color:#047857;margin:8px 0 0}
+html.dark .ff-status{color:#34d399}
+.ff-hub-modo{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.ff-hub-modo .ff-modo-btn{min-height:44px;padding:8px 12px;font-size:12px}
+#gWelcome .ff-welcome-obj{margin:12px 0}
+#gWelcome .ff-welcome-obj p{font-weight:800}
+@media (prefers-reduced-motion:reduce){#ffBuscaResultados .ff-busca-item{transition:none}}
+</style>
+<script id="familia-essencial-js">
+(function(){
+  'use strict';
+  var CHAVE='ff_modo_objetivos_v1', HUB='ff_hub_cartoes_ocultos';
+  /* Mapa objetivo -> cartões dos hubs (id|seção). Documentado em docs/REGRAS-FUNCAO-NOVA.md */
+  var OBJETIVOS=[
+    {id:'corpo',label:'💪 Treinar / corpo',cartoes:['fitness|tab-hub-corpo','members|tab-hub-corpo','vida-nutricao|tab-hub-corpo','vida-passos|tab-hub-corpo']},
+    {id:'dinheiro',label:'💰 Organizar o dinheiro',cartoes:['finances|tab-hub-vida','shopping|tab-hub-vida','vida|tab-hub-vida']},
+    {id:'estudar',label:'🎓 Estudar',cartoes:['studies|tab-hub-mente','pomodoro|tab-hub-mente','vida-livros|tab-hub-mente']},
+    {id:'familia',label:'👨‍👩‍👧‍👦 Cuidar dos filhos / família',cartoes:['calendar|tab-hub-familia','kids|tab-hub-familia','milestones|tab-hub-familia','mural|tab-hub-familia','members|tab-hub-familia','rewards|tab-hub-vida']},
+    {id:'rotina',label:'🔁 Rotina / hábitos',cartoes:['vida|tab-hub-vida','trophies|tab-hub-vida','vida-notas|tab-hub-mente','calendar|tab-hub-familia']}
+  ];
+  var TODOS=[];
+  document.querySelectorAll('[data-hub-card]').forEach(function(c){
+    TODOS.push(c.getAttribute('data-hub-card')+'|'+(c.closest('section')?c.closest('section').id:''));
+  });
+  function ler(){try{var v=JSON.parse(localStorage.getItem(CHAVE)||'null');if(v&&typeof v==='object')return v;}catch(e){}return{modo:null,objetivos:[],manual:false};}
+  function gravar(s){try{localStorage.setItem(CHAVE,JSON.stringify(s));}catch(e){}}
+  var S=ler();
+  /* Usuário existente nunca é rebaixado: sem escolha salva, o padrão é Completo
+     (vale pra quem já tem dado/personalização/boas-vindas vista e pra quem
+     chegou agora e ainda não escolheu objetivo). Essencial só entra por
+     escolha de objetivo na boas-vindas ou troca manual. */
+  function modoAtual(){return S.modo==='essencial'?'essencial':'completo';}
+  function ocultos(){try{var v=JSON.parse(localStorage.getItem(HUB)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}}
+  function aplicarCartoes(){
+    var o=ocultos();
+    document.querySelectorAll('[data-hub-card]').forEach(function(c){
+      var id=c.getAttribute('data-hub-card')+'|'+(c.closest('section')?c.closest('section').id:'');
+      c.classList.toggle('hub-oculto',o.indexOf(id)>=0);
+      var t=c.querySelector('[data-hub-toggle]');
+      if(t)t.textContent=o.indexOf(id)>=0?'mostrar':'ocultar';
+    });
+  }
+  function marcarSecundarios(){
+    var dash=document.getElementById('tab-dashboard'); if(!dash)return;
+    Array.prototype.forEach.call(dash.children,function(el){
+      if(el.id==='ffPainel'||el.id==='demoGuestBanner'||el.id==='guiasModulo')return;
+      if(el.querySelector('#todayHighlightsGrid,#dashboardEventsPreview,#guiasModulo'))return; /* missão do dia + próximo compromisso + guias ficam */
+      el.classList.add('ff-secundario');
+    });
+    var banner=document.getElementById('deviceBanner');
+    if(banner)banner.classList.add('ff-secundario');
+  }
+  function aplicarModo(){
+    document.body.classList.toggle('ff-essencial',modoAtual()==='essencial');
+    document.querySelectorAll('[data-ff-modo]').forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-ff-modo')===modoAtual()?'true':'false');
+    });
+    var st=document.getElementById('ffModoStatus');
+    if(st)st.textContent=modoAtual()==='essencial'
+      ?'Modo Essencial ligado: Hoje enxuto e só os cartões do teu objetivo. Nada foi apagado — volta pro Completo quando quiseres.'
+      :'Modo Completo: Hoje inteiro de volta; os cartões seguem como tu deixaste em Personalizar.';
+  }
+  function definirModo(m){S.modo=m;gravar(S);aplicarModo();}
+  /* Preset: só os cartões dos objetivos escolhidos nascem ligados.
+     Se já houve ajuste manual, reaplicar pede confirmação — nunca apaga
+     personalização em silêncio. */
+  function aplicarPreset(objetivos,pedirConfirmacao){
+    var visiveis=[];
+    OBJETIVOS.forEach(function(o){if(objetivos.indexOf(o.id)>=0)o.cartoes.forEach(function(c){if(visiveis.indexOf(c)<0)visiveis.push(c);});});
+    var novosOcultos=TODOS.filter(function(c){return visiveis.indexOf(c)<0;});
+    var atuais=ocultos().slice().sort().join(',');
+    if(pedirConfirmacao&&S.manual&&atuais!==novosOcultos.slice().sort().join(',')){
+      if(!window.confirm('Tu já ajustaste os cartões na mão. Aplicar o objetivo vai substituir esse ajuste (dado nenhum é apagado). Continuar?'))return false;
+    }
+    try{localStorage.setItem(HUB,JSON.stringify(novosOcultos));}catch(e){}
+    S.objetivos=objetivos.slice(); S.manual=false; gravar(S);
+    aplicarCartoes();
+    return true;
+  }
+  /* Ajuste manual em Personalizar cartões é preservado nas trocas de modo/objetivo */
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-hub-toggle]'):null;
+    if(t&&!S.manual){S.manual=true;gravar(S);}
+  },true);
+
+  /* ---------- chips de objetivo (boas-vindas + painel do Hoje) ---------- */
+  var rascunho=(S.objetivos||[]).slice();
+  function renderChips(host){
+    if(!host)return;
+    host.innerHTML='';
+    OBJETIVOS.forEach(function(o){
+      var b=document.createElement('button');
+      b.type='button'; b.className='ff-chip'; b.textContent=o.label;
+      b.setAttribute('data-ff-objetivo',o.id);
+      b.setAttribute('aria-pressed',rascunho.indexOf(o.id)>=0?'true':'false');
+      b.addEventListener('click',function(){
+        var i=rascunho.indexOf(o.id);
+        if(i>=0)rascunho.splice(i,1); else rascunho.push(o.id);
+        document.querySelectorAll('[data-ff-objetivo="'+o.id+'"]').forEach(function(x){
+          x.setAttribute('aria-pressed',rascunho.indexOf(o.id)>=0?'true':'false');
+        });
+      });
+      host.appendChild(b);
+    });
+  }
+  function botoesModo(){
+    var wrap=document.createElement('span'); wrap.className='ff-modo-row';
+    [['essencial','🌱 Essencial'],['completo','🧩 Completo']].forEach(function(par){
+      var b=document.createElement('button');
+      b.type='button'; b.className='ff-modo-btn'; b.textContent=par[1];
+      b.setAttribute('data-ff-modo',par[0]);
+      b.setAttribute('aria-label','Modo '+par[0]);
+      b.addEventListener('click',function(){definirModo(par[0]);});
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  /* ---------- painel no Hoje ---------- */
+  function montarPainel(){
+    var dash=document.getElementById('tab-dashboard');
+    if(!dash||document.getElementById('ffPainel'))return;
+    var sec=document.createElement('section'); sec.id='ffPainel';
+    sec.setAttribute('aria-label','Modo e objetivos');
+    sec.innerHTML='<h2>Teu modo</h2><p><b>Essencial</b> deixa o Hoje enxuto e os hubs só com os cartões do teu objetivo. <b>Completo</b> mostra tudo. Trocar não apaga dado nem função.</p>';
+    sec.appendChild(botoesModo());
+    var st=document.createElement('p'); st.id='ffModoStatus'; st.className='ff-status'; st.setAttribute('role','status');
+    sec.appendChild(st);
+    var det=document.createElement('details');
+    det.innerHTML='<summary>🎯 Meus objetivos (cartões que nascem ligados)</summary>'+
+      '<p>Escolhe um ou mais e aplica: só os cartões desses objetivos ficam ligados nos hubs. O resto continua em “Personalizar cartões” e na busca — nada é apagado.</p>';
+    var chips=document.createElement('div'); chips.className='ff-chips'; chips.id='ffChipsPainel';
+    det.appendChild(chips);
+    var aplicar=document.createElement('button');
+    aplicar.type='button'; aplicar.className='ff-aplicar'; aplicar.id='ffAplicarObjetivos';
+    aplicar.textContent='Aplicar cartões do objetivo';
+    aplicar.addEventListener('click',function(){
+      var msg=document.getElementById('ffObjetivoStatus');
+      if(!rascunho.length){if(msg)msg.textContent='Escolhe pelo menos um objetivo — ou segue no Completo, sem esconder nada.';return;}
+      if(aplicarPreset(rascunho,true)&&msg)msg.textContent='Pronto: hubs só com os cartões do teu objetivo. O resto está em Personalizar cartões.';
+    });
+    det.appendChild(aplicar);
+    var msg=document.createElement('p'); msg.id='ffObjetivoStatus'; msg.className='ff-status'; msg.setAttribute('role','status');
+    det.appendChild(msg);
+    sec.appendChild(det);
+    dash.insertBefore(sec,dash.firstChild);
+    renderChips(chips);
+  }
+  /* ---------- toggle de modo também em cada hub, junto do Personalizar ---------- */
+  function montarHubs(){
+    document.querySelectorAll('.hub-personalizar').forEach(function(btn){
+      if(btn.parentNode.querySelector('.ff-hub-modo'))return;
+      var wrap=botoesModo(); wrap.classList.add('ff-hub-modo');
+      btn.parentNode.insertBefore(wrap,btn.nextSibling);
+    });
+  }
+  /* ---------- objetivos dentro da boas-vindas única (sem modal novo) ---------- */
+  function montarBoasVindas(){
+    var w=document.getElementById('gWelcome');
+    if(!w||w.querySelector('.ff-welcome-obj'))return;
+    var box=document.createElement('div'); box.className='ff-welcome-obj';
+    box.innerHTML='<p>Qual é teu objetivo agora? (pode marcar mais de um)</p>'+
+      '<p class="g-muted">A gente liga só os cartões desse objetivo e começa no Modo Essencial, sem tela lotada. O resto continua guardado em “Personalizar cartões” — nada é apagado, e dá pra trocar quando quiseres no Hoje.</p>';
+    var chips=document.createElement('div'); chips.className='ff-chips'; chips.id='ffChipsWelcome';
+    box.appendChild(chips);
+    var row=document.createElement('div'); row.className='g-row';
+    var comecar=document.createElement('button');
+    comecar.type='button'; comecar.className='g-btn-main'; comecar.id='ffWelcomeComecar';
+    comecar.textContent='Começar no Essencial';
+    comecar.addEventListener('click',function(){
+      if(!rascunho.length){
+        var p=box.querySelector('.ff-status')||document.createElement('p');
+        p.className='ff-status'; p.textContent='Marca pelo menos um objetivo — ou toca em “Agora não” e segue no Completo.';
+        box.appendChild(p); return;
+      }
+      aplicarPreset(rascunho,true); /* confirm só se houver ajuste manual divergente */
+      definirModo('essencial');
+      try{var g=JSON.parse(localStorage.getItem('familia_guias_v1')||'{}');g.welcomeSeen=true;if(!g.guides)g.guides={};localStorage.setItem('familia_guias_v1',JSON.stringify(g));}catch(e){}
+      w.hidden=true;
+      var painel=document.getElementById('ffPainel');
+      if(painel)painel.scrollIntoView({block:'nearest'});
+    });
+    row.appendChild(comecar);
+    box.appendChild(row);
+    var botoes=w.querySelector('.g-row');
+    if(botoes)w.insertBefore(box,botoes); else w.appendChild(box);
+    renderChips(chips);
+  }
+
+  /* ---------- busca de função no topo ---------- */
+  var FUNCOES=[
+    {t:'🏠 Hoje',d:'Missão do dia, checkboxes e próximo compromisso',tab:'dashboard',termos:'hoje inicio dashboard missao dia resumo'},
+    {t:'🎯 Metas & Hábitos',d:'Hábitos, metas e ofensivas',tab:'habits-goals',termos:'habito meta rotina ofensiva streak objetivo'},
+    {t:'🏋️ Treino, Medidas & Fit',d:'Fichas, treino do dia e medidas',tab:'fitness',cartao:'fitness|tab-hub-corpo',termos:'treino academia exercicio ficha musculacao fit corpo'},
+    {t:'📏 Membros & IMC',d:'Peso, altura e IMC de cada um',tab:'members',cartao:'members|tab-hub-corpo',termos:'imc peso altura medida biometria membro'},
+    {t:'🥗 Nutrição',d:'Código de barras e macros na Minha Evolução',tab:'vida',cartao:'vida-nutricao|tab-hub-corpo',termos:'nutricao comida alimento macro caloria dieta refeicao'},
+    {t:'⌚ Passos & relógio',d:'Saúde do celular na Minha Evolução',tab:'vida',cartao:'vida-passos|tab-hub-corpo',termos:'passos relogio saude sono frequencia caminhada'},
+    {t:'🎓 Centro de Estudos',d:'Faculdade, escola, notas e provas',tab:'studies',cartao:'studies|tab-hub-mente',termos:'estudo faculdade escola nota prova materia disciplina curso'},
+    {t:'⏱️ Timer de Foco & Pomodoro',d:'Sessões de foco de 25 min',tab:'pomodoro',cartao:'pomodoro|tab-hub-mente',termos:'pomodoro foco timer concentracao tempo'},
+    {t:'📚 Livros & podcasts',d:'Progresso de leitura na Minha Evolução',tab:'vida',cartao:'vida-livros|tab-hub-mente',termos:'livro leitura podcast audiobook'},
+    {t:'📝 Bloco de notas & Deus',d:'Notas e registro de Deus na Minha Evolução',tab:'vida',cartao:'vida-notas|tab-hub-mente',termos:'nota bloco deus fe oracao diario escrever'},
+    {t:'💰 Gestão Financeira',d:'Contas, dívidas e amortização (com PIN)',tab:'finances',cartao:'finances|tab-hub-vida',termos:'dinheiro financa divida conta boleto pix gasto despesa orcamento amortizacao emprestimo cartao fatura'},
+    {t:'🛒 Lista de Compras',d:'Mercado & farmácia',tab:'shopping',cartao:'shopping|tab-hub-vida',termos:'compras mercado farmacia lista supermercado feira'},
+    {t:'🌱 Minha Evolução (XP)',d:'Barrinhas, tarefas, sonhos e mídia',tab:'vida',cartao:'vida|tab-hub-vida',termos:'evolucao xp barrinha tarefa sonho nivel progresso comecar 1 minuto'},
+    {t:'🏆 Troféus & Conquistas',d:'Medalhas e vitórias',tab:'trophies',cartao:'trophies|tab-hub-vida',termos:'trofeu conquista medalha vitoria premio'},
+    {t:'🎁 Loja de Recompensas',d:'Troca de moedas das crianças',tab:'rewards',cartao:'rewards|tab-hub-vida',termos:'recompensa loja moeda crianca troca premio'},
+    {t:'🎮 Jogos, filmes & séries',d:'Quero, jogando/assistindo e zerado/visto',tab:'vida',cartao:'vida-jogos|tab-hub-vida',termos:'jogo filme serie video lazer assistir jogar'},
+    {t:'📅 Calendário Familiar',d:'Consultas, vacinas e provas',tab:'calendar',cartao:'calendar|tab-hub-familia',termos:'calendario agenda consulta vacina compromisso prova medico dentista aniversario evento'},
+    {t:'⭐ Missões das Crianças',d:'Moedas & tarefas',tab:'kids',cartao:'kids|tab-hub-familia',termos:'missao crianca filho tarefa moeda mesada'},
+    {t:'👶 Diário do Theo / Bebê',d:'Marcos e crescimento',tab:'milestones',cartao:'milestones|tab-hub-familia',termos:'bebe theo diario marco crescimento filho crianca vacina'},
+    {t:'💌 Mural de Afeto & Recados',d:'Recados da família',tab:'mural',cartao:'mural|tab-hub-familia',termos:'mural recado afeto mensagem familia'},
+    {t:'👥 Membros da família',d:'Quem faz parte da casa',tab:'members',cartao:'members|tab-hub-familia',termos:'membro familia perfil pessoa casa cadastro'},
+    {t:'💚 Apoio ao projeto',d:'Doação opcional, sem cobrança',tab:'developer',cartao:'developer|tab-hub-familia',termos:'apoio doacao projeto desenvolvedor pix ajudar'},
+    {t:'🧭 Guias e Como usar',d:'Guias da tua vida e passo a passo',tab:'dashboard',termos:'guia ajuda como usar duvida tutorial boas vindas',acao:'guias'},
+    {t:'⚙️ Modo e objetivos',d:'Essencial ou Completo, cartões do objetivo',tab:'dashboard',termos:'modo essencial completo objetivo personalizar cartao configuracao',acao:'painel'}
+  ];
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function montarBusca(){
+    var main=document.querySelector('main');
+    if(!main||document.getElementById('ffBuscaWrap'))return;
+    var wrap=document.createElement('div'); wrap.id='ffBuscaWrap';
+    wrap.innerHTML='<label for="ffBusca">O que tu procuras?</label>'+
+      '<input id="ffBusca" type="search" autocomplete="off" placeholder="treino, dívida, vacina, compras…">'+
+      '<ul id="ffBuscaResultados" hidden></ul>';
+    main.insertBefore(wrap,main.firstChild);
+    var input=wrap.querySelector('#ffBusca'), lista=wrap.querySelector('#ffBuscaResultados');
+    function render(){
+      var q=norm(input.value).trim();
+      lista.innerHTML='';
+      if(q.length<2){lista.hidden=true;return;}
+      var achados=FUNCOES.filter(function(f){
+        return norm(f.t+' '+f.d+' '+f.termos).indexOf(q)>=0;
+      }).slice(0,8);
+      if(!achados.length){
+        lista.innerHTML='<li><span class="ff-busca-item">Nada com esse nome — tenta “treino”, “dívida”, “vacina” ou “compras”.<small>Tudo continua nas 5 abas, nada foi apagado.</small></span></li>';
+        lista.hidden=false; return;
+      }
+      var o=ocultos();
+      achados.forEach(function(f){
+        var li=document.createElement('li');
+        var desligado=f.cartao&&o.indexOf(f.cartao)>=0;
+        var b=document.createElement('button');
+        b.type='button'; b.className='ff-busca-item';
+        b.innerHTML='';
+        b.appendChild(document.createTextNode(f.t));
+        if(desligado){var s=document.createElement('span');s.className='ff-off';s.textContent='cartão desligado';b.appendChild(s);}
+        var small=document.createElement('small'); small.textContent=f.d; b.appendChild(small);
+        b.addEventListener('click',function(){
+          lista.hidden=true; input.value='';
+          if(typeof navigate==='function')navigate(f.tab);
+          if(f.acao==='guias'){var g=document.getElementById('guiasModulo');if(g)setTimeout(function(){g.scrollIntoView({block:'start'});},80);}
+          if(f.acao==='painel'){var p=document.getElementById('ffPainel');if(p)setTimeout(function(){p.scrollIntoView({block:'start'});},80);}
+        });
+        li.appendChild(b);
+        if(desligado){
+          var ligar=document.createElement('button');
+          ligar.type='button'; ligar.className='ff-busca-ligar'; ligar.textContent='Ligar cartão';
+          ligar.setAttribute('aria-label','Ligar cartão '+f.t);
+          ligar.addEventListener('click',function(){
+            var atuais=ocultos().filter(function(c){return c!==f.cartao;});
+            try{localStorage.setItem(HUB,JSON.stringify(atuais));}catch(e){}
+            if(!S.manual){S.manual=true;gravar(S);} /* ligar pela busca é ajuste manual: preset não apaga em silêncio */
+            aplicarCartoes(); render();
+          });
+          li.appendChild(ligar);
+        }
+        lista.appendChild(li);
+      });
+      lista.hidden=false;
+    }
+    input.addEventListener('input',render);
+    input.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'){lista.hidden=true;input.blur();}
+      if(ev.key==='Enter'){var primeiro=lista.querySelector('.ff-busca-item');if(primeiro&&primeiro.tagName==='BUTTON')primeiro.click();}
+    });
+  }
+
+  function init(){
+    marcarSecundarios(); montarBusca(); montarPainel(); montarHubs(); montarBoasVindas();
+    aplicarCartoes(); aplicarModo();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  window.__ffEssencial={modoAtual:modoAtual,aplicarPreset:aplicarPreset,definirModo:definirModo,objetivos:OBJETIVOS};
 })();
 </script>
 </body>
