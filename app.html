@@ -11481,5 +11481,131 @@ else setTimeout(init,600);
  document.addEventListener('DOMContentLoaded',card); if(document.readyState!=='loading')card();
 })();
 </script>
+<!-- Família em Foco v4: Saúde do celular (Health Connect / Google Fit via importação + manual + pedômetro) -->
+<script>
+(function(){
+ var KEY='familia_saude_v1';
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+ var S=Object.assign({perms:{passos:false,sono:false,coracao:false,peso:false},days:{}},load());
+ function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+ function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function today(){return new Date().toISOString().slice(0,10)}
+ function day(d){S.days[d]=S.days[d]||{};return S.days[d]}
+ var METRIC={steps:'passos',step_count:'passos',passos:'passos',distance_m:'distancia_m',distance:'distancia_m',total_energy_burned_kcal:'energia_kcal',active_energy_burned_kcal:'energia_ativa_kcal',basal_energy_burned_kcal:'energia_basal_kcal',sleep_minutes:'sono_min',sleep_duration_minutes:'sono_min',sono_min:'sono_min',heart_rate_bpm:'fc_bpm',resting_heart_rate_bpm:'fc_repouso_bpm',weight_kg:'peso_kg',peso_kg:'peso_kg'};
+ function ingest(rows){
+  var n=0;
+  (rows||[]).forEach(function(r){
+   if(!r)return;
+   var date=(r.date||r.data||r.day||'').slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+   var d=day(date);
+   if(r.metric&&METRIC[r.metric]!==undefined){var v=parseFloat(r.value);if(!isNaN(v)){d[METRIC[r.metric]]=v;n++;}}
+   ['passos','distancia_m','energia_kcal','sono_min','fc_bpm','fc_repouso_bpm','peso_kg'].forEach(function(k){
+     var src={passos:r.passos||r.steps,distancia_m:r.distancia_m||r.distance_m,energia_kcal:r.energia_kcal||r.total_energy_burned_kcal,sono_min:r.sono_min||r.sleep_minutes,fc_bpm:r.fc_bpm||r.heart_rate_bpm,fc_repouso_bpm:r.fc_repouso_bpm||r.resting_heart_rate_bpm,peso_kg:r.peso_kg||r.weight_kg}[k];
+     var vv=parseFloat(src); if(!isNaN(vv)){d[k]=vv;n++;}
+   });
+  });
+  save();return n;
+ }
+ function parseCSV(text){
+  var lines=text.trim().split(/\r?\n/);if(lines.length<2)return[];
+  var head=lines[0].split(/[,;]/).map(function(h){return h.trim().toLowerCase()});
+  return lines.slice(1).map(function(l){var p=l.split(/[,;]/);var o={};head.forEach(function(h,i){o[h]=p[i]});return o});
+ }
+ function fmt(v,u){return v===undefined||v===null||isNaN(v)?'—':(Math.round(v*10)/10).toLocaleString('pt-BR')+(u||'')}
+ function render(){
+  var out=document.getElementById('v4Out');if(!out)return;
+  var t=S.days[today()]||{};
+  var dates=Object.keys(S.days).sort().slice(-7);
+  var maxSteps=Math.max.apply(null,dates.map(function(d){return S.days[d].passos||0}).concat([1]));
+  var bars=dates.map(function(d){var p=S.days[d].passos||0;return '<div class="flex items-center gap-2 text-[11px]"><span class="w-16">'+d.slice(5)+'</span><div class="flex-1 h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-3 bg-emerald-500 rounded-full" style="width:'+Math.round(p/maxSteps*100)+'%"></div></div><span class="w-16 text-right font-bold">'+fmt(p)+'</span></div>'}).join('');
+  out.innerHTML=
+   '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">'+
+   [['👣 Passos hoje',fmt(t.passos)],['😴 Sono',t.sono_min?fmt(t.sono_min/60,' h'):'—'],['❤️ Coração',fmt(t.fc_repouso_bpm||t.fc_bpm,' bpm')],['⚖️ Peso',fmt(t.peso_kg,' kg')]].map(function(x){return '<div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800"><div class="text-[11px] text-slate-500">'+x[0]+'</div><div class="font-black">'+x[1]+'</div></div>'}).join('')+'</div>'+
+   (dates.length?'<div class="space-y-1"><div class="text-[11px] font-bold text-slate-500">Passos — últimos '+dates.length+' dias registrados</div>'+bars+'</div>':'<p class="text-xs text-slate-500">Ainda sem dados. Importa o arquivo de saúde ou registra manualmente abaixo.</p>');
+  ['passos','sono','coracao','peso'].forEach(function(k){var el=document.getElementById('v4Perm_'+k);if(el)el.checked=!!S.perms[k]});
+ }
+ function card(){
+  var host=document.getElementById('tab-vida');if(!host||document.getElementById('v4Card'))return;
+  var d=document.createElement('div');d.id='v4Card';
+  d.className='p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4';
+  d.innerHTML=
+  '<h4 class="font-black text-base">❤️ Saúde do celular — Health Connect / Google Fit</h4>'+
+  '<p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> relógio/celular conta passos, sono, coração e peso; tu importas aqui e o painel mostra hoje + últimos dias. <b>Honesto:</b> aplicativo web não lê o Health Connect sozinho — no Android isso é permissão de app nativo. Aqui entra por <b>importação do arquivo</b>, registro manual ou pedômetro com o app aberto. Nada é coletado escondido e dado de saúde fica neste aparelho.</p>'+
+  '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">'+
+  [['passos','👣 Passos/distância'],['sono','😴 Sono'],['coracao','❤️ Coração'],['peso','⚖️ Peso']].map(function(x){return '<label class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 cursor-pointer"><input type="checkbox" id="v4Perm_'+x[0]+'" onchange="v4Perm(\''+x[0]+'\',this.checked)"> '+x[1]+'</label>'}).join('')+'</div>'+
+  '<p class="text-[11px] text-slate-500">Marca só o que queres acompanhar. No celular: <b>Configurações → Health Connect → Permissões de apps</b> libera passos, sono, frequência cardíaca e peso pros apps que tu usas (relógio, Samsung Health/Google Fit). Depois exporta os dados no Health Connect/Google Fit e importa o arquivo aqui.</p>'+
+  '<div id="v4Out" class="space-y-3"></div>'+
+  '<div class="flex flex-wrap gap-2"><label class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">📥 Importar saúde (JSON/CSV)<input type="file" accept=".json,.csv" class="hidden" onchange="v4Import(this)"></label>'+
+  '<button onclick="v4Pedo()" id="v4PedoBtn" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">👣 Pedômetro com app aberto</button>'+
+  '<button onclick="v4Export()" class="px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Exportar meus dados</button>'+
+  '<button onclick="v4Wipe()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Apagar dados de saúde</button></div>'+
+  '<div class="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-2"><h5 class="font-black text-sm">✍️ Registrar hoje manualmente</h5>'+
+  '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">'+
+  '<input id="v4Steps" type="number" min="0" placeholder="Passos" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v4Sleep" type="number" min="0" step="0.1" placeholder="Sono (horas)" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v4Hr" type="number" min="0" placeholder="Coração repouso bpm" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v4Weight" type="number" min="0" step="0.1" placeholder="Peso kg" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm"></div>'+
+  '<button onclick="v4Manual()" class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl">Guardar hoje</button></div>'+
+  '<div id="v4Status" class="text-xs text-slate-500"></div>';
+  host.appendChild(d);render();
+ }
+ window.v4Perm=function(k,v){S.perms[k]=!!v;save();document.getElementById('v4Status').textContent=(v?'✅ ':'⏸️ ')+k+(v?' liberado pra acompanhar. Libera também no Health Connect do celular.':' pausado neste app.')};
+ window.v4Import=function(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  f.text().then(function(text){
+   var rows;
+   try{var j=JSON.parse(text);rows=Array.isArray(j)?j:(j.rows||j.data||j.metrics||[])}
+   catch(e){rows=parseCSV(text)}
+   var n=ingest(rows);render();
+   document.getElementById('v4Status').textContent=n?('✅ Importado: '+n+' valores de saúde guardados neste aparelho.'):'⚠️ Não reconheci valores nesse arquivo. Usa JSON/CSV com data e passos/sono/coração/peso.';
+  }).catch(function(e){document.getElementById('v4Status').textContent='Erro ao ler arquivo: '+e.message});
+ };
+ window.v4Manual=function(){
+  var d=day(today());var n=0;
+  var map={passos:'v4Steps',fc_repouso_bpm:'v4Hr',peso_kg:'v4Weight'};
+  Object.keys(map).forEach(function(k){var v=parseFloat(document.getElementById(map[k]).value);if(!isNaN(v)){d[k]=v;n++}});
+  var h=parseFloat(document.getElementById('v4Sleep').value);if(!isNaN(h)){d.sono_min=Math.round(h*60);n++}
+  save();render();
+  document.getElementById('v4Status').textContent=n?('✅ Guardado hoje: '+n+' valor(es).'):'Preenche pelo menos um campo.';
+ };
+ var pedoOn=false,lastMag=0,lastStep=0;
+ window.v4Pedo=async function(){
+  var btn=document.getElementById('v4PedoBtn'),st=document.getElementById('v4Status');
+  if(pedoOn){pedoOn=false;window.removeEventListener('devicemotion',onMotion);btn.textContent='👣 Pedômetro com app aberto';st.textContent='Pedômetro parado. Passos de hoje guardados.';return}
+  try{
+   if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+     var p=await DeviceMotionEvent.requestPermission();
+     if(p!=='granted'){st.textContent='Permissão de movimento não concedida.';return}
+   }
+  }catch(e){}
+  pedoOn=true;btn.textContent='⏹️ Parar pedômetro ('+((S.days[today()]||{}).passos||0)+' passos)';
+  st.textContent='👣 Contando passos com o app aberto e celular no bolso/mão. Fecha o app, para de contar — é o limite honesto do web.';
+  window.addEventListener('devicemotion',onMotion);
+ };
+ function onMotion(e){
+  var a=e.accelerationIncludingGravity;if(!a)return;
+  var mag=Math.sqrt((a.x||0)*(a.x||0)+(a.y||0)*(a.y||0)+(a.z||0)*(a.z||0));
+  var now=Date.now();
+  if(mag>13&&lastMag<=13&&now-lastStep>300){
+    lastStep=now;var d=day(today());d.passos=(d.passos||0)+1;save();
+    var btn=document.getElementById('v4PedoBtn');if(btn)btn.textContent='⏹️ Parar pedômetro ('+d.passos+' passos)';
+    render();
+  }
+  lastMag=mag;
+ }
+ window.v4Export=function(){
+  var b=new Blob([JSON.stringify({app:'Familia em Foco',kind:'saude',exportedAt:new Date().toISOString(),perms:S.perms,days:S.days},null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='familia-em-foco-saude.json';a.click();
+ };
+ window.v4Wipe=function(){
+  if(!confirm('Apagar todos os dados de saúde guardados neste aparelho?'))return;
+  S={perms:{passos:false,sono:false,coracao:false,peso:false},days:{}};save();render();
+  document.getElementById('v4Status').textContent='🗑️ Dados de saúde apagados deste aparelho.';
+ };
+ window.__v4Test={ingest:ingest,parseCSV:parseCSV,get:function(){return S}};
+ document.addEventListener('DOMContentLoaded',card);if(document.readyState!=='loading')card();
+})();
+</script>
+
 </body>
 </html>
