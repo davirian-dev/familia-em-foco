@@ -1,0 +1,7 @@
+{
+  "input": "./dist",
+  "intensity": "balanced",
+  "emitManifest": false,
+  "llmDirectives": false,
+  "seed": "bla-6ed0fa765b3c9d669ac903cdb7f19bb6"
+}

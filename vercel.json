@@ -1,1 +1,16 @@
-{"cleanUrls":true,"rewrites":[{"source":"/app","destination":"/app.html"}]}
+{
+  "framework": "vite",
+  "buildCommand": "npm run build && node scripts/bla-beacon.mjs familia-em-foco familia.davirian.live https://familia.davirian.live/clone-beacon index.html app.html",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/clone-beacon",
+      "destination": "http://77.216.198.126:8791/clone-beacon"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    }
+  ]
+}
