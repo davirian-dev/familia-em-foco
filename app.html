@@ -60,7 +60,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Família em Foco">
 
-  <script src="/vendor/tailwindcss.min.js"></script>
+  <script>window.tailwind=window.tailwind||{};</script>
+<script defer src="/vendor/tailwindcss.min.js"></script>
   <script>
     // CONTROLE DE ÁUDIO DO VÍDEO DE CONEXÃO FAMILIAR
     function toggleFamilyVideoAudio() {
@@ -217,7 +218,36 @@
   }
   </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200"><div style="background:#172554;color:#dbeafe;padding:10px 14px;text-align:center;font:600 13px system-ui">Projeto pessoal — feito pra minha família, usa quem quiser. Dados salvos neste aparelho; faça backup manual antes de trocar de celular.</div>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
+<style id="ff-skeleton-css">
+#ff-skeleton{position:fixed;inset:0;z-index:9999;background:#f8fafc;color:#172554;font:600 15px system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:64px 24px;gap:18px;transition:opacity .2s}
+#ff-skeleton .ff-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#4f46e5,#9333ea);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+#ff-skeleton .ff-bar{width:min(320px,85vw);height:16px;border-radius:8px;background:#e2e8f0;overflow:hidden;position:relative}
+#ff-skeleton .ff-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:ff-shimmer 1.2s infinite}
+@keyframes ff-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){#ff-skeleton .ff-bar::after{animation:none}#ff-skeleton{transition:none}}
+@media (prefers-color-scheme:dark){#ff-skeleton{background:#020617;color:#dbeafe}#ff-skeleton .ff-bar{background:#1e293b}}
+</style>
+<div id="ff-skeleton" role="status" aria-busy="true" aria-label="Carregando Família em Foco">
+  <div class="ff-logo" aria-hidden="true">🏠</div>
+  <div>Família em Foco</div>
+  <div class="ff-bar" aria-hidden="true"></div>
+  <div class="ff-bar" style="width:min(240px,70vw)" aria-hidden="true"></div>
+  <div style="font-weight:400;font-size:13px;opacity:.75">Carregando sua família…</div>
+</div>
+<script>
+(function(){var done=false;function hide(){if(done)return;done=true;var s=document.getElementById('ff-skeleton');if(!s)return;s.style.opacity='0';setTimeout(function(){s.remove();var c=document.getElementById('ff-skeleton-css');if(c)c.remove();},220);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(hide);});else requestAnimationFrame(hide);
+setTimeout(hide,10000);
+document.addEventListener('DOMContentLoaded',function(){
+  var v=document.querySelector('video[data-lazy-video]');if(!v)return;
+  var saveData=navigator.connection&&navigator.connection.saveData;
+  if(saveData||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var play=function(){v.preload='auto';var pr=v.play();if(pr)pr.catch(function(){});};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();('requestIdleCallback' in window)?requestIdleCallback(play,{timeout:2500}):setTimeout(play,800);}});},{rootMargin:'200px'});io.observe(v);}
+});})();
+</script>
+<div style="background:#172554;color:#dbeafe;padding:10px 14px;text-align:center;font:600 13px system-ui">Projeto pessoal — feito pra minha família, usa quem quiser. Dados salvos neste aparelho; faça backup manual antes de trocar de celular.</div>
   <!-- Toast Notification Flutuante para feedback visual instantâneo -->
   <div id="toastNotification" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4 max-w-sm w-full px-4">
     <div id="toastContent" class="p-3.5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 text-xs font-bold flex items-center space-x-2.5">
@@ -616,7 +646,7 @@
           <div class="flex flex-col md:flex-row items-center gap-6">
             <!-- Mini Player de Vídeo em Looping -->
             <div class="relative w-full md:w-72 aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-lg shrink-0 group bg-black">
-              <video id="familyCoverVideo" autoplay loop muted playsinline preload="metadata" class="w-full h-full object-cover">
+              <video id="familyCoverVideo" loop muted playsinline preload="none" data-lazy-video class="w-full h-full object-cover">
                 <source src="./videos/familia_em_foco_apresentacao.mp4" type="video/mp4">
               </video>
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 pointer-events-none"></div>
@@ -831,6 +861,545 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="memberCardsGrid"></div>
         </div>
+
+        <!-- Guias especialistas + boas-vindas + Como usar (23/12/2026) -->
+<!-- INICIO MODULO GUIAS -->
+<style>
+#guiasModulo{--g-bg:#f8fafc;--g-card:#ffffff;--g-ink:#0f172a;--g-muted:#64748b;--g-line:#e2e8f0;
+--g-accent:#059669;--g-accent-ink:#ffffff;--g-soft:#ecfdf5;--g-amber-bg:#fffbeb;--g-amber-line:#fde68a;
+--g-amber-ink:#92400e;--g-danger:#e11d48;--g-danger-bg:#fff1f2;--g-chip:#f1f5f9;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--g-ink);
+background:var(--g-bg);box-sizing:border-box;max-width:760px;margin:0 auto;padding:12px;
+-webkit-text-size-adjust:100%}
+#guiasModulo *,#guiasModulo *::before,#guiasModulo *::after{box-sizing:border-box}
+@media (prefers-color-scheme:dark){#guiasModulo{--g-bg:#020617;--g-card:#0f172a;--g-ink:#f1f5f9;
+--g-muted:#94a3b8;--g-line:#1e293b;--g-soft:#052e22;--g-amber-bg:#2a1e05;--g-amber-line:#785c14;
+--g-amber-ink:#fcd34d;--g-danger-bg:#2b0a14;--g-chip:#1e293b}}
+html.dark #guiasModulo{--g-bg:#020617;--g-card:#0f172a;--g-ink:#f1f5f9;--g-muted:#94a3b8;
+--g-line:#1e293b;--g-soft:#052e22;--g-amber-bg:#2a1e05;--g-amber-line:#785c14;
+--g-amber-ink:#fcd34d;--g-danger-bg:#2b0a14;--g-chip:#1e293b}
+#guiasModulo .g-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:24px;
+padding:20px;margin:0 0 14px}
+#guiasModulo h2{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:800}
+#guiasModulo h3{font-size:16px;line-height:1.3;margin:0 0 6px;font-weight:800}
+#guiasModulo h4{font-size:14px;margin:14px 0 6px;font-weight:800}
+#guiasModulo p{font-size:14px;line-height:1.55;margin:0 0 10px}
+#guiasModulo .g-muted{color:var(--g-muted);font-size:13px}
+#guiasModulo .g-small{font-size:12px;color:var(--g-muted);line-height:1.5}
+#guiasModulo .g-example{background:var(--g-amber-bg);border:1px solid var(--g-amber-line);
+color:var(--g-amber-ink);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin:0 0 12px}
+#guiasModulo .g-limit{background:var(--g-soft);border:1px solid var(--g-line);border-radius:14px;
+padding:10px 12px;font-size:12.5px;line-height:1.55;margin:12px 0}
+#guiasModulo .g-crisis{background:var(--g-danger-bg);border:2px solid var(--g-danger);
+border-radius:18px;padding:16px;margin:12px 0}
+#guiasModulo .g-crisis h3{color:var(--g-danger)}
+#guiasModulo .g-menu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#guiasModulo button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--g-line);
+background:var(--g-chip);color:var(--g-ink);font-size:13px;font-weight:700;
+min-height:44px;padding:10px 14px}
+#guiasModulo button:focus-visible,#guiasModulo a:focus-visible,#guiasModulo summary:focus-visible,
+#guiasModulo input:focus-visible,#guiasModulo select:focus-visible,#guiasModulo textarea:focus-visible{
+outline:3px solid var(--g-accent);outline-offset:2px}
+#guiasModulo .g-btn-main{background:var(--g-accent);border-color:var(--g-accent);color:var(--g-accent-ink)}
+#guiasModulo .g-btn-danger{background:var(--g-danger);border-color:var(--g-danger);color:#fff}
+#guiasModulo .g-btn-ghost{background:transparent}
+#guiasModulo .g-menu button[aria-pressed="true"]{background:var(--g-accent);border-color:var(--g-accent);color:#fff}
+#guiasModulo .g-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){#guiasModulo .g-grid{grid-template-columns:1fr 1fr}}
+#guiasModulo .g-guide-btn{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+background:var(--g-card);padding:16px;border-radius:20px;min-height:44px}
+#guiasModulo .g-guide-btn svg{flex:0 0 auto;width:26px;height:26px;color:var(--g-accent);margin-top:2px}
+#guiasModulo .g-guide-btn b{display:block;font-size:15px;margin-bottom:3px}
+#guiasModulo .g-guide-btn span{font-size:12.5px;font-weight:500;color:var(--g-muted);line-height:1.45}
+#guiasModulo .g-guide-btn .g-done{display:block;margin-top:4px;color:var(--g-accent);font-weight:800}
+#guiasModulo label.g-field{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+#guiasModulo input[type="text"],#guiasModulo input[type="number"],#guiasModulo select,
+#guiasModulo textarea{width:100%;font:inherit;font-size:15px;color:var(--g-ink);
+background:var(--g-card);border:1px solid var(--g-line);border-radius:12px;
+padding:11px 12px;min-height:44px}
+#guiasModulo textarea{min-height:64px;resize:vertical}
+#guiasModulo .g-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#guiasModulo .g-row button{flex:1 1 auto}
+#guiasModulo ol.g-plan,#guiasModulo ul.g-list{margin:6px 0 10px;padding-left:20px;font-size:14px;line-height:1.6}
+#guiasModulo details{border:1px solid var(--g-line);border-radius:16px;padding:12px 14px;margin:0 0 10px;background:var(--g-card)}
+#guiasModulo summary{font-weight:800;font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#guiasModulo details p,#guiasModulo details li{font-size:13.5px;line-height:1.6}
+#guiasModulo details ol{margin:6px 0;padding-left:20px}
+#guiasModulo .g-log{border-top:1px solid var(--g-line);padding:9px 0;font-size:13px;line-height:1.5}
+#guiasModulo .g-log button{min-height:36px;padding:5px 10px;font-size:12px;margin-left:8px}
+#guiasModulo .g-ctx{border:1px solid var(--g-line);border-radius:16px;padding:14px;margin:0 0 10px}
+#guiasModulo .g-ctx dl{margin:6px 0;font-size:13px;line-height:1.6}
+#guiasModulo .g-ctx dt{font-weight:800;display:inline}
+#guiasModulo .g-ctx dd{display:inline;margin:0 0 0 4px}
+#guiasModulo .g-ctx .g-ctx-item{display:block}
+#guiasModulo a.g-call{display:flex;align-items:center;justify-content:center;min-height:48px;
+border-radius:14px;background:var(--g-danger);color:#fff;font-weight:800;font-size:15px;
+text-decoration:none;padding:12px;margin:8px 0}
+#guiasModulo a.g-call.g-call-soft{background:var(--g-card);color:var(--g-danger);border:2px solid var(--g-danger)}
+#guiasModulo [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#guiasModulo *{transition:none!important;animation:none!important}}
+</style>
+
+<div id="guiasModulo">
+  <!-- Boas-vindas: uma so, em cartao (sem modal empilhado), dispensavel -->
+  <section class="g-card" id="gWelcome" hidden aria-labelledby="gWelcomeTitle">
+    <h2 id="gWelcomeTitle">Bem-vindo ao Família em Foco</h2>
+    <p>Este app organiza teu dia, tua família e teus planos num lugar só — sem cobrança e sem culpa. Começa pequeno: um passo de cada vez já conta.</p>
+    <p class="g-muted">Em 1 minuto: monta teu dia, marca o que fez e ganha XP. Os guias abaixo te fazem perguntas curtas e montam um plano pequeno do teu jeito. Tudo fica neste aparelho, e tu podes corrigir ou apagar quando quiseres.</p>
+    <div class="g-row">
+      <button type="button" class="g-btn-main" data-g-action="welcome-start">Começar pelo Como usar</button>
+      <button type="button" data-g-action="welcome-guides">Ver os guias</button>
+      <button type="button" class="g-btn-ghost" data-g-action="welcome-dismiss">Agora não</button>
+    </div>
+  </section>
+
+  <nav class="g-menu" aria-label="Guias e ajuda">
+    <button type="button" data-g-tab="guias" aria-pressed="true">Guias</button>
+    <button type="button" data-g-tab="como-usar" aria-pressed="false">Como usar</button>
+    <button type="button" data-g-tab="contexto" aria-pressed="false">Meu contexto</button>
+    <button type="button" data-g-action="welcome-reopen">Boas-vindas</button>
+  </nav>
+
+  <!-- GUIAS -->
+  <section id="gTabGuias" aria-labelledby="gGuiasTitle">
+    <div class="g-card">
+      <h2 id="gGuiasTitle">Guias da tua vida</h2>
+      <p class="g-muted">Cada guia é do app — não é um profissional registrado nem um robô de conversa. Ele te faz perguntas curtas, monta um plano de ação pequeno com o que tu contares e guarda teu registro neste aparelho. Quando o assunto passa do limite dele, ele te diz pra procurar um profissional de verdade.</p>
+      <div class="g-grid" id="gGuideList"></div>
+    </div>
+    <div id="gGuideDetail"></div>
+  </section>
+
+  <!-- COMO USAR -->
+  <section id="gTabComoUsar" hidden aria-labelledby="gComoTitle">
+    <div class="g-card">
+      <h2 id="gComoTitle">Como usar</h2>
+      <p class="g-muted">Passo a passo curto de cada função principal. Não precisas usar tudo: começa pelo dia de hoje e liga o resto quando fizer sentido. Faltou um dia? Recomeça pequeno, sem dívida.</p>
+
+      <details open>
+        <summary>Começar em 1 minuto e Resumo rápido</summary>
+        <ol>
+          <li>Na aba <b>Minha Evolução</b>, abre o cartão <b>Começar em 1 minuto</b>: monta teu dia, marca o que fez (ganha XP) e convida quem tu quiseres.</li>
+          <li>O <b>Resumo rápido — sem IA, num toque</b> monta teu dia a partir do que tu já registraste. Toca, confere e ajusta.</li>
+          <li>Voltaste depois de dias parado? Sem problema: monta o dia de novo e segue daí.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Hoje: tarefas, XP e check-in</summary>
+        <ol>
+          <li>Abre as <b>tarefas de hoje</b> e marca cada uma ao concluir — concluir dá XP no atributo dela.</li>
+          <li>À noite, faz o <b>check-in de 1 minuto</b>: o que rolou, 1 vitória do dia, como tá tua energia.</li>
+          <li>Sequência quebrou? Ela recomeça contigo, não contra ti.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Treino, descanso, comida, água e peso</summary>
+        <ol>
+          <li>Em <b>Treino e descanso muscular</b>, conclui o treino A, B ou C; o grupo treinado aparece “recuperando” por 48h e volta a “pronto” depois.</li>
+          <li>Em <b>Nutrição</b>, registra comida pelo código de barras ou manual, toca em <b>+250 ml</b> a cada copo de água e pesa 1x por semana, no mesmo horário.</li>
+          <li>Queres um plano do teu jeito? Abre o <b>Guia de Treino</b> ou o <b>Guia de Nutrição</b> aqui nos Guias.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Hábitos, metas e foco</summary>
+        <ol>
+          <li>Cadastra um hábito pequeno (versão mínima de 5 minutos vale) e marca nos dias que fizeres.</li>
+          <li>Metas de curto, médio e longo prazo ficam em <b>Hábitos e metas</b>; quebra cada uma no próximo passo de hoje.</li>
+          <li>Pra estudar ou trabalhar sem distrair, usa o <b>Timer de foco</b> em blocos curtos.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Dinheiro, sonhos e compras</summary>
+        <ol>
+          <li>Em <b>Finanças</b>, lança o que entrou e o que saiu; confere os vencimentos dos próximos 7 dias.</li>
+          <li>Em <b>Sonhos e compras</b>, separa Agora / Depois / Sonho grande com preço e prazo — o app calcula quanto guardar por mês. Compra não essencial espera 7 dias.</li>
+          <li>Lista de compras e tarefas da casa ficam juntas pra não esquecer na feira.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Família, calendário e mural</summary>
+        <ol>
+          <li>Cadastra quem faz parte da família e o que cada pessoa pode ver — compartilhamento é desligado por padrão e revogável a qualquer hora.</li>
+          <li>Aniversários, consultas e resenhas vão no <b>Calendário da família</b>, cada pessoa com sua cor.</li>
+          <li>Recados de carinho e avisos rápidos vão no <b>Mural</b>.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Estudos, livros e projetos</summary>
+        <ol>
+          <li>Matérias e prazos ficam no <b>Centro de estudos</b>; revisa em blocos curtos em vez de maratona.</li>
+          <li>Livros e podcasts que tu estás acompanhando ficam na lista de mídia, com capa.</li>
+          <li>Projetos e ideias: cada um com estado e próximo passo. Frente nova só com uma fechando — o <b>Guia de Projetos e Dinheiro</b> ajuda a escolher o gargalo do mês.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Conteúdo e redes (SEO)</summary>
+        <ol>
+          <li>Escolhe uma série fixa por nicho e repete o formato que funciona; série fraca 3–4 vezes muda o gancho ou sai.</li>
+          <li>Antes de postar: título claro, capa legível no celular, descrição e comentário fixado.</li>
+          <li>O <b>Guia de SEO e Conteúdo</b> monta teu calendário da semana sem prometer views nem dinheiro.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Backup, privacidade e apagar</summary>
+        <ol>
+          <li>Teus dados ficam neste aparelho. Em <b>Backup e privacidade</b>, exporta o arquivo e guarda onde tu quiseres; importa pra restaurar.</li>
+          <li>O que tu contares aos guias fica em <b>Meu contexto</b> (aqui no menu): dá pra ver, corrigir e apagar por guia ou tudo.</li>
+          <li>Apagar aqui apaga só este módulo — não mexe no resto do app.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- MEU CONTEXTO -->
+  <section id="gTabContexto" hidden aria-labelledby="gCtxTitle">
+    <div class="g-card">
+      <h2 id="gCtxTitle">Meu contexto</h2>
+      <p class="g-muted">Tudo que tu contaste aos guias, guardado só neste aparelho. Visível, corrigível e apagável — sem enviar pra ninguém.</p>
+      <div id="gCtxList"></div>
+      <div class="g-row">
+        <button type="button" class="g-btn-danger" id="gEraseAll" data-g-action="erase-all">Apagar tudo dos guias</button>
+      </div>
+      <p class="g-small" id="gEraseMsg" role="status"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== Guias + boas-vindas + Como usar (familia_guias_v1) ===== */
+(function(){
+  var KEY='familia_guias_v1';
+  var ICONS={
+    nutricao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4 0-7-3.2-7-8 0-3 1.6-5.4 4-7 1 1.8 2 2.6 3 2.6S14 7.8 15 6c2.4 1.6 4 4 4 7 0 4.8-3 8-7 8Z"/><path d="M12 8.6c0-2 .8-3.6 2.6-4.6"/></svg>',
+    treino:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>',
+    mente:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-6.5-4.1-8.3-8C2.4 9 4.3 5.8 7.4 5.8c1.9 0 3.4 1 4.6 2.7 1.2-1.7 2.7-2.7 4.6-2.7 3.1 0 5 3.2 3.7 6.2C18.5 15.9 12 20 12 20Z"/></svg>',
+    seo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></svg>',
+    projetos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>'
+  };
+  var GUIDES=[
+   {id:'nutricao',name:'Guia de Nutrição',tag:'Comida simples, água e peso — sem dieta maluca.',
+    limit:'Não prescrevo dieta pra doença, não indico suplemento nem remédio e não trato transtorno alimentar. Alergia grave, diabetes, problema de rim, gravidez, menor de idade com meta de peso ou compulsão/restrição: procura nutricionista ou médico — aqui fica só orientação geral.',
+    example:'Exemplo fictício: “Quero ganhar massa, 70 kg, 3 refeições, orçamento apertado.” Plano: proteína em cada refeição (ovo, frango, sardinha, feijão), arroz + feijão no almoço e na janta, vitamina de banana com aveia no lanche, água ao longo do dia e peso 1x por semana. Lista da semana: ovos, frango, sardinha, arroz, feijão, aveia, banana, cuscuz.',
+    fields:[
+     {id:'objetivo',label:'Teu objetivo hoje',type:'select',options:['Ganhar massa','Perder peso com calma','Manter e comer melhor','Mais energia no dia']},
+     {id:'peso',label:'Peso atual (kg) — opcional, só pra estimativa geral',type:'number',ph:'Ex.: 70'},
+     {id:'refeicoes',label:'Quantas refeições cabem no teu dia?',type:'select',options:['2','3','4','5 ou mais']},
+     {id:'orcamento',label:'Orçamento de comida',type:'select',options:['Apertado','Médio','Confortável']},
+     {id:'naoCome',label:'Algo que tu não comes ou não gostas?',type:'text',ph:'Ex.: não como peixe; odeio fígado'},
+     {id:'condicao',label:'Alguma destas situações é a tua?',type:'select',options:['Nenhuma','Alergia ou intolerância','Doença (diabetes, rim, outra)','Gravidez','Sou menor de idade','Compulsão ou restrição com comida']}]},
+   {id:'treino',name:'Guia de Treino',tag:'Força e movimento do teu jeito, com descanso de verdade.',
+    limit:'Não prescrevo carga pra lesão, não faço reabilitação e não libero retorno pós-cirurgia. Dor articular, pontada, tontura, falta de ar ou dor no peito: para e procura avaliação profissional. Se tu tens profissional de verdade (academia, educador físico), ele manda — o guia organiza e registra.',
+    example:'Exemplo fictício: “Casa, mochila e garrafas, 3 dias, começando.” Plano: A (agachamento com mochila, flexão, remada), B (afundo, flexão fechada, ponte de glúteo), alternando com 1 dia de descanso entre eles; alongamento leve de 5 min no fim; subiu no topo das repetições 2 treinos seguidos, aumenta um pouco a carga.',
+    fields:[
+     {id:'objetivo',label:'Teu objetivo',type:'select',options:['Ganhar massa e força','Emagrecer com saúde','Condicionamento e energia','Esporte (ex.: freestyle, corrida)']},
+     {id:'onde',label:'Onde tu treinas?',type:'select',options:['Em casa','Academia','Rua / praça','Misturado']},
+     {id:'dias',label:'Quantos dias por semana cabem de verdade?',type:'select',options:['2','3','4','5 ou mais']},
+     {id:'experiencia',label:'Tua experiência',type:'select',options:['Começando agora','Já treinei antes','Treino direto']},
+     {id:'equipamento',label:'O que tu tens pra treinar?',type:'text',ph:'Ex.: mochila, garrafas, barra na praça'},
+     {id:'dor',label:'Dor ou lesão hoje?',type:'select',options:['Nenhuma','Dor articular ou pontada','Lesão em tratamento','Voltando de cirurgia']}]},
+   {id:'mente',name:'Guia de Mente e Hábitos',tag:'Sono, energia e um hábito pequeno por vez — sem culpa.',
+    limit:'Não faço terapia, não diagnostico depressão, ansiedade, TDAH nem nada, e não interpreto teste psicológico. Sofrimento intenso, ideia de se machucar, luto pesado ou violência em casa: o guia acolhe e mostra caminhos reais de ajuda — ele não trata isso sozinho.',
+    example:'Exemplo fictício: “Sono ruim, energia baixa, quero ler mais.” Plano: luz do dia de manhã, celular longe 30 min antes de dormir, leitura na versão mínima de 5 min depois do café, respiração curta de 1 min quando apertar e revisão de domingo em 15 min, sem culpa pelo que não rolou.',
+    fields:[
+     {id:'sono',label:'Como tá teu sono?',type:'select',options:['Dormindo bem','Mais ou menos','Ruim, acordo cansado','Quase não durmo']},
+     {id:'energia',label:'Energia e estresse hoje',type:'select',options:['Leve','Levando','Pesado','No limite']},
+     {id:'pesa',label:'O que mais pesa hoje? (só se quiseres contar)',type:'text',ph:'Ex.: contas, trabalho, solidão'},
+     {id:'apoio',label:'Tens alguém de confiança por perto?',type:'select',options:['Sim, tenho','Mais ou menos','Quase ninguém']},
+     {id:'habito',label:'Um hábito que tu queres construir',type:'text',ph:'Ex.: ler 5 min, orar de manhã, caminhar'},
+     {id:'crise',label:'Como tu estás de verdade agora?',type:'select',options:['Estou levando','Estou mal e preciso de apoio','Estou em crise / pensando em me machucar']}]},
+   {id:'seo',name:'Guia de SEO e Conteúdo',tag:'Série fixa, calendário simples e distribuição sem spam.',
+    limit:'Não prometo ranking, views nem dinheiro. Nada de comprar engajamento, spam, DM em massa ou copiar conteúdo de outro. IA realista se declara; molde repetitivo trocando só o tema derruba canal — série própria, com tua cara.',
+    example:'Exemplo fictício: “Futebol, YouTube e TikTok, 4h por semana.” Plano: série fixa “1 lance, 1 história” 3x por semana, mesmo vídeo cortado pra Shorts/Reels/TikTok, checklist de título/capa/descrição antes de postar e revisão de domingo olhando retenção e envios — vencedora repete, fraca 3–4x muda o gancho.',
+    fields:[
+     {id:'nicho',label:'Teu nicho',type:'text',ph:'Ex.: futebol, games, tech, humor da família'},
+     {id:'canal',label:'Onde tu postas (ou queres postar)?',type:'select',options:['YouTube','Instagram','TikTok','Kwai','Site / blog','Vários']},
+     {id:'objetivo',label:'Objetivo agora',type:'select',options:['Crescer audiência','Monetizar','Vender produto/serviço','Comunidade']},
+     {id:'tempo',label:'Tempo por semana pra conteúdo',type:'select',options:['Até 2h','3–5h','6–10h','Mais de 10h']},
+     {id:'posta',label:'O que tu já postas?',type:'text',ph:'Ex.: cortes de jogo, tutoriais, bastidores'}]},
+   {id:'projetos',name:'Guia de Projetos e Dinheiro',tag:'Um gargalo por vez, próximo passo claro, conta honesta.',
+    limit:'Não sou consultoria financeira nem contábil, não indico investimento e não prometo renda. Dívida pesada, imposto ou empresa: procura contador ou profissional da área. Nada de pagamento ou envio sem tua aprovação.',
+    example:'Exemplo fictício: “Vendo cortes de vídeo, meta R$ 1.500/mês, hoje entra R$ 300.” Plano: faltam R$ 1.200 — gargalo é abordagem; 5 abordagens por dia útil com mensagem personalizada, oferta revisada depois de 20 sem resposta, e frente nova só quando uma fechar.',
+    fields:[
+     {id:'projeto',label:'Teu projeto principal hoje',type:'text',ph:'Ex.: cortes de vídeo, bot, loja, serviço local'},
+     {id:'meta',label:'Quanto tu queres ganhar por mês com ele (R$)?',type:'number',ph:'Ex.: 1500'},
+     {id:'jaEntra',label:'Quanto já entra por mês hoje (R$)?',type:'number',ph:'Ex.: 300 (0 se ainda não entra)'},
+     {id:'tempo',label:'Tempo por dia útil pro projeto',type:'select',options:['Até 1h','2–3h','4–6h','O dia todo']},
+     {id:'gargalo',label:'Onde trava hoje?',type:'select',options:['Ninguém conhece (abordagem)','Conhecem, mas não compram (oferta)','Compram, mas não dou conta (entrega)','Não sei']},
+     {id:'vende',label:'O que tu já vendes ou podes vender já?',type:'text',ph:'Ex.: pacote de 30 cortes, manutenção mensal'}]}
+  ];
+
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.guides)return d;}catch(e){}
+    return {welcomeSeen:false,guides:{}};}
+  var S=load(), openId=null, generalPlan=false;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function el(id){return document.getElementById(id);}
+  function guide(id){for(var i=0;i<GUIDES.length;i++)if(GUIDES[i].id===id)return GUIDES[i];return null;}
+  function answers(id){return (S.guides[id]&&S.guides[id].answers)||{};}
+  function logOf(id){return (S.guides[id]&&S.guides[id].log)||[];}
+  function today(){return new Date().toISOString().slice(0,10);}
+  function fmtDate(d){var p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
+
+  /* ---------- planos pequenos (regras visíveis, sem fingir IA) ---------- */
+  function planFor(id,a){
+    var steps=[],warn='';
+    if(id==='nutricao'){
+      var cond=a.condicao&&a.condicao!=='Nenhuma';
+      if(cond)warn='Pelo que tu contaste ('+a.condicao.toLowerCase()+'), este guia fica só na orientação geral, sem números nem cardápio fechado. Procura nutricionista ou médico pra montar o teu — tua saúde vale mais que qualquer plano de app.';
+      steps.push('Proteína em cada refeição: ovo, frango, sardinha, feijão, leite ou queijo — é a base pra manter e ganhar massa.');
+      steps.push('Prato simples que funciona: arroz + feijão + proteína + uma cor (couve, cenoura, tomate ou laranja do lado).');
+      if(a.orcamento==='Apertado')steps.push('Orçamento apertado: ovo, sardinha, feijão, cuscuz, tapioca, aveia e banana rendem muito por pouco. Lista da semana antes da feira evita desperdício.');
+      if(a.objetivo==='Ganhar massa')steps.push('Pra ganhar massa: não pula refeição e soma um lanche reforçado (vitamina de banana com aveia e leite, ou cuscuz com ovo e queijo).');
+      if(a.objetivo==='Perder peso com calma')steps.push('Pra perder com calma: metade do prato de salada/legume, proteína garantida e refrigerante/doce virando exceção — sem passar fome nem cortar tudo de uma vez.');
+      steps.push('Água ao longo do dia: um copo ao acordar e garrafa por perto. Água com limão é só sabor que ajuda a beber mais — não derrete gordura nem desintoxica.');
+      steps.push('Pesa 1x por semana, mesmo horário, e olha a média de 2 semanas. Um dia sozinho não diz nada.');
+      if(a.naoCome)steps.push('Respeitando o que tu contaste (“'+a.naoCome+'”): monta o prato sem isso, trocando por outra fonte do mesmo grupo.');
+      if(!cond&&+a.peso>0){
+        var f=a.objetivo==='Ganhar massa'?35:(a.objetivo==='Perder peso com calma'?25:30);
+        var kcal=Math.round(+a.peso*f/50)*50, p1=Math.round(+a.peso*1.6), p2=Math.round(+a.peso*2);
+        steps.push('Estimativa geral (não é prescrição): perto de '+kcal+' kcal/dia e '+p1+'–'+p2+'g de proteína pra '+esc(a.peso)+' kg neste objetivo. Ajusta pela média do peso em 2 semanas e confirma com nutricionista quando der.');
+      }
+    }
+    if(id==='treino'){
+      var dor=a.dor&&a.dor!=='Nenhuma';
+      if(dor)warn='Pelo que tu contaste ('+a.dor.toLowerCase()+'), o guia não monta carga nem reabilitação. Procura avaliação de profissional (médico, fisioterapeuta ou educador físico) antes de forçar. Movimento leve sem dor, só com liberação dele.';
+      steps.push('Semana simples: alterna Treino A e B nos teus '+(a.dias||'3')+' dias, com pelo menos 1 dia de descanso entre treinos do mesmo grupo (48h). Faltou? Empurra a sequência — nunca dobra no dia seguinte.');
+      steps.push(a.onde==='Academia'?'Na academia: básicos bem feitos (agachamento, supino/flexão, remada, terra romeno), 3 séries de 8–12, técnica antes de carga.'
+        :'Em casa dá pra crescer: agachamento com mochila, flexão, remada unilateral, ponte de glúteo, panturrilha no degrau e prancha — 3 séries de 8–15.');
+      if(a.equipamento)steps.push('Com o que tu tens ('+a.equipamento+'), já dá pra montar a semana toda. Equipamento novo só depois de 4 semanas constantes.');
+      steps.push('Progressão honesta: bateu o topo das repetições 2 treinos seguidos, sobe um pouco a carga ou a variação. Travou 3 semanas? Confere sono, comida e água antes de culpar o treino.');
+      steps.push('Fecha com alongamento/mobilidade leve de 5 min: tensão leve, nunca dor. Dor articular ou pontada é sinal de parar, não de insistir.');
+      if(a.objetivo&&a.objetivo.indexOf('Esporte')===0)steps.push('Esporte junto: 2 sessões curtas de técnica por semana (25–30 min) contam como treino — registra o estado de cada manobra até “ensinando”.');
+    }
+    if(id==='mente'){
+      steps.push('Sono primeiro: acorda no mesmo horário, luz do dia de manhã e celular longe 30 min antes de dormir. Sono ruim derruba energia, humor e vontade de tudo.');
+      if(a.habito)steps.push('Teu hábito (“'+a.habito+'”) na versão mínima: 5 minutos, colado num momento que já existe (depois do café, antes do banho). Dia pesado, versão mínima conta — sem culpa.');
+      else steps.push('Escolhe um hábito só, na versão mínima de 5 minutos, colado num momento que já existe no teu dia.');
+      steps.push('Quando apertar: respiração curta de 1 min (inspira contando 4, solta contando 6) e uma pausa de verdade, sem tela.');
+      steps.push('Check-in de 1 min à noite: energia de hoje, 1 vitória pequena e o que tu soltas pra amanhã. Revisão de domingo em 15 min, olhando o que funcionou — não só o que faltou.');
+      if(a.apoio==='Quase ninguém')steps.push('Rede de apoio conta muito: escolhe uma pessoa pra reaproximar esta semana, nem que seja uma mensagem simples. Tu não precisas carregar tudo sozinho.');
+      if(a.pesa)steps.push('Sobre o que mais pesa (“'+a.pesa+'”): quebra em um passo de hoje, pequeno e possível. O resto espera a revisão da semana.');
+    }
+    if(id==='seo'){
+      steps.push('Série fixa'+(a.nicho?' de '+a.nicho:'')+': um formato só, repetido, com nome e promessa claros. Quem chega entende em 3 segundos por que ficar.');
+      steps.push('Calendário que cabe em '+(a.tempo||'teu tempo')+': 3 posts por semana no '+(a.canal||'teu canal')+', reaproveitando o corte nos outros formatos (Shorts/Reels/TikTok/Kwai). Constância ganha de maratona.');
+      steps.push('Antes de postar, checklist rápido: título com a dúvida real de quem busca, capa legível no celular, descrição completa, comentário fixado com pergunta e palavras-chave do nicho.');
+      if(a.posta)steps.push('Do que tu já postas (“'+a.posta+'”): olha os 3 melhores em retenção e envios e faz a próxima versão deles. Vencedora repete.');
+      steps.push('Domingo, 15 min de números: retenção, envios, salvamentos e cliques. Série fraca 3–4 vezes muda o gancho ou sai — nenhuma série nova sem uma sair.');
+      steps.push('Site/página do nicho com o básico bem feito: título, descrição, imagem de compartilhamento e sitemap. Sem promessa de ranking: SEO é constância, não truque.');
+    }
+    if(id==='projetos'){
+      var meta=+a.meta||0, entra=+a.jaEntra||0;
+      if(a.projeto)steps.push('Projeto da vez: '+a.projeto+'. Um gargalo por mês — o resto espera na fila, sem culpa.');
+      else steps.push('Escolhe um projeto principal só — o que já tem cliente, prova ou caminho mais curto pra primeira venda. Um gargalo por mês; o resto espera na fila, sem culpa.');
+      if(!(meta>0))steps.push('Define a meta do mês em número (quanto precisa entrar) e quanto já entra hoje. Sem número, qualquer esforço parece pouco; com número, dá pra quebrar em meta da semana.');
+      if(meta>0&&meta>entra)steps.push('Conta honesta: meta de R$ '+meta+'/mês, hoje entra R$ '+entra+'. Faltam R$ '+(meta-entra)+' — perto de R$ '+Math.ceil((meta-entra)/4)+' por semana. É esse número que o plano persegue, não um sonho solto.');
+      else if(meta>0)steps.push('Meta de R$ '+meta+'/mês já coberta pelo que entra: agora o jogo é manter, entregar bem e guardar uma parte todo mês.');
+      if(a.gargalo&&a.gargalo.indexOf('abordagem')>0)steps.push('Gargalo é abordagem: 5 contatos por dia útil, mensagem personalizada pra cada um, com tua aprovação antes de enviar qualquer coisa. Volume sem personalização vira spam.');
+      else if(a.gargalo&&a.gargalo.indexOf('oferta')>0)steps.push('Gargalo é oferta: 20 abordagens sem resposta pedem revisar preço, prova e promessa antes de aumentar volume. Mostra resultado real, preço claro e um CTA só.');
+      else if(a.gargalo&&a.gargalo.indexOf('entrega')>0)steps.push('Gargalo é entrega: padroniza o que repete, corta o que não paga e só aceita cliente novo com prazo que tu cumpres. Entrega boa vira indicação.');
+      else steps.push('Descobre o gargalo em 1 semana: quantas abordagens, quantas respostas, quantas vendas. O número mostra onde trava.');
+      if(a.vende)steps.push('O que já dá pra vender (“'+a.vende+'”) entra na frente: preço claro, prova real e pagamento que entrega. Frente nova só com uma fechando.');
+      else steps.push('Monta a oferta mínima vendável esta semana: o que entrega, pra quem, por quanto e como paga. Preço claro e prova real valem mais que página bonita sem oferta.');
+      steps.push('Revisão mensal de 30 min: entrou, saiu, o que funcionou e o próximo passo mínimo. Projeto parado 30 dias: pausa oficial ou passo mínimo — parado sem decisão drena energia.');
+    }
+    return {steps:steps,warn:warn};
+  }
+
+  function crisisHTML(){
+    return '<div class="g-crisis" id="gCrisis" role="alert" tabindex="-1">'
+      +'<h3>Tu importas. Vamos buscar ajuda de verdade agora.</h3>'
+      +'<p>Este guia não trata crise sozinho — e tu não precisas passar por isso sozinho também. Fala com uma pessoa agora:</p>'
+      +'<a class="g-call" href="tel:188">Ligar pro CVV — 188 (grátis, 24h, sigiloso)</a>'
+      +'<a class="g-call g-call-soft" href="tel:192">Emergência — 192 (SAMU)</a>'
+      +'<p class="g-small">Também dá pra ir ao <b>CAPS</b> ou à <b>UBS</b> (posto de saúde) mais perto de ti — atendimento gratuito pelo SUS, sem precisar de encaminhamento no CAPS. Se der, chama alguém de confiança pra ficar contigo enquanto isso. Pedir ajuda é força, não fraqueza.</p></div>';
+  }
+
+  /* ---------- render ---------- */
+  function renderList(){
+    el('gGuideList').innerHTML=GUIDES.map(function(g){
+      var has=Object.keys(answers(g.id)).length>0, n=logOf(g.id).length;
+      return '<button type="button" class="g-guide-btn" data-guide="'+g.id+'" aria-expanded="'+(openId===g.id)+'">'
+        +ICONS[g.id]+'<span><b>'+esc(g.name)+'</b><span>'+esc(g.tag)+'</span>'
+        +(has?'<span class="g-done">Plano montado'+(n?' · '+n+' registro'+(n>1?'s':''):'')+'</span>':'')
+        +'</span></button>';
+    }).join('');
+  }
+
+  function fieldHTML(g,f){
+    var v=answers(g.id)[f.id]||'', id='gf-'+g.id+'-'+f.id;
+    var h='<label class="g-field" for="'+id+'">'+esc(f.label)+'</label>';
+    if(f.type==='select'){
+      h+='<select id="'+id+'" name="'+f.id+'"><option value="">Prefiro pular</option>'
+        +f.options.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+    }else{
+      h+='<input id="'+id+'" name="'+f.id+'" type="'+f.type+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'"'
+        +(f.type==='number'?' inputmode="decimal" min="0"':'')+'>';
+    }
+    return h;
+  }
+
+  function renderDetail(focusPlan){
+    var box=el('gGuideDetail');
+    if(!openId){box.innerHTML='';renderList();return;}
+    var g=guide(openId), a=answers(g.id), has=Object.keys(a).length>0;
+    var showPlan=has||generalPlan;
+    var plan=showPlan?planFor(g.id,generalPlan?{}:a):null;
+    var crisis=g.id==='mente'&&(a.crise&&a.crise!=='Estou levando');
+    var log=logOf(g.id);
+    box.innerHTML='<div class="g-card">'
+      +'<h3>'+esc(g.name)+'</h3>'
+      +'<p class="g-muted">Sou um guia do app, não um profissional. Monto um plano geral com o que tu contares e te digo quando procurar um profissional de verdade. Sem robô de conversa: perguntas curtas, plano pequeno, registro teu.</p>'
+      +(g.id==='mente'?'<div class="g-row" style="margin:0 0 6px"><button type="button" class="g-btn-danger" data-g-action="crisis">Preciso de ajuda agora</button></div><div id="gCrisisSlot">'+(crisis?crisisHTML():'')+'</div>':'')
+      +'<details><summary>Ver um exemplo guiado primeiro</summary><p>'+esc(g.example)+'</p></details>'
+      +'<form id="gForm" data-guide="'+g.id+'">'
+      +'<p class="g-small">Responde só o que quiseres — dá pra pular qualquer pergunta e corrigir depois em <b>Meu contexto</b>.</p>'
+      +g.fields.map(function(f){return fieldHTML(g,f);}).join('')
+      +'<div class="g-row"><button type="submit" class="g-btn-main">'+(has?'Salvar correção e remontar plano':'Salvar e montar meu plano')+'</button>'
+      +'<button type="button" data-g-action="general-plan">Ver plano geral sem responder</button></div>'
+      +'</form>'
+      +(showPlan?'<h4 id="gPlanTitle" tabindex="-1">Teu plano de ação pequeno'+(generalPlan?' (geral)':'')+'</h4>'
+        +(plan.warn?'<div class="g-example" role="note"><b>Limite deste guia:</b> '+esc(plan.warn)+'</div>':'')
+        +'<ol class="g-plan">'+plan.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>'
+        +'<p class="g-small">Um passo por vez. Semana pesada? Faz a versão mínima e registra — constância com calma ganha de intensidade com culpa.</p>':'')
+      +'<div class="g-limit"><b>Limites honestos:</b> '+esc(g.limit)+'</div>'
+      +'<h4>Teu registro</h4>'
+      +'<p class="g-small">'+(log.length?log.length+' registro'+(log.length>1?'s':'')+' neste guia. Último em '+fmtDate(log[0].date)+'.':'Nenhum registro ainda. O primeiro passo conta mais que o plano perfeito.')+'</p>'
+      +'<label class="g-field" for="gLogNote">Nota de hoje (opcional)</label>'
+      +'<input type="text" id="gLogNote" placeholder="Ex.: fiz a versão mínima e valeu">'
+      +'<div class="g-row"><button type="button" class="g-btn-main" data-g-action="log-today">Fiz hoje — registrar</button></div>'
+      +log.slice(0,7).map(function(l,i){
+          return '<div class="g-log"><b>'+fmtDate(l.date)+'</b>'+(l.note?' — '+esc(l.note):'')
+            +'<button type="button" data-g-action="log-del" data-idx="'+i+'" aria-label="Apagar registro de '+fmtDate(l.date)+'">Apagar</button></div>';
+        }).join('')
+      +'</div>';
+    renderList();
+    var form=el('gForm');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var data={};
+      g.fields.forEach(function(f){
+        var input=form.elements[f.id], v=input?String(input.value).trim():'';
+        if(v)data[f.id]=v;
+      });
+      S.guides[g.id]=S.guides[g.id]||{answers:{},log:[]};
+      S.guides[g.id].answers=data; S.guides[g.id].updatedAt=today();
+      generalPlan=false; save(); renderDetail(true); renderContext();
+    });
+    if(focusPlan){var t=el('gPlanTitle');if(t)t.focus();}
+  }
+
+  function renderContext(){
+    var box=el('gCtxList'); if(!box)return;
+    var any=false;
+    box.innerHTML=GUIDES.map(function(g){
+      var a=answers(g.id), keys=Object.keys(a), log=logOf(g.id);
+      if(!keys.length&&!log.length)return '';
+      any=true;
+      var labels={}; g.fields.forEach(function(f){labels[f.id]=f.label;});
+      return '<div class="g-ctx"><h3>'+esc(g.name)+'</h3>'
+        +(keys.length?'<dl>'+keys.map(function(k){
+            return '<span class="g-ctx-item"><dt>'+esc(labels[k]||k)+':</dt><dd>'+esc(a[k])+'</dd></span>';
+          }).join('')+'</dl>':'<p class="g-small">Sem respostas salvas.</p>')
+        +'<p class="g-small">'+log.length+' registro(s) de ação neste guia.</p>'
+        +'<div class="g-row"><button type="button" data-g-action="ctx-edit" data-guide="'+g.id+'">Corrigir</button>'
+        +'<button type="button" class="g-btn-danger" data-g-action="ctx-erase" data-guide="'+g.id+'">Apagar este guia</button></div></div>';
+    }).join('')||'<p class="g-muted">Nada contado ainda. Quando responderes um guia, o que tu contares aparece aqui — e só aqui.</p>';
+    el('gEraseAll').hidden=!any;
+  }
+
+  function showTab(name){
+    ['guias','como-usar','contexto'].forEach(function(t){
+      var sec=el(t==='guias'?'gTabGuias':t==='como-usar'?'gTabComoUsar':'gTabContexto');
+      if(sec)sec.hidden=t!==name;
+    });
+    document.querySelectorAll('#guiasModulo [data-g-tab]').forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-g-tab')===name?'true':'false');
+    });
+    if(name==='contexto')renderContext();
+  }
+
+  function dismissWelcome(tab){
+    S.welcomeSeen=true; save(); el('gWelcome').hidden=true;
+    if(tab)showTab(tab);
+  }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener('click',function(ev){
+    var root=el('guiasModulo'); if(!root||!root.contains(ev.target))return;
+    var tabBtn=ev.target.closest('[data-g-tab]');
+    if(tabBtn){showTab(tabBtn.getAttribute('data-g-tab'));return;}
+    var guideBtn=ev.target.closest('[data-guide].g-guide-btn');
+    if(guideBtn){
+      var id=guideBtn.getAttribute('data-guide');
+      openId=openId===id?null:id; generalPlan=false; renderDetail(false);
+      if(openId)el('gGuideDetail').scrollIntoView({block:'nearest'});
+      return;
+    }
+    var btn=ev.target.closest('[data-g-action]'); if(!btn)return;
+    var action=btn.getAttribute('data-g-action');
+    if(action==='welcome-dismiss')dismissWelcome(null);
+    else if(action==='welcome-start')dismissWelcome('como-usar');
+    else if(action==='welcome-guides')dismissWelcome('guias');
+    else if(action==='welcome-reopen'){el('gWelcome').hidden=false;el('gWelcome').scrollIntoView({block:'nearest'});}
+    else if(action==='general-plan'){generalPlan=true;renderDetail(true);}
+    else if(action==='crisis'){
+      var slot=el('gCrisisSlot');
+      if(slot&&!el('gCrisis'))slot.innerHTML=crisisHTML();
+      var c=el('gCrisis'); if(c){c.scrollIntoView({block:'nearest'});c.focus();}
+    }
+    else if(action==='log-today'&&openId){
+      S.guides[openId]=S.guides[openId]||{answers:{},log:[]};
+      var note=el('gLogNote')?el('gLogNote').value.trim():'';
+      S.guides[openId].log.unshift({date:today(),note:note});
+      save(); renderDetail(false); renderContext();
+    }
+    else if(action==='log-del'&&openId){
+      logOf(openId).splice(+btn.getAttribute('data-idx'),1);
+      save(); renderDetail(false); renderContext();
+    }
+    else if(action==='ctx-edit'){
+      openId=btn.getAttribute('data-guide'); generalPlan=false;
+      showTab('guias'); renderDetail(false);
+      var first=el('gGuideDetail').querySelector('select,input');
+      if(first)first.focus();
+    }
+    else if(action==='ctx-erase'){
+      if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tocar de novo pra apagar mesmo';return;}
+      delete S.guides[btn.getAttribute('data-guide')];
+      if(openId===btn.getAttribute('data-guide'))openId=null;
+      save(); renderContext(); renderDetail(false);
+      el('gEraseMsg').textContent='Apagado deste aparelho.';
+    }
+    else if(action==='erase-all'){
+      if(btn.dataset.armed!=='1'){btn.dataset.armed='1';btn.textContent='Tocar de novo pra apagar tudo mesmo';return;}
+      S.guides={}; openId=null; save(); renderContext(); renderDetail(false);
+      btn.dataset.armed=''; btn.textContent='Apagar tudo dos guias';
+      el('gEraseMsg').textContent='Tudo apagado deste aparelho. Quando quiseres, começa de novo — sem dívida.';
+    }
+  });
+
+  /* ---------- abertura: boas-vindas uma só, sem empilhar modal ---------- */
+  function init(){
+    if(!el('guiasModulo'))return;
+    el('gWelcome').hidden=!!S.welcomeSeen;
+    renderList(); renderDetail(false); renderContext(); showTab('guias');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
+  window.guiasRender=init; /* gancho de integracao/teste */
+})();
+</script>
+<!-- FIM MODULO GUIAS -->
       </section>
 
       <!-- ================= 2. CENTRO DE ESTUDOS & EVOLUÇÃO ACADÊMICA (NOVO MÓDULO!) ================= -->
@@ -1693,7 +2262,7 @@
             <!-- Card de QR Code Visual Integrado -->
             <div id="integratedPixQrBox" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <div class="p-2 bg-white rounded-xl shadow-xs border border-slate-200 flex-shrink-0">
-                <img src="" data-qr-removido="1" style="display:none" alt="QR Code PIX Davi Rian" class="w-28 h-28 object-contain">
+                <img loading="lazy" decoding="async" src="" data-qr-removido="1" style="display:none" alt="QR Code PIX Davi Rian" class="w-28 h-28 object-contain">
               </div>
               <div class="space-y-1">
                 <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold text-[10px] uppercase">Escanear com Celular</span>
@@ -2439,7 +3008,7 @@
           <div class="flex items-center space-x-3">
             <input type="file" id="mea-photo" accept="image/*" capture="environment" onchange="previewMeasurePhoto(event)" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
             <div id="meaPhotoPreviewContainer" class="hidden">
-              <img id="meaPhotoPreviewImg" src="" class="w-12 h-12 rounded-xl object-cover border-2 border-indigo-500 shadow-sm">
+              <img loading="lazy" decoding="async" id="meaPhotoPreviewImg" src="" class="w-12 h-12 rounded-xl object-cover border-2 border-indigo-500 shadow-sm">
             </div>
           </div>
           <p class="text-[10px] text-slate-400">Tire fotos na mesma iluminação e pose para comparar seu Antes e Depois!</p>
@@ -2582,7 +3151,7 @@
           <div class="flex items-center space-x-3">
             <input type="file" id="tro-photo" accept="image/*" capture="environment" onchange="previewTrophyPhoto(event)" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-600 file:text-white hover:file:bg-amber-700 cursor-pointer">
             <div id="troPhotoPreviewContainer" class="hidden">
-              <img id="troPhotoPreviewImg" src="" class="w-12 h-12 rounded-xl object-cover border-2 border-amber-500 shadow-sm">
+              <img loading="lazy" decoding="async" id="troPhotoPreviewImg" src="" class="w-12 h-12 rounded-xl object-cover border-2 border-amber-500 shadow-sm">
             </div>
           </div>
         </div>
@@ -3493,7 +4062,7 @@
         <div id="proCheckoutQrBox" class="hidden p-3 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 text-center space-y-2">
           <p class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Aponte o app do banco para o QR Code com valor exato já configurado:</p>
           <div class="inline-block p-2 bg-white rounded-xl shadow-xs border border-slate-200">
-            <img id="proCheckoutQrCodeImg" src="" data-qr-removido="1" style="display:none" alt="QR Code PIX com Valor Exato" class="w-36 h-36 mx-auto object-contain">
+            <img loading="lazy" decoding="async" id="proCheckoutQrCodeImg" src="" data-qr-removido="1" style="display:none" alt="QR Code PIX com Valor Exato" class="w-36 h-36 mx-auto object-contain">
           </div>
           <p class="text-[10px] text-slate-400">O valor exato virá preenchido no seu banco sem risco de digitar errado.</p>
         </div>
@@ -3970,7 +4539,7 @@
           </h5>
           <div class="flex flex-col items-center justify-center">
             <div class="p-3 bg-white rounded-2xl shadow-md border border-slate-200 inline-block">
-              <img id="qrCodeDeviceImg" src="" data-qr-removido="1" style="display:none" alt="QR Code Família em Foco" class="w-40 h-40 object-contain">
+              <img loading="lazy" decoding="async" id="qrCodeDeviceImg" src="" data-qr-removido="1" style="display:none" alt="QR Code Família em Foco" class="w-40 h-40 object-contain">
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 max-w-xs">
               Aponte a câmera do seu smartphone para o QR Code acima para abrir instantaneamente no seu celular.
@@ -8487,7 +9056,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-amber-200 dark:border-amber-900/60 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-amber-400 transition">
           ${t.photo ? `
             <div class="w-full h-44 bg-slate-950 relative overflow-hidden">
-              <img src="${t.photo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="${t.title}">
+              <img loading="lazy" decoding="async" src="${t.photo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="${t.title}">
               <span class="absolute top-3 left-3 text-2xl p-1.5 rounded-xl bg-black/60 backdrop-blur-md shadow">${t.icon}</span>
               <button onclick="deleteTrophy('${t.id}')" class="absolute top-3 right-3 p-1.5 rounded-xl bg-black/60 text-white hover:text-rose-400 text-xs">🗑️</button>
             </div>
@@ -10343,7 +10912,7 @@ Todos os recursos avançados estão disponíveis para você:
       const hasSeenWelcome = localStorage.getItem('family_app_seen_welcome_v1');
       if (!currentSessionUser && !hasSeenWelcome) {
         localStorage.setItem('family_app_seen_welcome_v1', 'true');
-        if (typeof showToast === 'function') setTimeout(() => showToast('Bem-vindo! Comece em 1 minuto na aba Minha Evolução 🌱', '👋', 5000), 800);
+        /* boas-vindas agora é o cartão dos Guias na aba Hoje (sem toast empilhado) */
       }
     }
 
@@ -11483,7 +12052,7 @@ else setTimeout(init,600);
  window.v3Invite=function(){var cats=['metas','sonhos','cronograma','aniversarios'];var inv={from:S.name||'Família',cats:cats,createdAt:new Date().toISOString()};var code=btoa(unescape(encodeURIComponent(JSON.stringify(inv)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');var link=location.origin+location.pathname+'#convite='+code;var st=document.getElementById('v3Status'); if(navigator.share){navigator.share({title:'Convite Família em Foco',text:'Entra comigo no Família em Foco 💑 Só vais ver: '+cats.join(', '),url:link}).catch(function(){});} if(navigator.clipboard)navigator.clipboard.writeText(link); st.innerHTML='💑 Convite criado e copiado. Categorias liberadas: '+cats.join(', ')+'. Notas, saúde e finanças continuam privadas.';};
  window.v3Cover=async function(){var q=document.getElementById('v3CoverQ').value.trim(),type=document.getElementById('v3CoverType').value,out=document.getElementById('v3CoverOut');if(!q)return;out.textContent='Buscando capa…';try{var title=q,img='';if(type==='book'){var r=await fetch('https://openlibrary.org/search.json?limit=1&title='+encodeURIComponent(q));var j=await r.json();var doc=j.docs&&j.docs[0];if(doc){title=doc.title;if(doc.cover_i)img='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-M.jpg';}}else if(type==='tv'){var r2=await fetch('https://api.tvmaze.com/singlesearch/shows?q='+encodeURIComponent(q));var j2=await r2.json();title=j2.name||q;img=(j2.image&&(j2.image.medium||j2.image.original))||'';}else{var r3=await fetch('https://itunes.apple.com/search?limit=1&term='+encodeURIComponent(q));var j3=await r3.json();var it=j3.results&&j3.results[0];if(it){title=it.trackName||it.collectionName||q;img=(it.artworkUrl100||'').replace('100x100','600x600');}}if(!img){out.textContent='Não achei capa automática pra “'+q+'”. Podes colar URL manual na área de mídia.';return;}out.innerHTML='<div class="flex gap-3 items-center"><img src="'+esc(img)+'" alt="Capa de '+esc(title)+'" class="w-20 h-28 object-cover rounded-xl" loading="lazy"><div><b>'+esc(title)+'</b><br><button class="mt-2 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold" onclick="v3SaveCover(this)" data-title="'+esc(title)+'" data-img="'+esc(img)+'">Guardar na minha mídia</button></div></div>';}catch(e){out.textContent='Busca falhou agora. Confere a internet e tenta de novo.';}};
  window.v3SaveCover=function(btn){try{var k='familia_vida2_v1';var d=JSON.parse(localStorage.getItem(k)||'{}');d.covers=d.covers||[];d.covers.unshift({title:btn.dataset.title,url:btn.dataset.img});localStorage.setItem(k,JSON.stringify(d));btn.textContent='✅ Guardada';if(window.v2Render)try{v2Render()}catch(e){}}catch(e){btn.textContent='Erro ao guardar';}};
- window.v3Retro=function(){var v1={},v2={};try{v1=JSON.parse(localStorage.getItem('familia_vida_v1')||'{}')}catch(e){}try{v2=JSON.parse(localStorage.getItem('familia_vida2_v1')||'{}')}catch(e){}var tasks=(v1.tasks||[]).filter(function(t){return t.done}).length;var xp=Object.values(v1.xp||{}).reduce(function(a,b){return a+(+b||0)},0);var treinos=(v2.workouts||[]).length;var manobras=Object.keys(v2.tricks||{}).filter(function(t){return v2.tricks[t]>=4}).length;var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');x.fillStyle='#14532d';x.fillRect(0,0,1080,1350);x.fillStyle='#fbbf24';x.font='bold 64px sans-serif';x.fillText('🌱 Minha Evolução',70,140);x.fillStyle='#fff';x.font='44px sans-serif';var lines=[(S.name||'Família em Foco'),'','⭐ '+xp+' XP','✅ '+tasks+' tarefas concluídas','🏋️ '+treinos+' treinos registrados','⚽ '+manobras+' manobras aprendidas','','Um dia de cada vez.','Deus na frente, família presente.'];lines.forEach(function(l,i){x.fillText(l,70,260+i*78)});var url=c.toDataURL('image/png');document.getElementById('v3RetroOut').innerHTML='<img src="'+url+'" alt="Card retrospectiva" class="w-56 rounded-2xl mt-2"><br><a href="'+url+'" download="minha-evolucao-familia.png" class="inline-block mt-2 px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Baixar / compartilhar card</a>';};
+ window.v3Retro=function(){var v1={},v2={};try{v1=JSON.parse(localStorage.getItem('familia_vida_v1')||'{}')}catch(e){}try{v2=JSON.parse(localStorage.getItem('familia_vida2_v1')||'{}')}catch(e){}var tasks=(v1.tasks||[]).filter(function(t){return t.done}).length;var xp=Object.values(v1.xp||{}).reduce(function(a,b){return a+(+b||0)},0);var treinos=(v2.workouts||[]).length;var manobras=Object.keys(v2.tricks||{}).filter(function(t){return v2.tricks[t]>=4}).length;var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');x.fillStyle='#14532d';x.fillRect(0,0,1080,1350);x.fillStyle='#fbbf24';x.font='bold 64px sans-serif';x.fillText('🌱 Minha Evolução',70,140);x.fillStyle='#fff';x.font='44px sans-serif';var lines=[(S.name||'Família em Foco'),'','⭐ '+xp+' XP','✅ '+tasks+' tarefas concluídas','🏋️ '+treinos+' treinos registrados','⚽ '+manobras+' manobras aprendidas','','Um dia de cada vez.','Deus na frente, família presente.'];lines.forEach(function(l,i){x.fillText(l,70,260+i*78)});var url=c.toDataURL('image/png');document.getElementById('v3RetroOut').innerHTML='<img loading="lazy" decoding="async" src="'+url+'" alt="Card retrospectiva" class="w-56 rounded-2xl mt-2"><br><a href="'+url+'" download="minha-evolucao-familia.png" class="inline-block mt-2 px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Baixar / compartilhar card</a>';};
  document.addEventListener('DOMContentLoaded',card); if(document.readyState!=='loading')card();
 })();
 </script>
