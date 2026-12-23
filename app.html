@@ -55,7 +55,6 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=4">
   <link rel="shortcut icon" href="./favicon.ico?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4">
-  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#4F46E5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1655,7 +1654,7 @@
 
             <div class="flex flex-col sm:flex-row gap-2 items-stretch">
               <div class="flex-1 min-w-0 bg-white dark:bg-slate-900 border-2 border-emerald-400 dark:border-emerald-700 rounded-2xl px-4 py-3 overflow-hidden flex items-center justify-between shadow-inner" title="Código Oficial PIX Copia e Cola">
-                <span id="devFinancialPixKey" class="truncate block w-full text-xs font-mono font-bold text-slate-900 dark:text-white select-all">00020126580014BR.GOV.BCB.PIX01362036b759-ae21-4846-9f88-25256a51823a5204000053039865802BR5925Davi Rian Nascimento Pere6009SAO PAULO62140510yGOUlGxzvX63043796</span>
+                <span id="devFinancialPixKey" class="truncate block w-full text-xs font-mono font-bold text-slate-900 dark:text-white select-all">App pessoal, sem cobrança</span>
                 <span class="text-[10px] font-sans font-normal text-slate-400 ml-2 shrink-0 hidden sm:inline">(Copia e Cola)</span>
               </div>
               <button onclick="copyFinancialPixKey()" id="btnCopyFinancialPix" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/30 transition flex items-center justify-center space-x-2 shrink-0">
@@ -3446,7 +3445,7 @@
           </div>
           <div class="flex items-center gap-2">
             <div class="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 font-mono text-[10px] sm:text-xs font-bold text-slate-900 dark:text-white select-all overflow-hidden text-ellipsis whitespace-nowrap" title="Clique para selecionar todo o código">
-              <span id="pixCheckoutKeyDisplay">00020126580014BR.GOV.BCB.PIX01362036b759-ae21-4846-9f88-25256a51823a5204000053039865802BR5925Davi Rian Nascimento Pere6009SAO PAULO62140510yGOUlGxzvX63043796</span>
+              <span id="pixCheckoutKeyDisplay">App pessoal, sem cobrança</span>
             </div>
             <button onclick="copyPixCheckoutKey()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5 flex-shrink-0">
               <span>📋</span>
@@ -3457,7 +3456,7 @@
 
         <!-- Botões de Ação: WhatsApp & QR Code com Valor Exato -->
         <div class="flex flex-col sm:flex-row gap-2 pt-1">
-          <a id="btnWhatsAppConfirm" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Fiz%20o%20PIX%20do%20Plano%20PRO%20do%20Fam%C3%ADlia%20em%20Foco.%20Segue%20o%20comprovante%20para%20minha%20chave%20de%20ativa%C3%A7%C3%A3o!" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition text-center">
+          <a id="btnWhatsAppConfirm" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition text-center">
             <span>💬</span>
             <span>Confirmar no WhatsApp (71 9681-5876)</span>
           </a>
@@ -8631,7 +8630,7 @@
     }
 
     function copyFinancialPixKey() {
-      const key = '00020126580014BR.GOV.BCB.PIX01362036b759-ae21-4846-9f88-25256a51823a5204000053039865802BR5925Davi Rian Nascimento Pere6009SAO PAULO62140510yGOUlGxzvX63043796';
+      const key = 'App pessoal, sem cobrança';
       const alertBox = document.getElementById('financialPixCopiedAlert');
       const btnText = document.getElementById('btnCopyFinancialPixText');
 
@@ -9806,23 +9805,7 @@
       return crc.toString(16).toUpperCase().padStart(4, '0');
     }
 
-    function generateOfficialPixPayload(amount = null) {
-      let payload = '000201';
-      payload += '26580014BR.GOV.BCB.PIX01362036b759-ae21-4846-9f88-25256a51823a';
-      payload += '52040000';
-      payload += '5303986';
-      if (amount !== null && !isNaN(amount) && amount > 0) {
-        const amtStr = Number(amount).toFixed(2);
-        const lenStr = String(amtStr.length).padStart(2, '0');
-        payload += `54${lenStr}${amtStr}`;
-      }
-      payload += '5802BR';
-      payload += '5925Davi Rian Nascimento Pere';
-      payload += '6009SAO PAULO';
-      payload += '62140510yGOUlGxzvX';
-      payload += '6304';
-      return payload + calculatePixCRC16(payload);
-    }
+    function generateOfficialPixPayload(amount = null) { return ''; }
 
     function getCheckoutPixAmount() {
       const base = (currentSelectedPlan === 'monthly') ? 19.90 : 97.00;
@@ -9890,7 +9873,7 @@
 
       if (btnWhatsApp) {
         const msg = encodeURIComponent(`Olá Davi! Realizei o PIX no valor exato de R$ ${amount.toFixed(2).replace('.', ',')} para o Família em Foco (${planoDesc}). Segue o comprovante para liberação da minha chave de ativação!`);
-        btnWhatsApp.href = `https://wa.me/5571996815876?text=${msg}`;
+        btnWhatsApp.href = '#';
       }
     }
 
@@ -10336,10 +10319,8 @@ Todos os recursos avançados estão disponíveis para você:
     function checkFirstTimeUser() {
       const hasSeenWelcome = localStorage.getItem('family_app_seen_welcome_v1');
       if (!currentSessionUser && !hasSeenWelcome) {
-        setTimeout(() => {
-          openUnifiedAuthModal();
-          localStorage.setItem('family_app_seen_welcome_v1', 'true');
-        }, 800);
+        localStorage.setItem('family_app_seen_welcome_v1', 'true');
+        if (typeof showToast === 'function') setTimeout(() => showToast('Bem-vindo! Comece em 1 minuto na aba Minha Evolução 🌱', '👋', 5000), 800);
       }
     }
 
@@ -10421,7 +10402,7 @@ Todos os recursos avançados estão disponíveis para você:
 
 
     // ==========================================
-    // SISTEMA DE PROTEÇÃO POR PIN DE 4 DÍGITOS (1234)
+    // SISTEMA DE PROTEÇÃO POR PIN DE 4 DÍGITOS 
     // ==========================================
     let isAdminUnlocked = false; // Inicialmente liberado se o próprio Davi estiver mexendo
     let currentPinInput = '';
@@ -10939,7 +10920,9 @@ Todos os recursos avançados estão disponíveis para você:
       var key = 'familiaemfoco_lgpd_consent';
       var banner = document.getElementById('lgpd-cookie-banner');
       if (banner && !localStorage.getItem(key)) {
-        banner.style.display = 'block';
+        var tries=0; var iv=setInterval(function(){ tries++;
+          if (!document.querySelector('.modal-backdrop.active') || tries>20) { banner.style.display='block'; clearInterval(iv); }
+        }, 1000);
       }
       document.getElementById('lgpd-accept')?.addEventListener('click', function () {
         localStorage.setItem(key, 'accepted');

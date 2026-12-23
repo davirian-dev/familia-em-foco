@@ -1,5 +1,5 @@
-// Service Worker Oficial - Família em Foco v4.4
-const CACHE_NAME = 'familia-em-foco-v4.4';
+// Service Worker Oficial - Família em Foco v4.5
+const CACHE_NAME = 'familia-em-foco-v4.5';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -60,7 +60,7 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          return caches.match(req).then((cached) => cached || caches.match('./index.html'));
+          return caches.match(req).then((cached) => cached || caches.match('./app.html') || caches.match('./index.html'));
         })
     );
     return;
