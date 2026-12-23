@@ -130,6 +130,29 @@
       }
     }
 
+    /* Header: controles quebram pra segunda linha em celular/tablet em vez de vazar */
+    @media (max-width: 1279px) {
+      main *, main *::before, main *::after { min-width: 0 !important; }
+      main [class*="shrink-0"] { flex-shrink: 1 !important; max-width: 100%; }
+      main [class*="sm:flex-nowrap"] { flex-wrap: wrap !important; }
+    }
+    @media (max-width: 1279px) {
+      header > div {
+        height: auto !important;
+        min-height: 4rem;
+        flex-wrap: wrap;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        row-gap: 0.5rem;
+      }
+      header > div > div:last-child {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-left: auto;
+        row-gap: 0.5rem;
+      }
+    }
+
     /* 2. OTIMIZAÇÕES PARA TABLETS & COMPUTADORES (>= 768px) - BARRA LATERAL ANTI-CORTE */
     @media (min-width: 768px) {
       aside {
