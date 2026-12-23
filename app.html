@@ -11607,5 +11607,53 @@ else setTimeout(init,600);
 })();
 </script>
 
+<!-- ===== CONEXOES: calendario ICS, YouTube, GitHub, tempo de tela, midia (permissao por fonte) ===== -->
+<script>
+(function(){
+ var KEY='familia_conexoes_v1';
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+ var S=Object.assign({perms:{calendario:false,youtube:false,github:false,tela:false,midia:false},events:[],videos:[],repos:[],screen:{},media:[]},load());
+ function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+ function esc(s){return String(s||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function parseICS(t){var evs=[],cur=null;t.split(/\r?\n/).forEach(function(l){if(l==='BEGIN:VEVENT')cur={};else if(l==='END:VEVENT'&&cur){if(cur.title)evs.push(cur);cur=null}else if(cur){var m=l.match(/^SUMMARY:(.*)$/);if(m)cur.title=m[1];var d=l.match(/^DTSTART[^:]*:(\d{4})(\d{2})(\d{2})/);if(d)cur.date=d[1]+'-'+d[2]+'-'+d[3]}});return evs}
+ function ytId(u){var m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{6,})/);return m?m[1]:null}
+ function render(){var el=document.getElementById('v5List');if(!el)return;var h='';
+  if(S.perms.calendario&&S.events.length)h+='<p class="text-xs"><b>📅 Próximos:</b> '+S.events.slice(0,5).map(function(e){return esc(e.date||'')+' '+esc(e.title)}).join(' · ')+'</p>';
+  if(S.perms.youtube&&S.videos.length)h+='<p class="text-xs"><b>▶️ Pra ver depois:</b> '+S.videos.slice(0,5).map(function(v){return esc(v.title||v.id)}).join(' · ')+'</p>';
+  if(S.perms.github&&S.repos.length)h+='<p class="text-xs"><b>🐙 GitHub:</b> '+S.repos.slice(0,5).map(function(r){return esc(r.name)+' ('+esc(r.pushed||'')+')'}).join(' · ')+'</p>';
+  var days=Object.keys(S.screen).sort().slice(-1);if(S.perms.tela&&days.length)h+='<p class="text-xs"><b>📱 Tempo de tela '+esc(days[0])+':</b> '+esc(S.screen[days[0]])+' min</p>';
+  if(S.perms.midia&&S.media.length)h+='<p class="text-xs"><b>🎧 Mídia:</b> '+S.media.slice(0,5).map(function(m){return esc(m.title||m.url)}).join(' · ')+'</p>';
+  el.innerHTML=h||'<p class="text-xs text-slate-500">Nada conectado ainda. Liga uma fonte acima e importa — só entra o que tu liberares.</p>'}
+ function card(){var host=document.getElementById('tab-vida');if(!host||document.getElementById('v5Card'))return;
+  var d=document.createElement('div');d.id='v5Card';
+  d.className='p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4';
+  var tog=function(k,label){return '<label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" '+(S.perms[k]?'checked':'')+' onchange="v5Perm(\''+k+'\',this.checked)"> '+label+'</label>'};
+  d.innerHTML='<h4 class="font-black text-base">🔌 Conexões automáticas</h4>'+
+  '<p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> liga o calendário e importa teu .ics — compromisso vira tarefa. Liga o GitHub com teu usuário — projeto andando aparece aqui. Cada fonte só lê com tua permissão, e desligar apaga da tela. Nada escondido, nada vendido.</p>'+
+  '<div class="flex flex-wrap gap-3">'+tog('calendario','📅 Calendário')+tog('youtube','▶️ YouTube')+tog('github','🐙 GitHub')+tog('tela','📱 Tempo de tela')+tog('midia','🎧 Mídia')+'</div>'+
+  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">'+
+  '<input id="v5Ics" placeholder="Cola o conteúdo .ics do calendário" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v5Yt" placeholder="Link de vídeo do YouTube pra ver depois" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v5Gh" placeholder="Usuário do GitHub" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v5Tela" type="number" placeholder="Tempo de tela de hoje (min)" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<input id="v5Midia" placeholder="Link de música/podcast/livro" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">'+
+  '<button onclick="v5Import()" class="px-4 py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl">Conectar / importar</button></div>'+
+  '<div id="v5List" class="space-y-1"></div><p id="v5Status" class="text-[11px] text-slate-500"></p>'+
+  '<button onclick="v5Wipe()" class="text-[11px] font-bold text-red-600">Apagar dados de conexões deste aparelho</button>';
+  host.appendChild(d);render()}
+ window.v5Perm=function(k,on){S.perms[k]=!!on;if(!on){if(k==='calendario')S.events=[];if(k==='youtube')S.videos=[];if(k==='github')S.repos=[];if(k==='tela')S.screen={};if(k==='midia')S.media=[]}save();render()};
+ window.v5Import=function(){var st=document.getElementById('v5Status');var jobs=[];
+  var ics=document.getElementById('v5Ics').value;if(ics){if(!S.perms.calendario){st.textContent='Liga a permissão do calendário primeiro.';return}S.events=parseICS(ics).sort(function(a,b){return(a.date||'').localeCompare(b.date||'')})}
+  var yt=document.getElementById('v5Yt').value;if(yt){if(!S.perms.youtube){st.textContent='Liga a permissão do YouTube primeiro.';return}var id=ytId(yt);if(id){S.videos.unshift({id:id,title:''});jobs.push(fetch('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v='+id+'&format=json').then(function(r){return r.json()}).then(function(j){S.videos[0].title=j.title;save();render()}).catch(function(){}))}}
+  var gh=document.getElementById('v5Gh').value.trim();if(gh){if(!S.perms.github){st.textContent='Liga a permissão do GitHub primeiro.';return}jobs.push(fetch('https://api.github.com/users/'+encodeURIComponent(gh)+'/repos?sort=pushed&per_page=10').then(function(r){return r.json()}).then(function(j){if(Array.isArray(j))S.repos=j.map(function(r){return{name:r.name,pushed:(r.pushed_at||'').slice(0,10)}});save();render()}).catch(function(){}))}
+  var tela=document.getElementById('v5Tela').value;if(tela){if(!S.perms.tela){st.textContent='Liga a permissão de tempo de tela primeiro.';return}S.screen[new Date().toISOString().slice(0,10)]=Number(tela)}
+  var md=document.getElementById('v5Midia').value.trim();if(md){if(!S.perms.midia){st.textContent='Liga a permissão de mídia primeiro.';return}S.media.unshift({url:md,title:''});jobs.push(fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(md)).then(function(r){return r.json()}).then(function(j){S.media[0].title=j.title;save();render()}).catch(function(){}))}
+  save();render();st.textContent='✅ Importado o que tu liberaste. Desligar uma fonte apaga os dados dela daqui.'};
+ window.v5Wipe=function(){if(!confirm('Apagar todos os dados de conexões deste aparelho?'))return;S={perms:{calendario:false,youtube:false,github:false,tela:false,midia:false},events:[],videos:[],repos:[],screen:{},media:[]};save();var c=document.getElementById('v5Card');if(c)c.remove();card()};
+ window.__v5Test={parseICS:parseICS,ytId:ytId,get:function(){return S}};
+ document.addEventListener('DOMContentLoaded',card);if(document.readyState!=='loading')card();
+})();
+</script>
+
 </body>
 </html>
