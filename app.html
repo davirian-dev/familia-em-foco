@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8
+                  <span>✨</span> Família em Foco • Versão 2.8.1
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2860,7 +2860,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.1</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -3719,11 +3719,11 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span class="text-slate-400">Download</span>
         </button>
 
-        <label class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+        <button type="button" onclick="document.getElementById('backupFileInput').click()" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
           <span class="flex items-center space-x-2"><span>📂</span><span>Restaurar Backup do Computador/Celular</span></span>
-          <input type="file" id="backupFileInput" accept=".json" onchange="importBackupJson(event)" class="hidden">
           <span class="text-slate-400">Abrir</span>
-        </label>
+        </button>
+        <input type="file" id="backupFileInput" accept=".json,application/json" aria-label="Arquivo de backup do Família em Foco" onchange="importBackupJson(event)" class="hidden">
       </div>
 
       <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
@@ -4300,6 +4300,19 @@ text-decoration:none;padding:12px;margin:8px 0}
     </div>
   </div>
 
+  <!-- Confirmacao de importacao de backup (modal proprio, sem confirm nativo) -->
+  <div id="importConfirmModal" class="modal-backdrop" style="z-index:10001" role="dialog" aria-modal="true" aria-label="Confirmar importação de backup">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-left">
+      <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2">📂 Importar backup?</h4>
+      <p class="text-sm text-slate-600 dark:text-slate-300" id="importConfirmText"></p>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Isso <strong>substitui</strong> os dados atuais deste aparelho. Uma cópia de segurança do estado atual fica guardada neste aparelho antes da troca. Conta e PIN são preservados.</p>
+      <div class="flex gap-2 mt-5">
+        <button type="button" id="importCancelBtn" onclick="cancelImportBackup()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
+        <button type="button" onclick="confirmImportBackup()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Importar e substituir</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL / MENU DE GERENCIAMENTO DA CONTA ATIVA ================= -->
   <div id="accountManagerModal" class="modal-backdrop">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative text-center">
@@ -4331,11 +4344,11 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span class="text-slate-400">Download</span>
         </button>
 
-        <label class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+        <button type="button" onclick="document.getElementById('backupFileInputUnified').click()" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
           <span class="flex items-center space-x-2"><span>📂</span><span>Restaurar Backup Anterior</span></span>
-          <input type="file" id="backupFileInputUnified" accept=".json" onchange="importBackupJson(event)" class="hidden">
           <span class="text-slate-400">Abrir</span>
-        </label>
+        </button>
+        <input type="file" id="backupFileInputUnified" accept=".json,application/json" aria-label="Arquivo de backup do Família em Foco" onchange="importBackupJson(event)" class="hidden">
 
         <button onclick="promptChangePasswordLoggedIn()" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition">
           <span class="flex items-center space-x-2"><span>🔑</span><span>Trocar / Atualizar Senha</span></span>
@@ -11043,7 +11056,7 @@ Todos os recursos avançados estão disponíveis para você:
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.1`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -11721,11 +11734,50 @@ window.exportBackupJson=function(){
     toast('Backup exportado sem PIN/plano. Guarde o arquivo: quem tiver ele lê os dados da família.','💾');
   }catch(e){toast('Não consegui exportar agora. Tente de novo.','⚠️');}
 };
+var pendingImport=null;
+function closeImportConfirm(){var m=document.getElementById('importConfirmModal');if(m)m.classList.remove('active');pendingImport=null;}
+window.cancelImportBackup=function(){if(!pendingImport){closeImportConfirm();return;}closeImportConfirm();toast('Importação cancelada. Nada foi alterado.','ℹ️');};
+window.confirmImportBackup=function(){
+  if(!pendingImport){closeImportConfirm();return;}
+  var parsed=pendingImport;closeImportConfirm();
+  try{localStorage.setItem('family_app_backup_before_import',JSON.stringify(state));}catch(e){}
+  var keep={};SENSITIVE.forEach(function(k){if(state[k]!=null)keep[k]=state[k];});
+  state=parsed;
+  Object.keys(keep).forEach(function(k){state[k]=keep[k];});
+  window.state=state;
+  saveState();
+  try{renderAll();if(window.renderHoje)renderHoje();}catch(e){}
+  try{closeAccountManagerModal();}catch(e){}
+  try{closeGoogleAccountModal();}catch(e){}
+  toast('Backup importado com sucesso. Confira os dados da família.','✅');
+};
+function showImportConfirm(parsed){
+  pendingImport=parsed;
+  var nome=parsed.familyName||'sem nome';
+  var qtd=(parsed.members||[]).length;
+  var metas=(parsed.goals||[]).length;
+  var m=document.getElementById('importConfirmModal');
+  var t=document.getElementById('importConfirmText');
+  if(t)t.innerHTML='Backup de <strong>'+esc(nome)+'</strong> ('+qtd+' membros'+(metas?', '+metas+' metas':'')+').';
+  if(m){m.classList.add('active');var b=document.getElementById('importCancelBtn');if(b)b.focus();}
+}
+/* Escape/voltar/clique-fora fecham via handlers globais: nao deixar pendente armado nem silencio */
+(function(){
+  function watch(){
+    var m=document.getElementById('importConfirmModal');if(!m)return;
+    new MutationObserver(function(){
+      if(pendingImport&&!m.classList.contains('active')){pendingImport=null;toast('Importação cancelada. Nada foi alterado.','ℹ️');}
+    }).observe(m,{attributes:true,attributeFilter:['class']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+})();
 window.importBackupJson=function(event){
-  var file=event&&event.target&&event.target.files&&event.target.files[0];
+  var input=event&&event.target;
+  var file=input&&input.files&&input.files[0];
   if(!file)return;
-  if(file.size>5*1024*1024){toast('Arquivo grande demais (máx. 5 MB). Importação cancelada.','⚠️');event.target.value='';return;}
+  if(file.size>5*1024*1024){toast('Arquivo grande demais (máx. 5 MB). Importação cancelada.','⚠️');input.value='';return;}
   var reader=new FileReader();
+  reader.onerror=function(){toast('Não consegui ler o arquivo. Nada foi alterado.','❌');input.value='';};
   reader.onload=function(){
     try{
       var parsed=JSON.parse(reader.result);
@@ -11736,20 +11788,9 @@ window.importBackupJson=function(event){
       SENSITIVE.forEach(function(k){delete parsed[k];});
       delete parsed.__familiaBackup;
       sanitize(parsed,0);
-      var nome=parsed.familyName||'sem nome';
-      var qtd=(parsed.members||[]).length;
-      if(!confirm('Importar backup de "'+nome+'" ('+qtd+' membros)?\n\nIsso SUBSTITUI os dados atuais deste aparelho. Uma cópia de segurança do estado atual fica guardada neste aparelho antes da troca.')){event.target.value='';return;}
-      try{localStorage.setItem('family_app_backup_before_import',JSON.stringify(state));}catch(e){}
-      var keepPin=state.adminPin,keepPinV=state.pinVersion,keepPlan=state.plan;
-      state=parsed;
-      if(keepPin)state.adminPin=keepPin;
-      if(keepPinV)state.pinVersion=keepPinV;
-      if(keepPlan)state.plan=keepPlan;
-      window.state=state;
-      saveState();renderAll();renderHoje();
-      toast('Backup importado com sucesso. Confira os dados da família.','✅');
+      showImportConfirm(parsed);
     }catch(e){toast('Arquivo de backup inválido. Nada foi alterado.','❌');}
-    event.target.value='';
+    input.value='';
   };
   reader.readAsText(file);
 };
