@@ -195,7 +195,7 @@
   }
   </script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200"><div style="background:#172554;color:#dbeafe;padding:10px 14px;text-align:center;font:600 13px system-ui">Premium pausado: ativação e cobrança desativadas. Dados salvos neste aparelho; faça backup manual antes de trocar de celular.</div>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200"><div style="background:#172554;color:#dbeafe;padding:10px 14px;text-align:center;font:600 13px system-ui">Projeto pessoal — feito pra minha família, usa quem quiser. Dados salvos neste aparelho; faça backup manual antes de trocar de celular.</div>
   <!-- Toast Notification Flutuante para feedback visual instantâneo -->
   <div id="toastNotification" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4 max-w-sm w-full px-4">
     <div id="toastContent" class="p-3.5 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 text-xs font-bold flex items-center space-x-2.5">
@@ -3336,7 +3336,7 @@
   </div>
 
 
-  <!-- ================= MODAL DE UPGRADE / PLANO PRO (FREEMIUM) ================= -->
+  <!-- Modal antigo desativado: app pessoal, sem venda -->
   <div id="upgradeModal" class="modal-backdrop">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeUpgradeModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
@@ -3346,12 +3346,12 @@
         <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-400 to-amber-600 text-white text-3xl font-bold flex items-center justify-center mx-auto mb-2 shadow-lg shadow-amber-400/30">
           👑
         </div>
-        <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-black text-[11px] tracking-wide uppercase">Plano Premium & Família</span>
-        <h3 class="font-black text-xl text-slate-900 dark:text-white mt-2" id="upgradeModalTitle">Desbloqueie o Potencial Máximo</h3>
-        <p class="text-xs text-slate-500 mt-1" id="upgradeModalSubtitle">Evolua seu corpo, finanças e rotina familiar sem limitações.</p>
+        <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-black text-[11px] tracking-wide uppercase">Família em Foco</span>
+        <h3 class="font-black text-xl text-slate-900 dark:text-white mt-2" id="upgradeModalTitle">Família em Foco</h3>
+        <p class="text-xs text-slate-500 mt-1" id="upgradeModalSubtitle">Corpo, mente, fé, família, dinheiro e projetos num lugar só.</p>
       </div>
 
-      <!-- Benefícios do Plano PRO -->
+      <!-- Benefícios (modal desativado) -->
       <div class="my-4 space-y-2.5">
         <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-start space-x-3">
           <span class="text-xl p-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700">📸</span>
@@ -9722,10 +9722,10 @@
 
       if (featureName) {
         if (title) title.textContent = `Desbloqueie ${featureName}`;
-        if (subtitle) subtitle.textContent = `Este recurso exclusivo está disponível no Plano PRO. Faça o upgrade e aproveite sem limites!`;
+        if (subtitle) subtitle.textContent = `Este recurso faz parte do Família em Foco, projeto pessoal sem venda.`;
       } else {
-        if (title) title.textContent = 'Desbloqueie o Potencial Máximo';
-        if (subtitle) subtitle.textContent = 'Evolua seu corpo, finanças e rotina familiar sem limitações.';
+        if (title) title.textContent = 'Família em Foco';
+        if (subtitle) subtitle.textContent = 'Corpo, mente, fé, família, dinheiro e projetos num lugar só.';
       }
 
       // Se houver cupom salvo no localStorage, reativa
@@ -9889,7 +9889,7 @@
       }
 
       if (btnWhatsApp) {
-        const msg = encodeURIComponent(`Olá Davi! Realizei o PIX no valor exato de R$ ${amount.toFixed(2).replace('.', ',')} para o Plano PRO do Família em Foco (${planoDesc}). Segue o comprovante para liberação da minha chave de ativação!`);
+        const msg = encodeURIComponent(`Olá Davi! Realizei o PIX no valor exato de R$ ${amount.toFixed(2).replace('.', ',')} para o Família em Foco (${planoDesc}). Segue o comprovante para liberação da minha chave de ativação!`);
         btnWhatsApp.href = `https://wa.me/5571996815876?text=${msg}`;
       }
     }
@@ -10963,7 +10963,7 @@ Todos os recursos avançados estão disponíveis para você:
       });
     })();
   </script>
-<script>window.redeemVipCode=function(){alert('Premium pausado: nenhuma ativação está ativa agora.');};window.handlePaymentCheckout=function(){alert('Premium pausado: nenhuma cobrança está ativa agora.');};window.copyPixCheckoutKey=function(){alert('Premium pausado: nenhuma cobrança está ativa agora.');};try{redeemVipCode=window.redeemVipCode;handlePaymentCheckout=window.handlePaymentCheckout;copyPixCheckoutKey=window.copyPixCheckoutKey;}catch(e){}</script><style id="familia-lote-css">
+<script>window.redeemVipCode=function(){alert('App pessoal, sem ativação nem cobrança.');};window.handlePaymentCheckout=function(){alert('App pessoal, sem cobrança.');};window.copyPixCheckoutKey=function(){alert('App pessoal, sem cobrança.');};try{redeemVipCode=window.redeemVipCode;handlePaymentCheckout=window.handlePaymentCheckout;copyPixCheckoutKey=window.copyPixCheckoutKey;}catch(e){}</script><style id="familia-lote-css">
 :focus-visible{outline:3px solid #6366f1;outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 button,a,input,select,textarea{touch-action:manipulation}
@@ -10971,7 +10971,7 @@ button,a,input,select,textarea{touch-action:manipulation}
 <script>
 /* Família em Foco v2.6.1 — lote auditoria completa 22/12/2026.
    Segurança/honestidade + Hoje da família + backup seguro + compartilhar + .ics.
-   Premium segue PAUSADO: nada aqui ativa cobrança ou liberação. */
+   Sem venda: nada aqui ativa cobrança ou liberação. */
 (function(){
 'use strict';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -10994,15 +10994,15 @@ function sanitize(obj,depth){
 }
 window.__familiaSanitize=function(st){try{sanitize(st,0);}catch(e){}};
 function toast(msg,icon){try{showToast(msg,icon||'ℹ️',4500);}catch(e){alert(msg);}}
-function paused(what){toast('Premium pausado: '+(what||'nenhuma cobrança ou ativação está ativa agora')+'. Use a versão grátis — dados neste aparelho, backup manual.','⏸️');}
+function paused(what){toast('App pessoal, sem venda: '+(what||'nenhuma cobrança está ativa')+'. Dados neste aparelho, backup manual.','🌱');}
 
 /* ---- Pausa de verdade: checkout, cupom, simulação, nuvem sem auth, Google falso ---- */
-window.openUpgradeModal=function(){paused('o Premium ainda não está à venda');};
-window.applyDiscountCoupon=function(){paused('cupom desativado enquanto o Premium está pausado');};
+window.openUpgradeModal=function(){paused('este app não está à venda');};
+window.applyDiscountCoupon=function(){paused('sem cupom — app pessoal, sem venda');};
 window.redeemVipCode=function(){paused();};
 window.handlePaymentCheckout=function(){paused();};
 window.copyPixCheckoutKey=function(){paused();};
-window.toggleAdminProSimulation=function(){toast('Simulação de Premium removida do app público.','🔒');};
+window.toggleAdminProSimulation=function(){toast('Simulação removida do app público.','🔒');};
 window.activateProAccount=function(){paused();};
 window.syncWithCloudNow=function(){toast('Nuvem pausada: sincronização sem conta verificada foi desligada por segurança. Use Exportar/Importar backup.','☁️');};
 window.pullFromCloudNow=function(){toast('Nuvem pausada: use Importar backup para trazer seus dados de outro aparelho.','☁️');};
@@ -11200,7 +11200,7 @@ function cleanup(){
   if(badge)badge.textContent='Nuvem pausada — backup manual';
   // Botões PRO viram aviso honesto
   document.querySelectorAll('button[onclick*="openUpgradeModal"]').forEach(function(b){
-    if(/PRO|Premium/i.test(b.textContent))b.setAttribute('aria-label','Premium pausado');
+    if(/PRO|Premium/i.test(b.textContent))b.setAttribute('aria-label','Recurso indisponível');
   });
 }
 document.addEventListener('keydown',function(e){
@@ -11652,6 +11652,212 @@ else setTimeout(init,600);
  window.v5Wipe=function(){if(!confirm('Apagar todos os dados de conexões deste aparelho?'))return;S={perms:{calendario:false,youtube:false,github:false,tela:false,midia:false},events:[],videos:[],repos:[],screen:{},media:[]};save();var c=document.getElementById('v5Card');if(c)c.remove();card()};
  window.__v5Test={parseICS:parseICS,ytId:ytId,get:function(){return S}};
  document.addEventListener('DOMContentLoaded',card);if(document.readyState!=='loading')card();
+})();
+</script>
+
+<!-- Família em Foco v6: Resumo sem IA + Meus cartões (mostrar/esconder) + limpeza Premium/PRO
+     Resumo montado por regra fixa dos dados deste aparelho. Sem IA, sem servidor, custo zero.
+     Cartões: pessoa liga/desliga o que usa; preferência salva neste aparelho. -->
+<style id="familia-v6-css">
+  /* Limpeza Premium/PRO: app pessoal, sem venda — botões e modal de upgrade fora da tela */
+  button[onclick*="openUpgradeModal"],div[onclick*="openUpgradeModal"]{display:none!important}
+  #upgradeModal{display:none!important}
+</style>
+<script>
+(function(){
+  var CARDKEY='familia_cartoes_v1';
+  function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function dstr(d){return d.toISOString().slice(0,10);}
+  function addDays(base,n){var d=new Date(base);d.setDate(d.getDate()+n);return d;}
+  function fmtDate(s){if(!s)return'';var p=String(s).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]:s;}
+  function fmtWhen(w){if(!w)return'';var d=new Date(w);if(isNaN(d))return String(w);
+    return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+
+  /* ===== Resumo sem IA: regra fixa sobre os dados locais ===== */
+  function buildSummary(kind,now){
+    now=now||new Date();
+    var today=dstr(now), in7=dstr(addDays(now,7)), ago7=dstr(addDays(now,-7));
+    var v1=ls('familia_vida_v1',{}), v2=ls('familia_vida2_v1',{}),
+        saude=ls('familia_saude_v1',{}), con=ls('familia_conexoes_v1',{});
+    var tasks=v1.tasks||[], lines=[];
+    var pend=tasks.filter(function(t){return !t.done;});
+    var done=tasks.filter(function(t){return t.done;});
+    var late=pend.filter(function(t){return t.when&&new Date(t.when)<now;});
+    var events=(v2.events||[]).concat(con.events||[])
+      .filter(function(e){return e&&e.date;})
+      .sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
+    if(kind==='hoje'){
+      lines.push('📅 Hoje — '+fmtDate(today));
+      lines.push('✅ Tarefas: '+done.length+' concluída(s), '+pend.length+' pendente(s)'+(late.length?', '+late.length+' atrasada(s)':'')+'.');
+      pend.slice(0,5).forEach(function(t){lines.push('• '+t.title+(t.when?' ('+fmtWhen(t.when)+')':''));});
+      var evHoje=events.filter(function(e){return String(e.date).slice(0,10)===today;});
+      lines.push(evHoje.length?'🗓️ Compromissos hoje: '+evHoje.map(function(e){return e.title;}).join('; ')+'.':'🗓️ Sem compromisso marcado pra hoje.');
+      var treinoHoje=(v2.workouts||[]).filter(function(w){return w.date===today;});
+      lines.push(treinoHoje.length?'🏋️ Treino registrado hoje: '+treinoHoje.map(function(w){return w.type;}).join(', ')+'.':'🏋️ Treino de hoje ainda não registrado.');
+      var dia=(saude.days||{})[today]||{};
+      if(dia.passos!=null)lines.push('👣 Passos hoje: '+Number(dia.passos).toLocaleString('pt-BR')+'.');
+      if(dia.sono_min!=null)lines.push('😴 Sono: '+(Math.round(dia.sono_min/6)/10)+'h.');
+      var foods=(v2.foods||[]).filter(function(f){return f.date===today;});
+      if(foods.length){
+        var kcal=foods.reduce(function(a,f){return a+(+f.kcal||0);},0);
+        var prot=foods.reduce(function(a,f){return a+(+f.prot||0);},0);
+        var meta=v2.goals||{kcal:3000,prot:160};
+        lines.push('🥗 Comida hoje: '+kcal+'/'+meta.kcal+' kcal · '+prot+'/'+meta.prot+'g proteína.');
+      }
+      var agua=(v2.water||{})[today];
+      if(agua)lines.push('💧 Água hoje: '+agua+' ml.');
+      var fe=(v1.faith||[]).some(function(f){return f.date===today;});
+      lines.push(fe?'🙏 Momento com Deus registrado hoje.':'🙏 Momento com Deus ainda não registrado hoje.');
+    }else if(kind==='semana'){
+      lines.push('🗓️ Semana — últimos 7 dias');
+      var xp=Object.keys(v1.xp||{}).reduce(function(a,k){return a+(+v1.xp[k]||0);},0);
+      lines.push('⭐ XP total: '+xp+' · tarefas concluídas: '+done.length+'.');
+      var treinos=(v2.workouts||[]).filter(function(w){return w.date&&w.date>=ago7&&w.date<=today;});
+      lines.push('🏋️ Treinos na semana: '+treinos.length+(treinos.length?' ('+treinos.map(function(w){return w.type;}).join(', ')+')':'')+'.');
+      var manobras=Object.keys(v2.tricks||{}).filter(function(t){return v2.tricks[t]>=4;}).length;
+      lines.push('⚽ Manobras aprendidas: '+manobras+'.');
+      var passos=Object.keys(saude.days||{}).filter(function(d){return d>=ago7&&d<=today;})
+        .reduce(function(a,d){return a+(+((saude.days[d]||{}).passos)||0);},0);
+      if(passos)lines.push('👣 Passos na semana: '+passos.toLocaleString('pt-BR')+'.');
+      var livros=(v1.books||[]).filter(function(b){return (b.pct||0)>0&&(b.pct||0)<100;});
+      if(livros.length)lines.push('📚 Lendo/ouvindo: '+livros.map(function(b){return b.title+' ('+b.pct+'%)';}).join('; ')+'.');
+      var proj=(v1.projects||[]).filter(function(p){return /andamento/i.test(p.status||'');});
+      if(proj.length)lines.push('🚀 Projetos em andamento: '+proj.length+'. Próximo passo: '+(proj[0].name)+' — '+(proj[0].next||'definir')+'.');
+      var sonhos=v2.dreams||[];
+      if(sonhos.length){
+        var guardar=sonhos.reduce(function(a,d){return a+Math.max(0,((+d.price||0)-(+d.saved||0))/Math.max(1,+d.months||1));},0);
+        lines.push('🌠 Sonhos: '+sonhos.length+' · guardar ~R$ '+guardar.toFixed(2).replace('.',',')+'/mês no total.');
+      }
+    }else{ /* vencimentos */
+      lines.push('⏰ Vencimentos e compromissos — próximos 7 dias');
+      var t7=pend.filter(function(t){return t.when&&dstr(new Date(t.when))>=today&&dstr(new Date(t.when))<=in7;})
+        .sort(function(a,b){return String(a.when).localeCompare(String(b.when));});
+      if(late.length)lines.push('⚠️ Atrasadas: '+late.map(function(t){return t.title;}).join('; ')+'.');
+      t7.forEach(function(t){lines.push('• '+fmtWhen(t.when)+' — '+t.title);});
+      events.filter(function(e){var d=String(e.date).slice(0,10);return d>=today&&d<=in7;})
+        .forEach(function(e){lines.push('🗓️ '+fmtDate(e.date)+' — '+e.title);});
+      if(!late.length&&!t7.length&&!events.some(function(e){var d=String(e.date).slice(0,10);return d>=today&&d<=in7;}))
+        lines.push('Nada vencendo nos próximos 7 dias nos dados do app. Conta de banco/boleto só entra se tu registrares aqui.');
+    }
+    return lines.join('\n');
+  }
+
+  /* ===== Meus cartões: mostrar/esconder áreas da aba Minha Evolução ===== */
+  function cardPrefs(){return ls(CARDKEY,{hidden:[],used:{}});}
+  function savePrefs(p){try{localStorage.setItem(CARDKEY,JSON.stringify(p));}catch(e){}}
+  function cardTitle(el){
+    if(el.dataset&&el.dataset.cardTitle)return el.dataset.cardTitle;
+    var h=el.querySelector?el.querySelector('h4,h3'):null;
+    var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
+    return t||'';
+  }
+  function listCards(){
+    var host=document.getElementById('tab-vida');if(!host)return[];
+    return Array.prototype.slice.call(host.children).filter(function(el){
+      if(el.id==='v6Resumo'||el.id==='v6Cartoes')return false;
+      var t=cardTitle(el);
+      return t&&t!=='Minha Evolução';
+    }).map(function(el){el.dataset.cardTitle=cardTitle(el);return el;});
+  }
+  function applyCards(){
+    var p=cardPrefs();
+    listCards().forEach(function(el){
+      el.style.display=p.hidden.indexOf(el.dataset.cardTitle)>=0?'none':'';
+    });
+  }
+  window.v6ToggleCard=function(title,on){
+    var p=cardPrefs();
+    p.hidden=p.hidden.filter(function(t){return t!==title;});
+    if(!on)p.hidden.push(title);
+    savePrefs(p);applyCards();renderCartoes();
+  };
+  window.v6ShowAllCards=function(){var p=cardPrefs();p.hidden=[];savePrefs(p);applyCards();renderCartoes();};
+  window.v6HideUnused=function(){
+    var p=cardPrefs(),cut=Date.now()-14*24*3600*1000,hid=0;
+    listCards().forEach(function(el){
+      var t=el.dataset.cardTitle;
+      if(p.used[t]&&p.used[t]<cut&&p.hidden.indexOf(t)<0){p.hidden.push(t);hid++;}
+    });
+    savePrefs(p);applyCards();renderCartoes();
+    var st=document.getElementById('v6CartoesStatus');
+    if(st)st.textContent=hid?('Escondi '+hid+' cartão(ões) sem uso há 14+ dias. Dá pra religar aqui quando quiser.')
+      :'Nenhum cartão sem uso há 14+ dias ainda — o app aprende conforme tu usas.';
+  };
+  function renderCartoes(){
+    var box=document.getElementById('v6CartoesList');if(!box)return;
+    var p=cardPrefs();
+    box.innerHTML=listCards().map(function(el){
+      var t=el.dataset.cardTitle,on=p.hidden.indexOf(t)<0;
+      return '<label class="flex items-center gap-2 text-xs font-bold py-1">'+
+        '<input type="checkbox" '+(on?'checked':'')+' onchange="v6ToggleCard(this.dataset.t,this.checked)" data-t="'+esc(t)+'"> '+esc(t)+'</label>';
+    }).join('')||'<p class="text-xs text-slate-500">Nenhum cartão encontrado nesta aba.</p>';
+  }
+  function trackUse(){
+    var host=document.getElementById('tab-vida');if(!host||host.dataset.v6track)return;
+    host.dataset.v6track='1';
+    host.addEventListener('click',function(ev){
+      var el=ev.target;
+      while(el&&el.parentNode!==host)el=el.parentNode;
+      if(!el||el.id==='v6Resumo'||el.id==='v6Cartoes')return;
+      var t=cardTitle(el);if(!t)return;
+      var p=cardPrefs();p.used[t]=Date.now();savePrefs(p);
+    },true);
+  }
+
+  /* ===== Cartão Resumo + Cartão Meus cartões ===== */
+  var currentKind='hoje';
+  window.v6Resumo=function(kind){
+    currentKind=kind||currentKind;
+    var out=document.getElementById('v6ResumoOut');if(!out)return;
+    out.textContent=buildSummary(currentKind);
+    ['hoje','semana','vencimentos'].forEach(function(k){
+      var b=document.getElementById('v6Btn-'+k);
+      if(b)b.className='px-3 py-2 rounded-xl text-xs font-black '+(k===currentKind?'bg-emerald-600 text-white':'bg-slate-100 dark:bg-slate-800');
+    });
+  };
+  window.v6CopyResumo=function(){
+    var txt=buildSummary(currentKind);
+    var done=function(){var st=document.getElementById('v6ResumoStatus');if(st)st.textContent='✅ Resumo copiado.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){});
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+  };
+  function build(){
+    var host=document.getElementById('tab-vida');if(!host||document.getElementById('v6Resumo'))return;
+    var resumo=document.createElement('div');resumo.id='v6Resumo';
+    resumo.className='p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3';
+    resumo.innerHTML='<h4 class="font-black text-base">⚡ Resumo rápido — sem IA, num toque</h4>'+
+      '<p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> toca em <b>Hoje</b> e o app monta teu dia dos dados que tu já registraste — tarefas, treino, passos, comida e compromissos. Funciona offline, em qualquer celular, custo zero.</p>'+
+      '<div class="flex flex-wrap gap-2">'+
+      '<button id="v6Btn-hoje" onclick="v6Resumo(\'hoje\')" class="px-3 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white">📅 Hoje</button>'+
+      '<button id="v6Btn-semana" onclick="v6Resumo(\'semana\')" class="px-3 py-2 rounded-xl text-xs font-black bg-slate-100 dark:bg-slate-800">🗓️ Semana</button>'+
+      '<button id="v6Btn-vencimentos" onclick="v6Resumo(\'vencimentos\')" class="px-3 py-2 rounded-xl text-xs font-black bg-slate-100 dark:bg-slate-800">⏰ Vencimentos</button>'+
+      '<button onclick="v6CopyResumo()" class="px-3 py-2 rounded-xl text-xs font-black bg-slate-800 text-white">📋 Copiar</button></div>'+
+      '<pre id="v6ResumoOut" class="whitespace-pre-wrap text-sm leading-relaxed bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-3"></pre>'+
+      '<p id="v6ResumoStatus" class="text-[11px] text-slate-500"></p>';
+    var cartoes=document.createElement('div');cartoes.id='v6Cartoes';
+    cartoes.className='p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3';
+    cartoes.innerHTML='<h4 class="font-black text-base">⚙️ Meus cartões — liga só o que tu usas</h4>'+
+      '<p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> não joga? Desliga <b>Jogos, filmes, séries &amp; vídeos</b> e a tela fica leve. Cartão escondido não apaga dado nenhum — religa quando quiser.</p>'+
+      '<div id="v6CartoesList"></div>'+
+      '<div class="flex flex-wrap gap-2">'+
+      '<button onclick="v6HideUnused()" class="px-3 py-2 rounded-xl text-xs font-black bg-slate-100 dark:bg-slate-800">Esconder sem uso há 14+ dias</button>'+
+      '<button onclick="v6ShowAllCards()" class="px-3 py-2 rounded-xl text-xs font-black bg-slate-800 text-white">Mostrar todos</button></div>'+
+      '<p id="v6CartoesStatus" class="text-[11px] text-slate-500"></p>';
+    /* Resumo logo depois do cabeçalho XP; Meus cartões no fim da aba */
+    if(host.children.length>1)host.insertBefore(resumo,host.children[1]);else host.appendChild(resumo);
+    host.appendChild(cartoes);
+    trackUse();applyCards();renderCartoes();window.v6Resumo('hoje');
+  }
+  window.__v6Test={buildSummary:buildSummary,listCards:listCards,applyCards:applyCards};
+  if(typeof document!=='undefined'){
+    document.addEventListener('DOMContentLoaded',build);
+    if(document.readyState!=='loading')build();
+    /* cartões v3/v4/v5 entram depois: reaplica quando a aba muda */
+    setTimeout(function(){build();applyCards();renderCartoes();},800);
+    setTimeout(function(){applyCards();renderCartoes();},2000);
+  }
 })();
 </script>
 
