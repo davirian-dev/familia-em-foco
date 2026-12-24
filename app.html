@@ -285,6 +285,98 @@ document.addEventListener('DOMContentLoaded',function(){
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();('requestIdleCallback' in window)?requestIdleCallback(play,{timeout:2500}):setTimeout(play,800);}});},{rootMargin:'200px'});io.observe(v);}
 });})();
 </script>
+
+<script>
+/* Dialogo proprio do app v2.8.2: confirm/alert/prompt nativos morrem em
+   silencio quando o navegador/PWA dispensa o dialogo (bug do excluir
+   contador). Tudo passa por modal do app: cancelar nao muda nada. */
+(function(){
+'use strict';
+var queue=[], current=null;
+function el(id){return document.getElementById(id);}
+function toastMsg(msg){try{if(typeof showToast==='function'){showToast(msg,'ℹ️',3500);return;}}catch(e){} }
+function ensureObserver(m){
+  if(m.__appDialogObs)return;
+  m.__appDialogObs=new MutationObserver(function(){
+    if(current&&!m.classList.contains('active'))finish(current.cancelValue,true);
+  });
+  m.__appDialogObs.observe(m,{attributes:true,attributeFilter:['class']});
+}
+function showNext(){
+  if(current||!queue.length)return;
+  var item=queue.shift(); current=item;
+  var m=el('appDialogModal');
+  if(!m){current=null;item.resolve(item.cancelValue);showNext();return;}
+  ensureObserver(m);
+  el('appDialogTitle').textContent=item.title;
+  el('appDialogText').textContent=item.message;
+  var input=el('appDialogInput'), cancel=el('appDialogCancel'), ok=el('appDialogConfirm');
+  if(item.kind==='prompt'){
+    input.classList.remove('hidden');
+    input.type=item.inputType||'text';
+    input.value=item.defaultValue||'';
+    input.placeholder=item.placeholder||'';
+    input.setAttribute('inputmode',item.inputMode||'text');
+  }else{
+    input.classList.add('hidden'); input.value='';
+  }
+  cancel.textContent=item.cancelLabel||'Cancelar';
+  cancel.style.display=item.kind==='alert'?'none':'';
+  ok.textContent=item.confirmLabel||(item.kind==='alert'?'Entendi':'Confirmar');
+  ok.className='flex-1 py-2.5 rounded-xl text-white text-xs font-bold '+(item.danger?'bg-rose-600':'bg-indigo-600');
+  m.classList.add('active');
+  setTimeout(function(){
+    try{
+      if(item.kind==='prompt'){input.focus();input.select();}
+      else if(item.kind==='alert'){ok.focus();}
+      else{cancel.focus();}
+    }catch(e){}
+  },60);
+}
+function finish(value,external){
+  if(!current)return;
+  var item=current; current=null;
+  var m=el('appDialogModal'); if(m)m.classList.remove('active'); var inp=el('appDialogInput'); if(inp)inp.value='';
+  if(item.kind!=='alert'&&value===item.cancelValue)toastMsg('Ação cancelada. Nada foi alterado.');
+  item.resolve(value);
+  setTimeout(showNext,30);
+}
+function enqueue(item){return new Promise(function(resolve){item.resolve=resolve;queue.push(item);showNext();});}
+function bindDialog(){
+  var m=el('appDialogModal'); if(!m||m.__appDialogBound)return; m.__appDialogBound=true;
+  ensureObserver(m);
+  el('appDialogCancel').addEventListener('click',function(){if(current)finish(current.cancelValue,false);});
+  el('appDialogConfirm').addEventListener('click',function(){
+    if(!current)return;
+    if(current.kind==='prompt'){var v=el('appDialogInput').value;finish(v,false);}
+    else finish(true,false);
+  });
+  el('appDialogInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();el('appDialogConfirm').click();}
+  });
+  m.addEventListener('click',function(e){if(e.target===m&&current)finish(current.cancelValue,false);});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindDialog);else bindDialog();
+window.appConfirm=function(message,opts){
+  opts=opts||{};
+  var danger=opts.danger!=null?opts.danger:/apagar|excluir|remover|todos os dados/i.test(String(message));
+  return enqueue({kind:'confirm',message:String(message),title:opts.title||(danger?'⚠️ Confirmar exclusão':'Confirmar'),confirmLabel:opts.confirmLabel||(danger?'Excluir':'Confirmar'),cancelLabel:opts.cancelLabel,danger:danger,cancelValue:false});
+};
+window.appPrompt=function(message,defaultValue,opts){
+  opts=opts||{};
+  var msg=String(message);
+  var secret=/senha|pin/i.test(msg);
+  return enqueue({kind:'prompt',message:msg,title:opts.title||'Digite abaixo',confirmLabel:opts.confirmLabel||'Confirmar',cancelLabel:opts.cancelLabel,defaultValue:defaultValue==null?'':String(defaultValue),inputType:opts.type||(secret?'password':'text'),inputMode:/pin/i.test(msg)?'numeric':'text',placeholder:opts.placeholder||'',danger:false,cancelValue:null});
+};
+window.appAlert=function(message){
+  var msg=String(message);
+  if(msg.length<=180&&msg.indexOf('\n\n')===-1&&typeof showToast==='function'){
+    try{showToast(msg.replace(/\n/g,' '),'ℹ️',4500);return Promise.resolve(true);}catch(e){}
+  }
+  return enqueue({kind:'alert',message:msg,title:'Aviso',confirmLabel:'Entendi',danger:false,cancelValue:true});
+};
+})();
+</script>
 <div style="background:#172554;color:#dbeafe;padding:10px 14px;text-align:center;font:600 13px system-ui">Projeto pessoal — feito pra minha família, usa quem quiser. Dados salvos neste aparelho; faça backup manual antes de trocar de celular.</div>
   <!-- Toast Notification Flutuante para feedback visual instantâneo -->
   <div id="toastNotification" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4 max-w-sm w-full px-4">
@@ -690,7 +782,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8.1
+                  <span>✨</span> Família em Foco • Versão 2.8.2
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2788,7 +2880,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     S.people.unshift({id:id(),name:n,rel:el('v2PersonRel').value,perms:{}});el('v2PersonName').value='';save();render();};
   window.v2DelPerson=function(pid){S.people=S.people.filter(function(p){return p.id!==pid;});save();render();};
   window.v2TogglePerm=function(pid,c){var p=S.people.filter(function(x){return x.id===pid;})[0];if(!p)return;p.perms=p.perms||{};p.perms[c]=!p.perms[c];save();render();};
-  window.v2RevokeAll=function(){S.people.forEach(function(p){p.perms={};});save();render();alert('Tudo revogado. Ninguém vê nada até tu liberares de novo.');};
+  window.v2RevokeAll=function(){S.people.forEach(function(p){p.perms={};});save();render();appAlert('Tudo revogado. Ninguém vê nada até tu liberares de novo.');};
   window.v2ExportShare=function(){
     var vida={};try{vida=JSON.parse(localStorage.getItem('familia_vida_v1')||'{}');}catch(e){}
     var allowed={};S.people.forEach(function(p){Object.keys(p.perms||{}).forEach(function(c){if(p.perms[c])allowed[c]=1;});});
@@ -2802,21 +2894,21 @@ text-decoration:none;padding:12px;margin:8px 0}
     download('resumo-familia-liberado.json',{from:'Família em Foco',date:today(),data:data});
   };
   window.v2ImportShare=function(input){var f=input.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){try{S.shared=JSON.parse(r.result);save();render();}catch(e){alert('Arquivo inválido.');}};r.readAsText(f);};
+    r.onload=function(){try{S.shared=JSON.parse(r.result);save();render();}catch(e){appAlert('Arquivo inválido.');}};r.readAsText(f);};
   window.v2Workout=function(type){var w=WORKOUTS[type];if(!w)return;
     S.workouts.unshift({id:id(),type:type,groups:w.groups,date:today(),ts:Date.now()});save();render();
-    alert('Treino '+type+' registrado 💪 Grupos entram em recuperação por 48h.');};
+    appAlert('Treino '+type+' registrado 💪 Grupos entram em recuperação por 48h.');};
   window.v2Trick=function(t){S.tricks[t]=Math.min(TRICK_STATES.length-1,(S.tricks[t]||0)+1);save();render();};
   window.v2LookupBarcode=function(){var code=el('v2Barcode').value.trim();if(!code)return;
     fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,nutriments')
     .then(function(r){return r.json();}).then(function(j){
-      if(j.status!==1||!j.product){alert('Produto não achado na base. Registra manual pelo rótulo.');return;}
+      if(j.status!==1||!j.product){appAlert('Produto não achado na base. Registra manual pelo rótulo.');return;}
       var n=j.product.nutriments||{};
       el('v2FoodName').value=j.product.product_name||'Alimento '+code;
       el('v2FoodKcal').value=Math.round(n['energy-kcal_100g']||0);
       el('v2FoodProt').value=Math.round(n.proteins_100g||0);
-      alert('Achado (valores por 100g). Ajusta pra porção que tu comeste e adiciona.');
-    }).catch(function(){alert('Sem conexão ou base fora do ar. Registra manual.');});};
+      appAlert('Achado (valores por 100g). Ajusta pra porção que tu comeste e adiciona.');
+    }).catch(function(){appAlert('Sem conexão ou base fora do ar. Registra manual.');});};
   window.v2AddFood=function(){var n=el('v2FoodName').value.trim();if(!n)return;
     S.foods.unshift({id:id(),date:today(),name:n,kcal:+el('v2FoodKcal').value||0,prot:+el('v2FoodProt').value||0});
     el('v2FoodName').value='';el('v2FoodKcal').value='';el('v2FoodProt').value='';save();render();};
@@ -2841,9 +2933,9 @@ text-decoration:none;padding:12px;margin:8px 0}
     r.onload=function(){try{var j=JSON.parse(r.result);
       if(j.vida2){S=j.vida2;save();}
       if(j.vida)localStorage.setItem('familia_vida_v1',JSON.stringify(j.vida));
-      render();if(window.vidaRender)vidaRender();alert('Backup restaurado ✅');
-    }catch(e){alert('Arquivo inválido.');}};r.readAsText(f);};
-  window.v2Erase=function(){if(!confirm('Apagar os dados deste módulo neste aparelho?'))return;
+      render();if(window.vidaRender)vidaRender();appAlert('Backup restaurado ✅');
+    }catch(e){appAlert('Arquivo inválido.');}};r.readAsText(f);};
+  window.v2Erase=async function(){if(!await appConfirm('Apagar os dados deste módulo neste aparelho?'))return;
     localStorage.removeItem(KEY);S=load();render();};
   document.addEventListener('DOMContentLoaded',render);
   if(document.readyState!=='loading')render();
@@ -2860,7 +2952,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.1</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.2</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -4234,7 +4326,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       </div>
 
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-        <span>PIN atual: <strong class="text-indigo-600 dark:text-indigo-400">1234</strong></span>
+        <span>PIN guardado neste aparelho</span>
         <button type="button" onclick="promptChangeAdminPin()" class="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">Mudar PIN</button>
       </div>
     </div>
@@ -4309,6 +4401,20 @@ text-decoration:none;padding:12px;margin:8px 0}
       <div class="flex gap-2 mt-5">
         <button type="button" id="importCancelBtn" onclick="cancelImportBackup()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
         <button type="button" onclick="confirmImportBackup()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Importar e substituir</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Dialogo proprio do app (confirm/alert/prompt sem dialogo nativo) -->
+  <div id="appDialogModal" class="modal-backdrop" style="z-index:10002" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-left max-h-[85dvh] overflow-y-auto">
+      <h4 class="font-bold text-base text-slate-900 dark:text-white mb-2" id="appDialogTitle">Confirmar</h4>
+      <p class="text-sm text-slate-600 dark:text-slate-300" id="appDialogText" style="white-space:pre-wrap"></p>
+      <input id="appDialogInput" type="text" autocomplete="off" class="hidden w-full mt-4 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white outline-none">
+      <div class="flex gap-2 mt-5">
+        <button type="button" id="appDialogCancel" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
+        <button type="button" id="appDialogConfirm" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Confirmar</button>
       </div>
     </div>
   </div>
@@ -5903,11 +6009,11 @@ text-decoration:none;padding:12px;margin:8px 0}
       const rew = state.rewards.find(r => r.id === id);
       const child = state.members.find(m => m.id === state.activeChildId);
       if (!child || child.points < rew.cost) {
-        alert(`Saldo insuficiente! Faltam ${rew.cost - (child ? child.points : 0)} moedas.`);
+        appAlert(`Saldo insuficiente! Faltam ${rew.cost - (child ? child.points : 0)} moedas.`);
         return;
       }
       child.points -= rew.cost;
-      alert(`Parabéns! "${rew.title}" foi resgatado com sucesso.`);
+      appAlert(`Parabéns! "${rew.title}" foi resgatado com sucesso.`);
       selectChild(child.id);
       saveState();
     }
@@ -6001,8 +6107,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       renderStudies();
     }
 
-    function deleteStudy(id) {
-      if (confirm('Deseja excluir este registro de estudo?')) {
+    async function deleteStudy(id) {
+      if (await appConfirm('Deseja excluir este registro de estudo?')) {
         state.studies = state.studies.filter(s => s.id !== id);
         saveState();
         renderStudies();
@@ -6237,13 +6343,13 @@ text-decoration:none;padding:12px;margin:8px 0}
     renderMemberCards();
     }
 
-    function deleteMember(id) {
+    async function deleteMember(id) {
       if (state.members.length <= 1) {
-        alert('Você não pode excluir o único membro da família!');
+        appAlert('Você não pode excluir o único membro da família!');
         return;
       }
       const mem = state.members.find(m => m.id === id);
-      if (confirm(`Tem certeza que deseja excluir "${mem.name}" e seus registros?`)) {
+      if (await appConfirm(`Tem certeza que deseja excluir "${mem.name}" e seus registros?`)) {
         state.members = state.members.filter(m => m.id !== id);
         if (state.activeMemberId === id) state.activeMemberId = state.members[0].id;
         saveState();
@@ -6333,8 +6439,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       renderDashboardEvents();
     }
 
-    function deleteEvent(id) {
-      if (confirm('Deseja apagar este compromisso do calendário?')) {
+    async function deleteEvent(id) {
+      if (await appConfirm('Deseja apagar este compromisso do calendário?')) {
         state.calendarEvents = state.calendarEvents.filter(e => e.id !== id);
         saveState();
         renderCalendar();
@@ -6423,8 +6529,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function deleteShoppingItem(id) {
-      if (confirm('Deseja excluir este item da lista de compras?')) {
+    async function deleteShoppingItem(id) {
+      if (await appConfirm('Deseja excluir este item da lista de compras?')) {
         state.shoppingItems = state.shoppingItems.filter(i => i.id !== id);
         saveState();
         renderShopping();
@@ -6698,40 +6804,40 @@ text-decoration:none;padding:12px;margin:8px 0}
       saveState();
     }
 
-    function deleteTask(id) {
-      if (confirm('Deseja realmente apagar esta missão?')) {
+    async function deleteTask(id) {
+      if (await appConfirm('Deseja realmente apagar esta missão?')) {
         state.tasks = state.tasks.filter(t => t.id !== id);
         renderTasks();
         saveState();
       }
     }
 
-    function deleteHabit(id) {
-      if (confirm('Deseja realmente apagar este hábito?')) {
+    async function deleteHabit(id) {
+      if (await appConfirm('Deseja realmente apagar este hábito?')) {
         state.habits = state.habits.filter(h => h.id !== id);
         renderHabits();
         saveState();
       }
     }
 
-    function deleteGoal(id) {
-      if (confirm('Deseja realmente apagar esta meta?')) {
+    async function deleteGoal(id) {
+      if (await appConfirm('Deseja realmente apagar esta meta?')) {
         state.goals = state.goals.filter(g => g.id !== id);
         renderGoals();
         saveState();
       }
     }
 
-    function deleteMilestone(id) {
-      if (confirm('Deseja realmente apagar este marco?')) {
+    async function deleteMilestone(id) {
+      if (await appConfirm('Deseja realmente apagar este marco?')) {
         state.milestones = state.milestones.filter(m => m.id !== id);
         renderMilestones();
         saveState();
       }
     }
 
-    function deleteReward(id) {
-      if (confirm('Deseja realmente apagar esta recompensa?')) {
+    async function deleteReward(id) {
+      if (await appConfirm('Deseja realmente apagar esta recompensa?')) {
         state.rewards = state.rewards.filter(r => r.id !== id);
         renderRewards();
         saveState();
@@ -7333,7 +7439,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const input = document.getElementById('customGmailInput');
       const email = (input ? input.value : '').trim();
       if (!email || !email.includes('@')) {
-        alert('Por favor, informe um email válido do Google / Gmail.');
+        appAlert('Por favor, informe um email válido do Google / Gmail.');
         return;
       }
       const name = email.split('@')[0];
@@ -7356,13 +7462,13 @@ text-decoration:none;padding:12px;margin:8px 0}
       document.getElementById('googleAccountModal').classList.remove('active');
     }
 
-    function logoutGoogleAccount() {
-      if (confirm('Deseja realmente sair da sua conta Google?\n(Seus dados locais continuarão salvos neste dispositivo).')) {
+    async function logoutGoogleAccount() {
+      if (await appConfirm('Deseja realmente sair da sua conta Google?\n(Seus dados locais continuarão salvos neste dispositivo).')) {
         state.googleAuth.isLoggedIn = false;
         saveState();
         updateGoogleAuthHeader();
         closeGoogleAccountModal();
-        alert('Você saiu da sua conta Google com segurança.');
+        appAlert('Você saiu da sua conta Google com segurança.');
       }
     }
 
@@ -7404,7 +7510,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const url = document.getElementById('supabaseUrlInput').value.trim();
       const key = document.getElementById('supabaseKeyInput').value.trim();
       if (!url || !key) {
-        alert('Por favor, informe a URL e a Anon Key do seu projeto Supabase.');
+        appAlert('Por favor, informe a URL e a Anon Key do seu projeto Supabase.');
         return;
       }
       localStorage.setItem('family_supabase_config', JSON.stringify({ url, key }));
@@ -7420,7 +7526,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
       if (!config || !config.url || !config.key) {
         document.getElementById('googleModalLastSync').textContent = `Última sincronização local: ${lastSyncDate.toLocaleDateString('pt-BR')} às ${lastSyncDate.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}`;
-        alert('⚠️ Conexão Nuvem Pendente!\n\nOs dados foram salvos no celular/computador local.\nPara sincronizar com outros celulares, preencha a URL e a Chave do Supabase na caixinha abaixo!');
+        appAlert('⚠️ Conexão Nuvem Pendente!\n\nOs dados foram salvos no celular/computador local.\nPara sincronizar com outros celulares, preencha a URL e a Chave do Supabase na caixinha abaixo!');
         return;
       }
 
@@ -7453,14 +7559,14 @@ text-decoration:none;padding:12px;margin:8px 0}
         showToast('🎉 Dados da Família sincronizados na nuvem com sucesso!', '☁️', 4000);
       } catch (err) {
         console.error('Erro no sync Supabase:', err);
-        alert('Falha ao conectar com o Supabase:\n' + err.message + '\n\nVerifique se rodou o script SQL no seu projeto e se a URL/chave estão corretas.');
+        appAlert('Falha ao conectar com o Supabase:\n' + err.message + '\n\nVerifique se rodou o script SQL no seu projeto e se a URL/chave estão corretas.');
       }
     }
 
     async function pullFromCloudNow() {
       const config = getSupabaseConfig();
       if (!config || !config.url || !config.key) {
-        alert('Por favor, configure primeiro a URL e a Anon Key do Supabase!');
+        appAlert('Por favor, configure primeiro a URL e a Anon Key do Supabase!');
         return;
       }
 
@@ -7482,12 +7588,12 @@ text-decoration:none;padding:12px;margin:8px 0}
 
         const rows = await res.json();
         if (!rows || rows.length === 0 || !rows[0].data) {
-          alert('Nenhum backup em nuvem encontrado para este email (' + familyEmail + '). Faça o primeiro envio clicando em "Enviar / Salvar na Nuvem".');
+          appAlert('Nenhum backup em nuvem encontrado para este email (' + familyEmail + '). Faça o primeiro envio clicando em "Enviar / Salvar na Nuvem".');
           return;
         }
 
         const cloudState = rows[0].data;
-        if (confirm('Dados encontrados na nuvem atualizados em: ' + new Date(rows[0].updated_at).toLocaleString('pt-BR') + '.\nDeseja aplicar no aplicativo agora?')) {
+        if (await appConfirm('Dados encontrados na nuvem atualizados em: ' + new Date(rows[0].updated_at).toLocaleString('pt-BR') + '.\nDeseja aplicar no aplicativo agora?')) {
           state = cloudState;
           saveState();
           renderAll();
@@ -7495,7 +7601,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         }
       } catch (err) {
         console.error('Erro ao baixar do Supabase:', err);
-        alert('Erro ao baixar dados da nuvem: ' + err.message);
+        appAlert('Erro ao baixar dados da nuvem: ' + err.message);
       }
     }
 
@@ -7527,10 +7633,10 @@ text-decoration:none;padding:12px;margin:8px 0}
             renderAll();
             showToast('🎉 Todos os dados e arquivos foram restaurados com sucesso!', '📂', 4000);
           } else {
-            alert('Arquivo de backup inválido ou corrompido.');
+            appAlert('Arquivo de backup inválido ou corrompido.');
           }
         } catch(err) {
-          alert('Erro ao processar o arquivo de backup.');
+          appAlert('Erro ao processar o arquivo de backup.');
         }
       };
       reader.readAsText(file);
@@ -7663,7 +7769,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         osc.stop(audioCtx.currentTime + 0.8);
       } catch(e) {}
 
-      alert('🎉 Parabéns! Sessão de Foco concluída com sucesso!\nSeu progresso nos estudos foi registrado.');
+      appAlert('🎉 Parabéns! Sessão de Foco concluída com sucesso!\nSeu progresso nos estudos foi registrado.');
     }
 
     // ================= MURAL DE AFETO & RECADOS =================
@@ -7765,8 +7871,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function deleteMuralNote(noteId) {
-      if (confirm('Deseja excluir este bilhetinho do mural?')) {
+    async function deleteMuralNote(noteId) {
+      if (await appConfirm('Deseja excluir este bilhetinho do mural?')) {
         state.muralNotes = (state.muralNotes || []).filter(n => n.id !== noteId);
         saveState();
         renderMural();
@@ -8160,8 +8266,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       renderFinances();
     }
 
-    function deleteInvestment(id) {
-      if (confirm('Deseja excluir este investimento da carteira?')) {
+    async function deleteInvestment(id) {
+      if (await appConfirm('Deseja excluir este investimento da carteira?')) {
         state.investments = state.investments.filter(i => i.id !== id);
         saveState();
         renderFinances();
@@ -8249,22 +8355,22 @@ text-decoration:none;padding:12px;margin:8px 0}
       renderFinances();
     }
 
-    function amortizeDebt(id) {
+    async function amortizeDebt(id) {
       const d = state.debts.find(i => i.id === id);
       if (!d) return;
 
-      const confirmAmort = confirm(`Deseja abater 1 parcela de R$ ${d.monthlyPayment ? d.monthlyPayment.toFixed(2) : '0.00'} do "${d.name}"?\nO saldo devedor será recalculado imediatamente.`);
+      const confirmAmort = await appConfirm(`Deseja abater 1 parcela de R$ ${d.monthlyPayment ? d.monthlyPayment.toFixed(2) : '0.00'} do "${d.name}"?\nO saldo devedor será recalculado imediatamente.`);
       if (confirmAmort) {
         if (d.remainingInstallments > 0) d.remainingInstallments--;
         d.currentBalance = Math.max(0, d.currentBalance - (d.monthlyPayment || 0));
         saveState();
         renderFinances();
-        alert(`⚡ Amortização registrada com sucesso!\nRestam ${d.remainingInstallments} parcelas.`);
+        appAlert(`⚡ Amortização registrada com sucesso!\nRestam ${d.remainingInstallments} parcelas.`);
       }
     }
 
-    function deleteDebt(id) {
-      if (confirm('Deseja excluir esta dívida?')) {
+    async function deleteDebt(id) {
+      if (await appConfirm('Deseja excluir esta dívida?')) {
         state.debts = state.debts.filter(i => i.id !== id);
         saveState();
         renderFinances();
@@ -8373,7 +8479,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       showToast('🎉 Senha redefinida com sucesso! Você já está conectado.', '✅', 4000);
     }
 
-    function promptChangePasswordLoggedIn() {
+    async function promptChangePasswordLoggedIn() {
       const email = currentSessionUser;
       if (!email) {
         showToast('Você está navegando em modo visitante. Crie uma conta para ter senha.', 'ℹ️');
@@ -8381,22 +8487,22 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
 
       if (false) {
-        openAdminPinModal(() => {
-          const newPass = prompt('Digite a sua NOVA senha:');
+        openAdminPinModal(async () => {
+          const newPass = await appPrompt('Digite a sua NOVA senha:');
           if (newPass && newPass.length >= 4) {
             executePasswordReset(email, newPass);
           } else if (newPass) {
-            alert('A senha deve ter no mínimo 4 caracteres.');
+            appAlert('A senha deve ter no mínimo 4 caracteres.');
           }
         }, 'Trocar Senha de Administrador', 'Digite o PIN de 4 dígitos');
         return;
       }
 
-      const newPass = prompt('Digite sua NOVA senha (mínimo 4 caracteres):');
+      const newPass = await appPrompt('Digite sua NOVA senha (mínimo 4 caracteres):');
       if (newPass && newPass.length >= 4) {
         executePasswordReset(email, newPass);
       } else if (newPass) {
-        alert('A senha deve ter no mínimo 4 caracteres.');
+        appAlert('A senha deve ter no mínimo 4 caracteres.');
       }
     }
 
@@ -8820,8 +8926,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function deleteWorkoutExercise(id) {
-      if (confirm('Deseja excluir este exercício?')) {
+    async function deleteWorkoutExercise(id) {
+      if (await appConfirm('Deseja excluir este exercício?')) {
         state.workouts = (state.workouts || []).filter(w => w.id !== id);
         saveState();
         renderFitness();
@@ -8862,16 +8968,16 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function deleteSupplement(id) {
-      if (confirm('Deseja excluir este suplemento?')) {
+    async function deleteSupplement(id) {
+      if (await appConfirm('Deseja excluir este suplemento?')) {
         state.supplements = (state.supplements || []).filter(s => s.id !== id);
         saveState();
         renderFitness();
       }
     }
 
-    function deleteBodyMeasure(id) {
-      if (confirm('Deseja excluir este registro de medição?')) {
+    async function deleteBodyMeasure(id) {
+      if (await appConfirm('Deseja excluir este registro de medição?')) {
         state.bodyMeasures = (state.bodyMeasures || []).filter(m => m.id !== id);
         saveState();
         renderFitness();
@@ -9137,8 +9243,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       showToast('🏆 Vitória registrada no Hall da Fama!', '🌟', 4000);
     }
 
-    function deleteTrophy(id) {
-      if (confirm('Deseja excluir esta conquista?')) {
+    async function deleteTrophy(id) {
+      if (await appConfirm('Deseja excluir esta conquista?')) {
         state.trophies = (state.trophies || []).filter(t => t.id !== id);
         saveState();
         renderTrophies();
@@ -9224,7 +9330,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const icon = document.getElementById('div-icon')?.value || '💪';
 
       if (!name) {
-        alert('Por favor, informe o nome da divisão de treino (Ex: Treino D, Superior, Funcional).');
+        appAlert('Por favor, informe o nome da divisão de treino (Ex: Treino D, Superior, Funcional).');
         return;
       }
 
@@ -9242,8 +9348,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       closeWorkoutDivisionModal();
     }
 
-    function deleteWorkoutDivision(divId) {
-      if (!confirm('Deseja realmente excluir esta divisão e os exercícios dela?')) return;
+    async function deleteWorkoutDivision(divId) {
+      if (!await appConfirm('Deseja realmente excluir esta divisão e os exercícios dela?')) return;
       state.workoutDivisions = (state.workoutDivisions || []).filter(d => d.id !== divId && d.key !== divId);
       // Remove exercícios atrelados a esta divisão
       state.workouts = (state.workouts || []).filter(w => w.division !== divId);
@@ -9274,11 +9380,11 @@ text-decoration:none;padding:12px;margin:8px 0}
     // ==========================================
     // ABA AJUDE O DESENVOLVEDOR (APOIE O PROJETO)
     // ==========================================
-    function selectSupportAmount(amount) {
+    async function selectSupportAmount(amount) {
       if (amount === 'custom') {
-        alert('💖 Muito obrigado pelo carinho! Você pode transferir qualquer quantia voluntária diretamente pela chave PIX.');
+        await appAlert('💖 Muito obrigado pelo carinho! Você pode transferir qualquer quantia voluntária diretamente pela chave PIX.\n\nAo tocar em Entendi, a chave PIX é copiada.');
       } else {
-        alert(`☕ Que generoso! Agradecemos demais pelo apoio de R$ ${amount}. A chave PIX já está pronta para cópia abaixo.`);
+        await appAlert(`☕ Que generoso! Agradecemos demais pelo apoio de R$ ${amount}. A chave PIX já está pronta para cópia abaixo.`+'\n\nAo tocar em Entendi, a chave PIX é copiada.');
       }
       copyFinancialPixKey();
     }
@@ -9287,7 +9393,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       copyFinancialPixKey();
     }
 
-    function fallbackCopyText(text, btnText, msg) {
+    async function fallbackCopyText(text, btnText, msg) {
       const tempInput = document.createElement('input');
       tempInput.value = text;
       document.body.appendChild(tempInput);
@@ -9296,7 +9402,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         document.execCommand('copy');
         showPixCopySuccess(btnText, msg);
       } catch (err) {
-        prompt('Copie a chave PIX abaixo:', text);
+        await appPrompt('Copie a chave PIX abaixo:', text);
       }
       document.body.removeChild(tempInput);
     }
@@ -9315,10 +9421,10 @@ text-decoration:none;padding:12px;margin:8px 0}
       window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
     }
 
-    function sendDeveloperSuggestion() {
-      const sugestao = prompt('💡 Digite a sua ideia, sugestão de recurso ou mensagem para o desenvolvedor:');
+    async function sendDeveloperSuggestion() {
+      const sugestao = await appPrompt('💡 Digite a sua ideia, sugestão de recurso ou mensagem para o desenvolvedor:');
       if (sugestao && sugestao.trim()) {
-        alert('🎉 Mensagem recebida! Muito obrigado pela sua contribuição para tornar o aplicativo cada vez melhor.');
+        appAlert('🎉 Mensagem recebida! Muito obrigado pela sua contribuição para tornar o aplicativo cada vez melhor.');
       }
     }
 
@@ -9326,11 +9432,11 @@ text-decoration:none;padding:12px;margin:8px 0}
     // ==========================================
     // CONTRIBUIÇÃO FINANCEIRA AO DESENVOLVEDOR (PIX)
     // ==========================================
-    function selectFinancialSupportAmount(val) {
+    async function selectFinancialSupportAmount(val) {
       if (val === 'custom') {
-        alert('💖 Muito obrigado pelo carinho! Você pode doar qualquer quantia de coração pelo PIX. A chave já está pronta para cópia!');
+        await appAlert('💖 Muito obrigado pelo carinho! Você pode doar qualquer quantia de coração pelo PIX.\n\nAo tocar em Entendi, a chave PIX é copiada.');
       } else {
-        alert(`☕ Que generosidade! Agradecemos imensamente pela doação de R$ ${val}. A chave PIX foi selecionada e está pronta abaixo!`);
+        await appAlert(`☕ Que generosidade! Agradecemos imensamente pela doação de R$ ${val}. A chave PIX foi selecionada e está pronta abaixo!`+'\n\nAo tocar em Entendi, a chave PIX é copiada.');
       }
       copyFinancialPixKey();
     }
@@ -9351,7 +9457,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function fallbackFinancialCopy(key, btnText, alertBox) {
+    async function fallbackFinancialCopy(key, btnText, alertBox) {
       const el = document.createElement('textarea');
       el.value = key;
       document.body.appendChild(el);
@@ -9360,7 +9466,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         document.execCommand('copy');
         showFinancialCopySuccess(btnText, alertBox); showToast('PIX Copia e Cola do Davi copiado!', '💸');
       } catch(e) {
-        prompt('Copie a chave PIX abaixo:', key);
+        await appPrompt('Copie a chave PIX abaixo:', key);
       }
       document.body.removeChild(el);
     }
@@ -9379,7 +9485,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     }
 
     function togglePixEditForm() {
-      // Somente o Davi com PIN de Administrador (1234) pode abrir e editar a chave PIX
+      // Somente o Davi com PIN de Administrador pode abrir e editar a chave PIX
       if (typeof openAdminPinModal === 'function') {
         openAdminPinModal(() => {
           const form = document.getElementById('pixEditForm');
@@ -9395,7 +9501,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const input = document.getElementById('customPixKeyInput');
       const key = input?.value?.trim();
       if (!key) {
-        alert('Por favor, informe uma chave PIX válida.');
+        appAlert('Por favor, informe uma chave PIX válida.');
         return;
       }
       state.customDevPixKey = key;
@@ -9403,7 +9509,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const el = document.getElementById('devFinancialPixKey');
       if (el) el.textContent = key;
       togglePixEditForm();
-      alert(`Chave PIX atualizada com sucesso para: ${key}`);
+      appAlert(`Chave PIX atualizada com sucesso para: ${key}`);
     }
 
     
@@ -10048,11 +10154,11 @@ text-decoration:none;padding:12px;margin:8px 0}
       showToast('Contador de Sequência salvo com sucesso!', '🛡️');
     }
 
-    function resetStreakCounter(id) {
+    async function resetStreakCounter(id) {
       const item = (state.streaks || []).find(s => s.id === id);
       if (!item) return;
 
-      if (confirm(`Deseja reiniciar o contador de "${item.title}"?\n\nNão desanime! Toda grande superação é construída passo a passo. O importante é recomeçar hoje com mais força!`)) {
+      if (await appConfirm(`Deseja reiniciar o contador de "${item.title}"?\n\nNão desanime! Toda grande superação é construída passo a passo. O importante é recomeçar hoje com mais força!`)) {
         item.startDate = new Date().toISOString().split('T')[0];
         item.resets = (item.resets || 0) + 1;
         saveState();
@@ -10061,8 +10167,8 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function deleteStreak(id) {
-      if (!confirm('Deseja realmente excluir este contador de sequência?')) return;
+    async function deleteStreak(id) {
+      if (!await appConfirm('Deseja realmente excluir este contador de sequência?')) return;
       state.streaks = (state.streaks || []).filter(s => s.id !== id);
       saveState();
       renderStreaks();
@@ -10629,7 +10735,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    function fallbackCheckoutCopy(key, btn) {
+    async function fallbackCheckoutCopy(key, btn) {
       const el = document.createElement('textarea');
       el.value = key;
       document.body.appendChild(el);
@@ -10642,7 +10748,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         }
         showToast('Código PIX Copia e Cola copiado!', '⚡');
       } catch(e) {
-        prompt('Copie a chave PIX celular abaixo:', key);
+        await appPrompt('Copie a chave PIX celular abaixo:', key);
       }
       document.body.removeChild(el);
     }
@@ -10690,7 +10796,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       updateAuthUI();
       closeUpgradeModal();
 
-      alert(`🎉 PARABÉNS! ASSINATURA PRO ATIVADA COM SUCESSO!
+      appAlert(`🎉 PARABÉNS! ASSINATURA PRO ATIVADA COM SUCESSO!
 
 Sua chave de liberação foi validada com sucesso.
 Todos os recursos avançados estão disponíveis para você:
@@ -10701,7 +10807,7 @@ Todos os recursos avançados estão disponíveis para você:
     }
 
     function toggleAdminProSimulation() {
-      // Proteção rigorosa: exige PIN mestre de administrador (1234)
+      // Proteção rigorosa: exige PIN mestre de administrador
       if (typeof openAdminPinModal === 'function') {
         openAdminPinModal(() => {
           if (state.plan === 'pro') {
@@ -10720,7 +10826,7 @@ Todos os recursos avançados estão disponíveis para você:
           closeUpgradeModal();
         }, 'Acesso Administrativo (Davi)');
       } else {
-        alert('Acesso restrito apenas ao Administrador com PIN.');
+        appAlert('Acesso restrito apenas ao Administrador com PIN.');
       }
     }
 
@@ -11056,7 +11162,7 @@ Todos os recursos avançados estão disponíveis para você:
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.1`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.2`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -11117,11 +11223,11 @@ Todos os recursos avançados estão disponíveis para você:
 
     function getAdminPin() { return (state.pinVersion === 2 && state.adminPin) ? state.adminPin : null; }
 
-    function openAdminPinModal(callback, title = 'Acesso Protegido', subtitle = 'Digite o PIN de 4 dígitos para continuar') {
+    async function openAdminPinModal(callback, title = 'Acesso Protegido', subtitle = 'Digite o PIN de 4 dígitos para continuar') {
       if (!getAdminPin()) {
-        const novo = prompt('Crie um PIN de 4 números para proteger Finanças e perfis de adulto neste aparelho:');
+        const novo = await appPrompt('Crie um PIN de 4 números para proteger Finanças e perfis de adulto neste aparelho:');
         if (!novo || !/^\d{4}$/.test(novo)) { showToast('PIN não criado. Área protegida continua trancada.', '🔒'); return; }
-        const conf = prompt('Repita o novo PIN para confirmar:');
+        const conf = await appPrompt('Repita o novo PIN para confirmar:');
         if (conf !== novo) { showToast('Os PINs não batem. Nada foi alterado.', '⚠️'); return; }
         state.adminPin = novo; state.pinVersion = 2; saveState();
         isAdminUnlocked = true;
@@ -11234,21 +11340,21 @@ Todos os recursos avançados estão disponíveis para você:
       showToast('Perfil trancado! Exigirá o PIN para acessar.', '🔒');
     }
 
-    function promptChangeAdminPin() {
-      const current = prompt('Digite o PIN atual :');
+    async function promptChangeAdminPin() {
+      const current = await appPrompt('Digite o PIN atual :');
       if (!current) return;
       if (current !== getAdminPin()) {
-        alert('PIN atual incorreto!');
+        appAlert('PIN atual incorreto!');
         return;
       }
-      const newPin = prompt('Digite o NOVO PIN de 4 números:');
+      const newPin = await appPrompt('Digite o NOVO PIN de 4 números:');
       if (newPin && newPin.length === 4 && /^\d{4}$/.test(newPin)) {
         state.adminPin = newPin;
         saveState();
-        state.pinVersion = 2; saveState(); alert('Novo PIN cadastrado com sucesso.');
+        state.pinVersion = 2; saveState(); appAlert('Novo PIN cadastrado com sucesso.');
         closeAdminPinModal();
       } else {
-        alert('O PIN deve conter exatamente 4 números!');
+        appAlert('O PIN deve conter exatamente 4 números!');
       }
     }
 
@@ -11256,6 +11362,9 @@ Todos os recursos avançados estão disponíveis para você:
     document.addEventListener('keydown', function(e) {
       const modal = document.getElementById('adminPinModal');
       if (!modal || !modal.classList.contains('active')) return;
+      const dlg = document.getElementById('appDialogModal');
+      if (dlg && dlg.classList.contains('active')) return;
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')) return;
 
       if (e.key >= '0' && e.key <= '9') {
         handlePinKey(e.key);
@@ -11470,9 +11579,9 @@ Todos os recursos avançados estão disponíveis para você:
       } else {
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
         if (isIOS) {
-          alert("🍎 INSTALAR NO IPHONE / IPAD:\n\n1. Toque no botão de Compartilhar (⎋) na barra inferior do Safari.\n2. Role para baixo e selecione 'Adicionar à Tela de Início (➕)'.\n3. Toque em 'Adicionar' no topo direito. O app abrirá 100% em tela cheia!");
+          appAlert("🍎 INSTALAR NO IPHONE / IPAD:\n\n1. Toque no botão de Compartilhar (⎋) na barra inferior do Safari.\n2. Role para baixo e selecione 'Adicionar à Tela de Início (➕)'.\n3. Toque em 'Adicionar' no topo direito. O app abrirá 100% em tela cheia!");
         } else {
-          alert("📱 INSTALAR NO CELULAR (TELA CHEIA):\n\n1. No navegador Chrome do celular, toque nos 3 pontinhos (⋮) no topo direito.\n2. Escolha 'Instalar aplicativo' (ou 'Adicionar à tela inicial').\n3. Confirme em 'Instalar'. O app funcionará exatamente como qualquer aplicativo nativo!");
+          appAlert("📱 INSTALAR NO CELULAR (TELA CHEIA):\n\n1. No navegador Chrome do celular, toque nos 3 pontinhos (⋮) no topo direito.\n2. Escolha 'Instalar aplicativo' (ou 'Adicionar à tela inicial').\n3. Confirme em 'Instalar'. O app funcionará exatamente como qualquer aplicativo nativo!");
         }
       }
     }
@@ -11536,10 +11645,10 @@ Todos os recursos avançados estão disponíveis para você:
             showToast('📋 Link do Família em Foco copiado!', '🔗');
           }
         }).catch(() => {
-          alert('Link do Família em Foco: ' + url);
+          appAlert('Link do Família em Foco: ' + url);
         });
       } else {
-        alert('Link do Família em Foco: ' + url);
+        appAlert('Link do Família em Foco: ' + url);
       }
     }
 
@@ -11653,7 +11762,7 @@ Todos os recursos avançados estão disponíveis para você:
       });
     })();
   </script>
-<script>window.redeemVipCode=function(){alert('App pessoal, sem ativação nem cobrança.');};window.handlePaymentCheckout=function(){alert('App pessoal, sem cobrança.');};window.copyPixCheckoutKey=function(){alert('App pessoal, sem cobrança.');};try{redeemVipCode=window.redeemVipCode;handlePaymentCheckout=window.handlePaymentCheckout;copyPixCheckoutKey=window.copyPixCheckoutKey;}catch(e){}</script><style id="familia-lote-css">
+<script>window.redeemVipCode=function(){appAlert('App pessoal, sem ativação nem cobrança.');};window.handlePaymentCheckout=function(){appAlert('App pessoal, sem cobrança.');};window.copyPixCheckoutKey=function(){appAlert('App pessoal, sem cobrança.');};try{redeemVipCode=window.redeemVipCode;handlePaymentCheckout=window.handlePaymentCheckout;copyPixCheckoutKey=window.copyPixCheckoutKey;}catch(e){}</script><style id="familia-lote-css">
 :focus-visible{outline:3px solid #6366f1;outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 button,a,input,select,textarea{touch-action:manipulation}
@@ -11683,7 +11792,7 @@ function sanitize(obj,depth){
   return obj;
 }
 window.__familiaSanitize=function(st){try{sanitize(st,0);}catch(e){}};
-function toast(msg,icon){try{showToast(msg,icon||'ℹ️',4500);}catch(e){alert(msg);}}
+function toast(msg,icon){try{showToast(msg,icon||'ℹ️',4500);}catch(e){appAlert(msg);}}
 function paused(what){toast('App pessoal, sem venda: '+(what||'nenhuma cobrança está ativa')+'. Dados neste aparelho, backup manual.','🌱');}
 
 /* ---- Pausa de verdade: checkout, cupom, simulação, nuvem sem auth, Google falso ---- */
@@ -11702,7 +11811,7 @@ window.loginWithCustomGmailModal=googleOff;
 window.loginWithGoogleAccount=googleOff;
 
 /* ---- Reset de senha: só com a senha atual ---- */
-window.handlePasswordReset=function(e){
+window.handlePasswordReset=async function(e){
   if(e)e.preventDefault();
   var email=(document.getElementById('resetEmail').value||'').trim().toLowerCase();
   var nova=document.getElementById('resetNewPassword').value||'';
@@ -11711,7 +11820,7 @@ window.handlePasswordReset=function(e){
   if(conf&&nova!==conf){toast('A confirmação não bate com a nova senha.','⚠️');return;}
   var db=getAccountsDB();var user=db[email];
   if(!user){toast('Conta não encontrada neste aparelho.','⚠️');return;}
-  var atual=prompt('Por segurança, digite a senha ATUAL desta conta para trocar:');
+  var atual=await appPrompt('Por segurança, digite a senha ATUAL desta conta para trocar:');
   if(atual===null)return;
   if(user.password&&atual!==user.password){toast('Senha atual incorreta. Nada foi alterado.','❌');return;}
   user.password=nova;db[email]=user;saveAccountsDB(db);
@@ -11853,8 +11962,8 @@ function upcomingExams(days){
 function isDemo(){
   try{return !localStorage.getItem('family_app_current_session_email')&&!localStorage.getItem('family_app_guest_state_v5');}catch(e){return false;}
 }
-window.comecarSemConta=function(){
-  if(!confirm('Começar com a família vazia, sem conta?\n\nOs exemplos saem e você cadastra os seus dados. Fica tudo salvo neste aparelho; exporte backup pra trocar de celular.'))return;
+window.comecarSemConta=async function(){
+  if(!await appConfirm('Começar com a família vazia, sem conta?\n\nOs exemplos saem e você cadastra os seus dados. Fica tudo salvo neste aparelho; exporte backup pra trocar de celular.',{danger:true,confirmLabel:'Começar do zero'}))return;
   try{
     state=JSON.parse(JSON.stringify(emptyFamilyData));
     window.state=state;saveState();renderAll();renderHoje();
@@ -11893,9 +12002,9 @@ function renderHoje(){
   dash.insertBefore(card,dash.firstChild);
 }
 window.renderHoje=renderHoje;
-window.apagarDadosAparelho=function(){
-  if(!confirm('Apagar TODOS os dados do Família em Foco deste aparelho?\n\nContas locais, família, hábitos, finanças e backups guardados aqui serão removidos. Exporte um backup antes se quiser guardar.'))return;
-  if(!confirm('Tem certeza? Essa ação não tem volta neste aparelho.'))return;
+window.apagarDadosAparelho=async function(){
+  if(!await appConfirm('Apagar TODOS os dados do Família em Foco deste aparelho?\n\nContas locais, família, hábitos, finanças e backups guardados aqui serão removidos. Exporte um backup antes se quiser guardar.'))return;
+  if(!await appConfirm('Tem certeza? Essa ação não tem volta neste aparelho.',{danger:true,confirmLabel:'Apagar tudo'}))return;
   Object.keys(localStorage).filter(function(k){return k.indexOf('family_app_')===0||k.indexOf('ff_')===0;}).forEach(function(k){localStorage.removeItem(k);});
   location.reload();
 };
@@ -12135,9 +12244,9 @@ else setTimeout(init,600);
   };
   window.vidaDel=function(kind,iid){S[kind]=S[kind].filter(function(x){return x.id!==iid;});save();render();};
   window.vidaNotifyPerm=function(){
-    if(!('Notification' in window)){alert('Este aparelho/navegador não suporta notificação aqui. Os lembretes continuam aparecendo na lista.');return;}
+    if(!('Notification' in window)){appAlert('Este aparelho/navegador não suporta notificação aqui. Os lembretes continuam aparecendo na lista.');return;}
     Notification.requestPermission().then(function(p){
-      alert(p==='granted'?'Lembretes ativados neste aparelho.':'Permissão não concedida. Os lembretes continuam na lista do app.');
+      appAlert(p==='granted'?'Lembretes ativados neste aparelho.':'Permissão não concedida. Os lembretes continuam na lista do app.');
     });
   };
   /* Lembretes: confere a cada minuto enquanto o app está aberto */
@@ -12315,8 +12424,8 @@ else setTimeout(init,600);
   var b=new Blob([JSON.stringify({app:'Familia em Foco',kind:'saude',exportedAt:new Date().toISOString(),perms:S.perms,days:S.days},null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='familia-em-foco-saude.json';a.click();
  };
- window.v4Wipe=function(){
-  if(!confirm('Apagar todos os dados de saúde guardados neste aparelho?'))return;
+ window.v4Wipe=async function(){
+  if(!await appConfirm('Apagar todos os dados de saúde guardados neste aparelho?'))return;
   S={perms:{passos:false,sono:false,coracao:false,peso:false},days:{}};save();render();
   document.getElementById('v4Status').textContent='🗑️ Dados de saúde apagados deste aparelho.';
  };
@@ -12367,7 +12476,7 @@ else setTimeout(init,600);
   var tela=document.getElementById('v5Tela').value;if(tela){if(!S.perms.tela){st.textContent='Liga a permissão de tempo de tela primeiro.';return}S.screen[new Date().toISOString().slice(0,10)]=Number(tela)}
   var md=document.getElementById('v5Midia').value.trim();if(md){if(!S.perms.midia){st.textContent='Liga a permissão de mídia primeiro.';return}S.media.unshift({url:md,title:''});jobs.push(fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(md)).then(function(r){return r.json()}).then(function(j){S.media[0].title=j.title;save();render()}).catch(function(){}))}
   save();render();st.textContent='✅ Importado o que tu liberaste. Desligar uma fonte apaga os dados dela daqui.'};
- window.v5Wipe=function(){if(!confirm('Apagar todos os dados de conexões deste aparelho?'))return;S={perms:{calendario:false,youtube:false,github:false,tela:false,midia:false},events:[],videos:[],repos:[],screen:{},media:[]};save();var c=document.getElementById('v5Card');if(c)c.remove();card()};
+ window.v5Wipe=async function(){if(!await appConfirm('Apagar todos os dados de conexões deste aparelho?'))return;S={perms:{calendario:false,youtube:false,github:false,tela:false,midia:false},events:[],videos:[],repos:[],screen:{},media:[]};save();var c=document.getElementById('v5Card');if(c)c.remove();card()};
  window.__v5Test={parseICS:parseICS,ytId:ytId,get:function(){return S}};
  document.addEventListener('DOMContentLoaded',card);if(document.readyState!=='loading')card();
 })();
@@ -12760,13 +12869,13 @@ html.dark .ff-status{color:#34d399}
   /* Preset: só os cartões dos objetivos escolhidos nascem ligados.
      Se já houve ajuste manual, reaplicar pede confirmação — nunca apaga
      personalização em silêncio. */
-  function aplicarPreset(objetivos,pedirConfirmacao){
+  async function aplicarPreset(objetivos,pedirConfirmacao){
     var visiveis=[];
     OBJETIVOS.forEach(function(o){if(objetivos.indexOf(o.id)>=0)o.cartoes.forEach(function(c){if(visiveis.indexOf(c)<0)visiveis.push(c);});});
     var novosOcultos=TODOS.filter(function(c){return visiveis.indexOf(c)<0;});
     var atuais=ocultos().slice().sort().join(',');
     if(pedirConfirmacao&&S.manual&&atuais!==novosOcultos.slice().sort().join(',')){
-      if(!window.confirm('Tu já ajustaste os cartões na mão. Aplicar o objetivo vai substituir esse ajuste (dado nenhum é apagado). Continuar?'))return false;
+      if(!await appConfirm('Tu já ajustaste os cartões na mão. Aplicar o objetivo vai substituir esse ajuste (dado nenhum é apagado). Continuar?'))return false;
     }
     try{localStorage.setItem(HUB,JSON.stringify(novosOcultos));}catch(e){}
     S.objetivos=objetivos.slice(); S.manual=false; gravar(S);
@@ -12830,10 +12939,10 @@ html.dark .ff-status{color:#34d399}
     var aplicar=document.createElement('button');
     aplicar.type='button'; aplicar.className='ff-aplicar'; aplicar.id='ffAplicarObjetivos';
     aplicar.textContent='Aplicar cartões do objetivo';
-    aplicar.addEventListener('click',function(){
+    aplicar.addEventListener('click',async function(){
       var msg=document.getElementById('ffObjetivoStatus');
       if(!rascunho.length){if(msg)msg.textContent='Escolhe pelo menos um objetivo — ou segue no Completo, sem esconder nada.';return;}
-      if(aplicarPreset(rascunho,true)&&msg)msg.textContent='Pronto: hubs só com os cartões do teu objetivo. O resto está em Personalizar cartões.';
+      if(await aplicarPreset(rascunho,true)&&msg)msg.textContent='Pronto: hubs só com os cartões do teu objetivo. O resto está em Personalizar cartões.';
     });
     det.appendChild(aplicar);
     var msg=document.createElement('p'); msg.id='ffObjetivoStatus'; msg.className='ff-status'; msg.setAttribute('role','status');
@@ -12863,13 +12972,13 @@ html.dark .ff-status{color:#34d399}
     var comecar=document.createElement('button');
     comecar.type='button'; comecar.className='g-btn-main'; comecar.id='ffWelcomeComecar';
     comecar.textContent='Começar no Essencial';
-    comecar.addEventListener('click',function(){
+    comecar.addEventListener('click',async function(){
       if(!rascunho.length){
         var p=box.querySelector('.ff-status')||document.createElement('p');
         p.className='ff-status'; p.textContent='Marca pelo menos um objetivo — ou toca em “Agora não” e segue no Completo.';
         box.appendChild(p); return;
       }
-      aplicarPreset(rascunho,true); /* confirm só se houver ajuste manual divergente */
+      if(!await aplicarPreset(rascunho,true))return; /* confirm proprio so se houver ajuste manual divergente */
       definirModo('essencial');
       try{var g=JSON.parse(localStorage.getItem('familia_guias_v1')||'{}');g.welcomeSeen=true;if(!g.guides)g.guides={};localStorage.setItem('familia_guias_v1',JSON.stringify(g));}catch(e){}
       w.hidden=true;
