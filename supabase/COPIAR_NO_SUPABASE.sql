@@ -1,32 +1,41 @@
 -- ============================================================
--- SCRIPT DE SINCRONIZAÇÃO EM NUVEM - FAMÍLIA EM FOCO
--- Cole este script no SQL Editor do Supabase e clique em RUN
+-- SINCRONIZACAO EM NUVEM - FAMILIA EM FOCO (family_sync)
+-- Cole no SQL Editor do Supabase e clique em RUN.
+-- ATENCAO: o app esta com a nuvem PAUSADA (backup manual). Este script
+-- existe pra quando o sync voltar COM conta verificada: cada familia
+-- so le/escreve a propria linha (e-mail do JWT = family_email).
+-- Nunca usar USING (true): isso libera a tabela inteira pra qualquer
+-- pessoa com a chave anonima publica.
 -- ============================================================
 
--- 1. Habilitar extensões
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
--- 2. Tabela de Sincronização em Nuvem (Estado Completo PWA & Android)
 CREATE TABLE IF NOT EXISTS public.family_sync (
     family_email TEXT PRIMARY KEY,
     data JSONB NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- 3. Habilitar Segurança com Acesso Liberado para o Aplicativo
 ALTER TABLE public.family_sync ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Permitir leitura sync" ON public.family_sync;
-CREATE POLICY "Permitir leitura sync" ON public.family_sync FOR SELECT USING (true);
+CREATE POLICY "Permitir leitura sync" ON public.family_sync
+    FOR SELECT TO authenticated
+    USING ((auth.jwt() ->> 'email') = family_email);
 
 DROP POLICY IF EXISTS "Permitir salvar sync" ON public.family_sync;
-CREATE POLICY "Permitir salvar sync" ON public.family_sync FOR ALL USING (true);
+DROP POLICY IF EXISTS "Permitir inserir sync" ON public.family_sync;
+CREATE POLICY "Permitir inserir sync" ON public.family_sync
+    FOR INSERT TO authenticated
+    WITH CHECK ((auth.jwt() ->> 'email') = family_email);
 
--- 4. Inserção Inicial de Teste
-INSERT INTO public.family_sync (family_email, data, updated_at)
-VALUES (
-    'daviemari@gmail.com',
-    '{"status": "conectado", "mensagem": "Banco Supabase configurado com sucesso!"}'::jsonb,
-    NOW()
-)
-ON CONFLICT (family_email) DO NOTHING;
+DROP POLICY IF EXISTS "Permitir atualizar sync" ON public.family_sync;
+CREATE POLICY "Permitir atualizar sync" ON public.family_sync
+    FOR UPDATE TO authenticated
+    USING ((auth.jwt() ->> 'email') = family_email)
+    WITH CHECK ((auth.jwt() ->> 'email') = family_email);
+
+DROP POLICY IF EXISTS "Permitir apagar sync" ON public.family_sync;
+CREATE POLICY "Permitir apagar sync" ON public.family_sync
+    FOR DELETE TO authenticated
+    USING ((auth.jwt() ->> 'email') = family_email);

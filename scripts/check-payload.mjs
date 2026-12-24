@@ -22,7 +22,7 @@ const regra = (nome, ok, detalhe = '') => {
 
 const app = fs.readFileSync(path.join(raiz, 'app.html'), 'utf8');
 const head = app.slice(0, app.indexOf('</head>'));
-check('app.html fonte', Buffer.byteLength(app) / KB, 830);
+check('app.html fonte', Buffer.byteLength(app) / KB, 780);
 check('head do app (antes do body/skeleton)', Buffer.byteLength(head) / KB, 14);
 regra('zero <script> no head', !/<script/.test(head));
 regra('sem runtime do Tailwind', !app.includes('tailwindcss.min.js') && !fs.existsSync(path.join(raiz, 'public/vendor/tailwindcss.min.js')));
@@ -49,7 +49,7 @@ if (process.argv.includes('--live')) {
   });
   const appLive = await pegar('/app');
   console.log(`live /app ${appLive.status} enc=${appLive.enc} cache=${appLive.cache}`);
-  check('live /app comprimido', appLive.bytes / KB, 540);
+  check('live /app comprimido', appLive.bytes / KB, 520);
   const cssLive = await pegar('/vendor/app-tailwind.css');
   console.log(`live css ${cssLive.status} enc=${cssLive.enc} cache=${cssLive.cache}`);
   check('live app-tailwind.css comprimido', cssLive.bytes / KB, 20);

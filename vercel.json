@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "node scripts/gerar-css.mjs && npm run build && node scripts/bla-beacon.mjs familia-em-foco familia.davirian.live https://familia.davirian.live/clone-beacon index.html app.html",
+  "buildCommand": "node scripts/check-seguranca.mjs && node scripts/gerar-css.mjs && npm run build && node scripts/bla-beacon.mjs familia-em-foco familia.davirian.live https://familia.davirian.live/clone-beacon index.html app.html",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [

@@ -71,7 +71,7 @@ Para que o aplicativo funcione **100% em tela cheia** (sem barra de URL do naveg
 * Registro de consultas médicas e compromissos de saúde.
 
 ### 🔒 3. Controle de Acesso & PIN de Administrador (Novo!)
-* Proteção por **PIN de 4 dígitos (Padrão: `1234`)** para o perfil dos Pais e área financeira.
+* Proteção por **PIN de 4 dígitos criado no aparelho** (sem PIN padrão) para o perfil dos Pais e área financeira. O PIN fica guardado só como hash (PBKDF2) neste aparelho.
 * As crianças podem utilizar o aplicativo para ver suas missões e estudos sem risco de alterar dados sensíveis dos adultos.
 * Opção de trancar instantaneamente antes de emprestar o celular.
 

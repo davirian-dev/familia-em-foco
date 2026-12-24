@@ -273,6 +273,9 @@ CREATE TABLE IF NOT EXISTS public.family_sync (
 );
 
 ALTER TABLE public.family_sync ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Permitir leitura sync" ON public.family_sync FOR SELECT USING (auth.jwt() ->> 'email' = family_email);
-CREATE POLICY "Permitir salvar sync" ON public.family_sync FOR ALL USING (auth.jwt() ->> 'email' = family_email);
+-- So a propria familia (e-mail verificado no JWT), nunca USING (true).
+CREATE POLICY "Permitir leitura sync" ON public.family_sync FOR SELECT TO authenticated USING ((auth.jwt() ->> 'email') = family_email);
+CREATE POLICY "Permitir inserir sync" ON public.family_sync FOR INSERT TO authenticated WITH CHECK ((auth.jwt() ->> 'email') = family_email);
+CREATE POLICY "Permitir atualizar sync" ON public.family_sync FOR UPDATE TO authenticated USING ((auth.jwt() ->> 'email') = family_email) WITH CHECK ((auth.jwt() ->> 'email') = family_email);
+CREATE POLICY "Permitir apagar sync" ON public.family_sync FOR DELETE TO authenticated USING ((auth.jwt() ->> 'email') = family_email);
 
