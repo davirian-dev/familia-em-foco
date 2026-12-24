@@ -345,7 +345,7 @@ window.appAlert=function(message){
         <div class="relative shrink-0" id="customMemberSelectorContainer">
           <button onclick="toggleMemberDropdown(event)" id="btnMemberDropdown" class="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border-2 border-indigo-400/50 hover:border-indigo-500 shadow-sm transition-all text-xs font-bold text-indigo-900 dark:text-indigo-200">
             <span id="activeAvatar" class="text-base sm:text-lg">👨‍💻</span>
-            <span id="activeMemberNameDisplay" class="font-bold truncate max-w-[70px] sm:max-w-[130px]">Davi (Admin)</span>
+            <span id="activeMemberNameDisplay" class="font-bold truncate max-w-[70px] sm:max-w-[130px]">Você (Admin)</span>
             <span class="text-indigo-500 text-[10px]">▼</span>
           </button>
 
@@ -586,7 +586,7 @@ window.appAlert=function(message){
               <span>⭐</span><span>Missões das Crianças</span>
             </button>
             <button onclick="navigate('milestones')" id="nav-milestones" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-xs transition hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
-              <span>👶</span><span>Diário do Theo / Bebê</span>
+              <span>👶</span><span>Diário do Bebê</span>
             </button>
             <button onclick="navigate('rewards')" id="nav-rewards" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-left text-xs transition hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
               <span>🎁</span><span>Loja de Recompensas</span>
@@ -614,7 +614,7 @@ window.appAlert=function(message){
       <div class="pt-4 pb-28 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-400 space-y-2.5 shrink-0">
         <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
           <p class="font-semibold text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-wider">Perfil Ativo</p>
-          <p id="footerMemberName" class="font-bold text-indigo-600 dark:text-indigo-400 text-xs mt-0.5">Davi (Administrador)</p>
+          <p id="footerMemberName" class="font-bold text-indigo-600 dark:text-indigo-400 text-xs mt-0.5">Você (Administrador)</p>
         </div>
         <!-- Opção para abrir no celular a partir do PC -->
         <button onclick="openDeviceModal('mobile')" class="w-full p-2.5 rounded-2xl bg-indigo-50/50 dark:bg-slate-800/60 hover:bg-indigo-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 transition text-xs font-bold border border-slate-200/80 dark:border-slate-700/60 shadow-xs flex items-center justify-between">
@@ -701,7 +701,7 @@ window.appAlert=function(message){
         <div class="hub-grid">
         <button type="button" class="hub-card" data-hub-card="calendar" onclick="navigate('calendar')"><span class="hub-toggle" data-hub-toggle="calendar" role="button" tabindex="0" aria-label="Mostrar ou esconder Calendário Familiar">ocultar</span><span class="hub-icone" aria-hidden="true">📅</span><strong>Calendário Familiar</strong><span>Consultas, vacinas e provas</span></button>
         <button type="button" class="hub-card" data-hub-card="kids" onclick="navigate('kids')"><span class="hub-toggle" data-hub-toggle="kids" role="button" tabindex="0" aria-label="Mostrar ou esconder Missões das Crianças">ocultar</span><span class="hub-icone" aria-hidden="true">⭐</span><strong>Missões das Crianças</strong><span>Moedas & tarefas</span></button>
-        <button type="button" class="hub-card" data-hub-card="milestones" onclick="navigate('milestones')"><span class="hub-toggle" data-hub-toggle="milestones" role="button" tabindex="0" aria-label="Mostrar ou esconder Diário do Theo / Bebê">ocultar</span><span class="hub-icone" aria-hidden="true">👶</span><strong>Diário do Theo / Bebê</strong><span>Marcos e crescimento</span></button>
+        <button type="button" class="hub-card" data-hub-card="milestones" onclick="navigate('milestones')"><span class="hub-toggle" data-hub-toggle="milestones" role="button" tabindex="0" aria-label="Mostrar ou esconder Diário do Bebê">ocultar</span><span class="hub-icone" aria-hidden="true">👶</span><strong>Diário do Bebê</strong><span>Marcos e crescimento</span></button>
         <button type="button" class="hub-card" data-hub-card="mural" onclick="navigate('mural')"><span class="hub-toggle" data-hub-toggle="mural" role="button" tabindex="0" aria-label="Mostrar ou esconder Mural de Afeto & Recados">ocultar</span><span class="hub-icone" aria-hidden="true">💌</span><strong>Mural de Afeto & Recados</strong><span>Recados da família</span></button>
         <button type="button" class="hub-card" data-hub-card="members" onclick="navigate('members')"><span class="hub-toggle" data-hub-toggle="members" role="button" tabindex="0" aria-label="Mostrar ou esconder Membros da família">ocultar</span><span class="hub-icone" aria-hidden="true">👥</span><strong>Membros da família</strong><span>Quem faz parte da casa</span></button>
         <button type="button" class="hub-card" data-hub-card="developer" onclick="navigate('developer')"><span class="hub-toggle" data-hub-toggle="developer" role="button" tabindex="0" aria-label="Mostrar ou esconder Apoio ao projeto">ocultar</span><span class="hub-icone" aria-hidden="true">💚</span><strong>Apoio ao projeto</strong><span>Doação opcional, sem cobrança</span></button>
@@ -736,7 +736,7 @@ window.appAlert=function(message){
                 O ecossistema definitivo de crescimento familiar: acompanhe a faculdade dos pais, a escola das crianças, finanças com amortização e compras inteligentes.
               </p>
 
-              <!-- Avatares Dinâmicos dos Membros (Zero dados do Davi para visitantes) -->
+              <!-- Avatares Dinâmicos dos Membros (Zero dados reais para visitantes) -->
               <div id="appCoverMembersBadges" class="flex flex-wrap items-center gap-2 pt-1">
                 <!-- Populado via JS -->
               </div>
@@ -957,7 +957,7 @@ window.appAlert=function(message){
               <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center">
                 <span class="mr-1.5">🎓</span> Aprendizado em Família • Trimestre Atual
               </span>
-              <h4 class="font-bold text-lg text-white mt-0.5">Davi & Marina na Faculdade • Crianças no Colégio</h4>
+              <h4 class="font-bold text-lg text-white mt-0.5">Adultos em Cursos • Crianças no Colégio</h4>
               <p class="text-xs text-indigo-200 mt-1 max-w-lg">
                 Todos em desenvolvimento constante! Registre os assuntos semanais, notas e observe o avanço de cada um.
               </p>
@@ -1542,7 +1542,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-bold text-xl">Centro de Estudos & Evolução Acadêmica da Família</h3>
-            <p class="text-xs text-slate-500">Acompanhamento dos assuntos da faculdade (Davi e Marina), colégio (Benjamin e Iris) e estímulos do Theo</p>
+            <p class="text-xs text-slate-500">Acompanhamento dos cursos dos adultos, do colégio das crianças e dos estímulos do bebê</p>
           </div>
           <button onclick="openStudyModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md flex items-center space-x-1.5 self-start sm:self-auto">
             <span>➕</span><span>Adicionar Disciplina / Assunto</span>
@@ -1687,7 +1687,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">💰 Inteligência & Prosperidade Familiar</span>
-              <h2 class="text-2xl sm:text-3xl font-black">Gestão Financeira • Davi & Marina</h2>
+              <h2 class="text-2xl sm:text-3xl font-black">Gestão Financeira da Família</h2>
               <p class="text-emerald-100 text-xs sm:text-sm mt-1 max-w-xl">
                 Controle estratégico de <strong>Investimentos</strong> para o futuro das crianças e plano acelerado de quitação de <strong>Dívidas e Financiamentos</strong>.
               </p>
@@ -1734,7 +1734,7 @@ text-decoration:none;padding:12px;margin:8px 0}
               <span class="text-2xl">📈</span>
               <div>
                 <h3 class="font-bold text-lg text-slate-900 dark:text-white">Carteira de Investimentos & Ativos</h3>
-                <p class="text-xs text-slate-500">Reserva de emergência, renda passiva com FIIs, Tesouro e futuro de Benjamin, Iris e Theo</p>
+                <p class="text-xs text-slate-500">Reserva de emergência, renda passiva com FIIs, Tesouro e futuro das crianças</p>
               </div>
             </div>
             <button onclick="openInvestmentModal()" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-xs rounded-xl hover:bg-emerald-100 transition">
@@ -2127,7 +2127,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <div id="childBanner" class="p-6 rounded-3xl text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg flex justify-between items-center transition-all">
           <div>
             <div class="flex items-center space-x-2">
-              <h3 class="text-2xl font-black" id="kidHeaderName">Missões de Benjamin</h3>
+              <h3 class="text-2xl font-black" id="kidHeaderName">Missões das Crianças</h3>
               <span id="kidAgeTag" class="text-xs bg-white/30 px-2.5 py-0.5 rounded-full font-bold">8 anos</span>
             </div>
             <p class="text-xs text-amber-100 mt-1 max-w-lg" id="kidPedagogicNote"></p>
@@ -2141,12 +2141,12 @@ text-decoration:none;padding:12px;margin:8px 0}
         <div class="space-y-3" id="tasksList"></div>
       </section>
 
-      <!-- ================= 8. DIÁRIO DO THEO ================= -->
+      <!-- ================= 8. DIÁRIO DO BEBÊ ================= -->
       <section id="tab-milestones" style="display: none;" class="space-y-6">
         <div class="p-6 rounded-3xl text-white bg-gradient-to-r from-cyan-500 to-teal-600 shadow-lg flex justify-between items-center">
           <div>
             <div class="flex items-center space-x-2">
-              <h3 class="text-2xl font-black">Diário de Bordo do Theo (2 anos)</h3>
+              <h3 class="text-2xl font-black">Diário de Bordo do Bebê</h3>
               <span class="text-xs bg-white/30 px-2.5 py-0.5 rounded-full font-bold">Primeira Infância</span>
             </div>
             <p class="text-xs text-cyan-100 mt-1 max-w-lg">Registro da fala, coordenação motora, puericultura, sono e desfralde.</p>
@@ -2172,7 +2172,7 @@ text-decoration:none;padding:12px;margin:8px 0}
               <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">⏱️ Alta Performance & Concentração</span>
               <h2 class="text-2xl sm:text-3xl font-black">Timer de Foco da Família</h2>
               <p class="text-indigo-100 text-xs sm:text-sm mt-1 max-w-xl">
-                Técnica Pomodoro adaptada para a rotina familiar: sessões de estudo para a faculdade de Davi e Marina, e deveres de casa para Benjamin e Iris.
+                Técnica Pomodoro adaptada para a rotina familiar: sessões de estudo para os adultos e deveres de casa para as crianças.
               </p>
             </div>
             <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 text-center sm:text-right shrink-0">
@@ -2517,7 +2517,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <h4 class="font-black text-base">✅ Tarefas de hoje <span class="text-xs font-bold text-slate-400">(concluir = +10 XP no atributo)</span></h4>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="vidaTaskTitle" type="text" placeholder="O que fazer? Ex.: treinar, estudar ADS, ligar pro Guilherme" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+            <input id="vidaTaskTitle" type="text" placeholder="O que fazer? Ex.: treinar, estudar, ligar para um familiar" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
             <select id="vidaTaskAttr" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
               <option value="forca">💪 Força</option><option value="inteligencia">🧠 Inteligência</option>
               <option value="fe">🙏 Fé</option><option value="familia">👨‍👩‍👧 Família</option>
@@ -2526,7 +2526,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             <input id="vidaTaskWhen" type="datetime-local" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" title="Lembrete (opcional)">
             <button onclick="vidaAddTask()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
           </div>
-          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “Treinar A/B/C às 11:30” (Força), “Estudar ADS 45 min” (Inteligência), “Ligar pro Guilherme” (Família), “Abordar 5 negócios do Pacote Local” (Dinheiro). Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “Treinar no horário combinado” (Força), “Estudar 45 min” (Inteligência), “Ligar para um familiar” (Família), “Fazer uma oferta do meu negócio” (Dinheiro). Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           <div id="vidaTasks" class="space-y-2"></div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="vidaSeedDay()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Montar meu dia (cronograma)</button>
@@ -2578,14 +2578,14 @@ text-decoration:none;padding:12px;margin:8px 0}
             <button onclick="vidaAddProj()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-xl">Adicionar</button>
           </div>
           <input id="vidaProjNext" type="text" placeholder="Próximo passo (um só, concreto)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
-          <button onclick="vidaSeedProjects()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Carregar meus projetos atuais</button>
+          <button onclick="vidaSeedProjects()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Carregar exemplos de projetos</button>
           <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> “App de treino pra academia do bairro — próximo passo: conversar com o dono”, “Canal de freestyle — próximo passo: gravar 3 vídeos”. Ideia estacionada não se perde. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           <div id="vidaProjects" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
         <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <h4 class="font-black text-base">🎮 Jogos, filmes, séries &amp; vídeos</h4>
-          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> jogo que falta zerar, filme pra ver com a Marina, série onde tu parou no episódio, vídeo do YouTube pra ver depois e anotar o que aprendeu. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
+          <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo do que dá pra fazer aqui:</b> jogo que falta zerar, filme pra ver em família, série onde tu parou no episódio, vídeo do YouTube pra ver depois e anotar o que aprendeu. Viu o exemplo uma vez, já pegou a ideia — agora cria o teu do teu jeito.</p>
           
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="vidaMediaTitle" type="text" placeholder="Título do jogo/filme/série/vídeo" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
@@ -2614,9 +2614,9 @@ text-decoration:none;padding:12px;margin:8px 0}
 
 <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
   <h4 class="font-black text-base">💑 Casal, família e amigos — tu decides o que cada um vê</h4>
-  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> Marina vê metas e sonhos; teus pais veem aniversários; Juan vê projetos. Bloco de notas só se tu liberares. Desligado por padrão, revogável a qualquer hora. PIN e localização nunca.</p>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> o cônjuge vê metas e sonhos; familiares veem aniversários; um amigo vê projetos. Bloco de notas só se tu liberares. Desligado por padrão, revogável a qualquer hora. PIN e localização nunca.</p>
   <div class="flex flex-col sm:flex-row gap-2">
-    <input id="v2PersonName" type="text" placeholder="Nome (ex.: Marina, Juan, Mãe)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+    <input id="v2PersonName" type="text" placeholder="Nome (ex.: cônjuge, amigo, mãe)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
     <select id="v2PersonRel" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
       <option>Esposa/marido</option><option>Pai/mãe</option><option>Filho(a)</option><option>Amigo(a)</option><option>Comunidade</option>
     </select>
@@ -2651,7 +2651,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
 <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 v2-advanced">
   <h4 class="font-black text-base">🥗 Nutrição — comida, água e peso</h4>
-  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> digita o código de barras do alimento e o app busca calorias/proteína; comida caseira entra manual. Meta inicial editável: 3.000 kcal e 160g de proteína.</p>
+  <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> digita o código de barras do alimento e o app busca calorias/proteína; comida caseira entra manual. Defina tua meta editável de calorias e proteína.</p>
   <div id="v2FoodToday" class="text-sm font-bold"></div>
   <div class="flex flex-col sm:flex-row gap-2">
     <input id="v2Barcode" type="text" inputmode="numeric" placeholder="Código de barras (EAN)" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
@@ -2677,9 +2677,9 @@ text-decoration:none;padding:12px;margin:8px 0}
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 v2-advanced">
   <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
     <h4 class="font-black text-base">🗓️ Calendário da família e resenha</h4>
-    <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> aniversário do Saul, consulta do Theo, resenha com Juan e Guilherme — cada pessoa com sua cor.</p>
+    <p class="text-[11px] text-slate-500 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-3 py-2">💡 <b>Exemplo:</b> aniversário de um familiar, consulta do bebê, encontro com amigos — cada pessoa com sua cor.</p>
     <div class="flex flex-col gap-2">
-      <input id="v2EventTitle" type="text" placeholder="Evento (ex.: Aniversário do Saul)" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+      <input id="v2EventTitle" type="text" placeholder="Evento (ex.: Aniversário de um familiar)" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
       <div class="flex gap-2">
         <input id="v2EventDate" type="date" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
         <select id="v2EventKind" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
@@ -2752,7 +2752,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   var TRICKS=['20 embaixadinhas alternando','Levantada com a sola','Footstall 3s','50 embaixadinhas','Volta ao mundo (ATW)','Neck stall','Crossover','Combo completo'];
   var TRICK_STATES=['Não iniciado','Conhecendo','Praticando','Quase lá','Aprendida','Dominando','Ensinando'];
   function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.people)return d;}catch(e){}
-    return {people:[],workouts:[],tricks:{},foods:[],water:{},weights:[],events:[],shopping:[],dreams:[],covers:[],shared:null,goals:{kcal:3000,prot:160}};}
+    return {people:[],workouts:[],tricks:{},foods:[],water:{},weights:[],events:[],shopping:[],dreams:[],covers:[],shared:null,goals:{kcal:2000,prot:100}};}
   var S=load();
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -2778,7 +2778,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         var on=p.perms&&p.perms[c];
         return '<button onclick="v2TogglePerm(\''+p.id+'\',\''+c+'\')" class="px-2 py-1 rounded-full text-[11px] font-bold '+(on?'bg-pink-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-500')+'">'+(on?'✓ ':'')+c+'</button>';
       }).join('')+'</div></div>';
-    }).join(''):'<p class="text-sm text-slate-400">Ninguém convidado ainda. Começa pela Marina.</p>';
+    }).join(''):'<p class="text-sm text-slate-400">Ninguém convidado ainda. Começa por quem mora contigo.</p>';
     el('v2Shared').innerHTML=S.shared?'<div class="p-3 rounded-2xl bg-pink-50 dark:bg-pink-950/30 border border-pink-100 dark:border-pink-900/50"><b>Resumo recebido</b> de '+esc(S.shared.from||'alguém')+' em '+esc(S.shared.date||'')+': '+esc(Object.keys(S.shared.data||{}).join(', ')||'nada liberado')+'</div>':'';
     el('v2Muscles').innerHTML=MUSCLES.map(function(g){var st=muscleState(g);
       return '<span class="px-2.5 py-1 rounded-full text-[11px] font-black '+st[1]+'">'+g+': '+st[0]+'</span>';}).join('');
@@ -2807,7 +2807,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       '<div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 mt-2 overflow-hidden"><div class="h-full bg-amber-500" style="width:'+pct+'%"></div></div>'+
       '<button onclick="v2DreamSave(\''+d.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-amber-500 text-white text-[11px] font-bold">Guardei R$ 50</button> '+
       '<button onclick="v2Del(\'dreams\',\''+d.id+'\')" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">Apagar</button></div>';
-    }).join(''):'<p class="text-sm text-slate-400">Nenhum sonho ainda. Lista com a Marina: agora, depois e sonho grande.</p>';
+    }).join(''):'<p class="text-sm text-slate-400">Nenhum sonho ainda. Lista em família: agora, depois e sonho grande.</p>';
     el('v2Covers').innerHTML=S.covers.map(function(c){
       return '<div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800">'+(c.url?'<img src="'+esc(c.url)+'" alt="Capa de '+esc(c.title)+'" class="w-full h-28 object-cover" loading="lazy">':'<div class="w-full h-28 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl">🎬</div>')+
       '<p class="text-xs font-black p-2">'+esc(c.title)+'</p></div>';}).join('');
@@ -3463,7 +3463,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Observações de Evolução / Feedback dos Pais</label>
-          <input type="text" id="study-notes" placeholder="Ex: Benjamin já decorou a tabuada com rapidez / Davi concluiu o laboratório prático" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
+          <input type="text" id="study-notes" placeholder="Ex: criança já decorou a tabuada / adulto concluiu o laboratório prático" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
         </div>
 
         <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -3486,7 +3486,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome Completo</label>
-            <input type="text" id="mem-name" required placeholder="Ex: Benjamin" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
+            <input type="text" id="mem-name" required placeholder="Ex: nome da criança" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Papel</label>
@@ -3565,7 +3565,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <input type="hidden" id="event-id" value="">
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Título do Compromisso</label>
-          <input type="text" id="event-title" required placeholder="Ex: Consulta Pediatra Theo (2a)" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
+          <input type="text" id="event-title" required placeholder="Ex: Consulta pediátrica do bebê" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -3616,7 +3616,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         <input type="hidden" id="shop-id" value="">
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">O que comprar?</label>
-          <input type="text" id="shop-title" required placeholder="Ex: Fralda Pants Theo G / Tênis Corrida" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
+          <input type="text" id="shop-title" required placeholder="Ex: Fralda tamanho G / Tênis de corrida" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -3704,7 +3704,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         👨‍💻
       </div>
 
-      <h4 class="font-bold text-base text-slate-900 dark:text-white" id="googleModalName">Davi</h4>
+      <h4 class="font-bold text-base text-slate-900 dark:text-white" id="googleModalName">Você</h4>
       <p class="text-xs text-slate-500" id="googleModalEmail">conta local neste aparelho</p>
 
       <div class="my-4 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-left text-xs space-y-1">
@@ -3789,7 +3789,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mensagem do Recado *</label>
-          <textarea id="mural-text" required rows="3" placeholder="Ex: Benjamin, parabéns pela dedicação na aula de natação! Estamos muito orgulhosos." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none"></textarea>
+          <textarea id="mural-text" required rows="3" placeholder="Ex: Filho(a), parabéns pela dedicação na aula de natação! Estamos muito orgulhosos." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none"></textarea>
         </div>
 
         <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
@@ -4038,7 +4038,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           🔒
         </div>
         <h3 class="font-black text-lg text-slate-900 dark:text-white" id="pinModalTitle">Acesso Protegido</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400" id="pinModalSubtitle">Digite o PIN do Davi (4 dígitos) para liberar o perfil</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400" id="pinModalSubtitle">Digite o PIN do administrador (4 dígitos) para liberar o perfil</p>
       </div>
 
       <!-- 4 Bolinhas Indicadoras do PIN -->
@@ -4242,7 +4242,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome do Investimento / Ativo *</label>
-          <input type="text" id="inv-name" required placeholder="Ex: FIIs - Renda Passiva, Tesouro Selic, Futuro Theo..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
+          <input type="text" id="inv-name" required placeholder="Ex: FIIs, Tesouro Selic, futuro das crianças..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm outline-none">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -4563,7 +4563,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
     // =========================================================================
     // TEMPLATE DIDÁTICO / EXEMPLOS EDUCATIVOS PARA AMIGOS E NOVOS USUÁRIOS
-    // (Garante 100% de privacidade: NENHUM dado pessoal do Davi é exibido)
+    // (Garante 100% de privacidade: NENHUM dado pessoal real é exibido)
     // =========================================================================
     const didaticTemplateData = {
       familyName: 'Minha Família (Exemplo Demonstrativo)',
@@ -4823,50 +4823,14 @@ text-decoration:none;padding:12px;margin:8px 0}
         }
       ],
       bodyMeasures: [
-        {
-          id: 'mea-1',
-          memberId: 'davi',
-          date: '2026-11-14',
-          biceps: 38.5,
-          forearm: 31.0,
-          thigh: 58.5,
-          calf: 39.0,
-          chest: 104.0,
-          waist: 80.0,
-          weight: 75.4,
-          notes: 'Medição atual: bíceps cresceu +1.5cm, coxa +2.0cm e cintura reduziu!'
-        },
-        {
-          id: 'mea-0',
-          memberId: 'davi',
-          date: '2026-08-10',
-          biceps: 37.0,
-          forearm: 30.0,
-          thigh: 56.5,
-          calf: 38.0,
-          chest: 101.0,
-          waist: 82.0,
-          weight: 77.2,
-          notes: 'Medição inicial antes do ciclo de hipertrofia e corrida'
-        }
+        { id: 'demo-mea-1', memberId: 'demo-user-1', date: '2026-01-01', biceps: 0, forearm: 0, thigh: 0, calf: 0, chest: 0, waist: 0, weight: 70.0, notes: 'Exemplo: registre aqui tuas medidas reais.' }
       ],
       workouts: [
-        { id: 'wo-1', division: 'A', name: 'Supino Inclinado com Halteres', sets: '4', reps: '10-12', weight: '32 kg cada lado', completedToday: true },
-        { id: 'wo-2', division: 'A', name: 'Desenvolvimento Militar Ombro', sets: '4', reps: '10', weight: '24 kg', completedToday: true },
-        { id: 'wo-3', division: 'A', name: 'Tríceps Corda na Polia', sets: '4', reps: '12-15', weight: '35 kg', completedToday: false },
-        { id: 'wo-4', division: 'B', name: 'Puxada Alta Frontal Aberta', sets: '4', reps: '10', weight: '65 kg', completedToday: false },
-        { id: 'wo-5', division: 'B', name: 'Rosca Direta com Barra W (Bíceps)', sets: '4', reps: '10-12', weight: '16 kg cada lado', completedToday: false },
-        { id: 'wo-6', division: 'B', name: 'Rosca Martelo (Antebraço & Braquial)', sets: '3', reps: '12', weight: '18 kg cada lado', completedToday: false },
-        { id: 'wo-7', division: 'C', name: 'Agachamento Livre no Smith/Livre', sets: '4', reps: '10', weight: '40 kg cada lado', completedToday: false },
-        { id: 'wo-8', division: 'C', name: 'Leg Press 45° (Quadríceps)', sets: '4', reps: '12', weight: '220 kg', completedToday: false },
-        { id: 'wo-9', division: 'C', name: 'Panturrilha em Pé na Máquina', sets: '5', reps: '15', weight: '70 kg', completedToday: false }
+        { id: 'demo-wo-1', division: 'A', name: 'Exemplo: exercício de empurrar', sets: '3', reps: '8-12', weight: 'carga editável', completedToday: false },
+        { id: 'demo-wo-2', division: 'B', name: 'Exemplo: exercício de puxar', sets: '3', reps: '8-12', weight: 'carga editável', completedToday: false },
+        { id: 'demo-wo-3', division: 'C', name: 'Exemplo: exercício de pernas', sets: '3', reps: '8-12', weight: 'carga editável', completedToday: false }
       ],
-      supplements: [
-        { id: 'sup-1', name: 'Creatina Monoidratada Creapure', dose: '5g diárias', time: 'Pós-treino / Almoço', takenToday: true },
-        { id: 'sup-2', name: 'Whey Protein Isolado / 100%', dose: '30g', time: 'Pós-treino ou Lanche', takenToday: true },
-        { id: 'sup-3', name: 'Ômega 3 Ultra Concentrado', dose: '2 cápsulas', time: 'Almoço', takenToday: false },
-        { id: 'sup-4', name: 'Vitamina D3 2000UI + Multivitamínico', dose: '1 cápsula', time: 'Café da manhã', takenToday: true }
-      ],
+      supplements: [],
       pomodoro: {
         studentId: 'demo-user-1',
         subject: 'Foco nos Estudos / Leitura',
@@ -4924,51 +4888,9 @@ text-decoration:none;padding:12px;margin:8px 0}
           likes: 1
         }
       ],
-      bodyMeasures: [
-        {
-          id: 'mea-1',
-          memberId: 'davi',
-          date: '2026-11-14',
-          biceps: 38.5,
-          forearm: 31.0,
-          thigh: 58.5,
-          calf: 39.0,
-          chest: 104.0,
-          waist: 80.0,
-          weight: 75.4,
-          notes: 'Medição atual: bíceps cresceu +1.5cm, coxa +2.0cm e cintura reduziu!'
-        },
-        {
-          id: 'mea-0',
-          memberId: 'davi',
-          date: '2026-08-10',
-          biceps: 37.0,
-          forearm: 30.0,
-          thigh: 56.5,
-          calf: 38.0,
-          chest: 101.0,
-          waist: 82.0,
-          weight: 77.2,
-          notes: 'Medição inicial antes do ciclo de hipertrofia e corrida'
-        }
-      ],
-      workouts: [
-        { id: 'wo-1', division: 'A', name: 'Supino Inclinado com Halteres', sets: '4', reps: '10-12', weight: '32 kg cada lado', completedToday: true },
-        { id: 'wo-2', division: 'A', name: 'Desenvolvimento Militar Ombro', sets: '4', reps: '10', weight: '24 kg', completedToday: true },
-        { id: 'wo-3', division: 'A', name: 'Tríceps Corda na Polia', sets: '4', reps: '12-15', weight: '35 kg', completedToday: false },
-        { id: 'wo-4', division: 'B', name: 'Puxada Alta Frontal Aberta', sets: '4', reps: '10', weight: '65 kg', completedToday: false },
-        { id: 'wo-5', division: 'B', name: 'Rosca Direta com Barra W (Bíceps)', sets: '4', reps: '10-12', weight: '16 kg cada lado', completedToday: false },
-        { id: 'wo-6', division: 'B', name: 'Rosca Martelo (Antebraço & Braquial)', sets: '3', reps: '12', weight: '18 kg cada lado', completedToday: false },
-        { id: 'wo-7', division: 'C', name: 'Agachamento Livre no Smith/Livre', sets: '4', reps: '10', weight: '40 kg cada lado', completedToday: false },
-        { id: 'wo-8', division: 'C', name: 'Leg Press 45° (Quadríceps)', sets: '4', reps: '12', weight: '220 kg', completedToday: false },
-        { id: 'wo-9', division: 'C', name: 'Panturrilha em Pé na Máquina', sets: '5', reps: '15', weight: '70 kg', completedToday: false }
-      ],
-      supplements: [
-        { id: 'sup-1', name: 'Creatina Monoidratada Creapure', dose: '5g diárias', time: 'Pós-treino / Almoço', takenToday: true },
-        { id: 'sup-2', name: 'Whey Protein Isolado / 100%', dose: '30g', time: 'Pós-treino ou Lanche', takenToday: true },
-        { id: 'sup-3', name: 'Ômega 3 Ultra Concentrado', dose: '2 cápsulas', time: 'Almoço', takenToday: false },
-        { id: 'sup-4', name: 'Vitamina D3 2000UI + Multivitamínico', dose: '1 cápsula', time: 'Café da manhã', takenToday: true }
-      ],
+      bodyMeasures: [],
+      workouts: [],
+      supplements: [],
       pomodoro: {
         studentId: 'user-1',
         subject: 'Foco / Estudo',
@@ -5062,7 +4984,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
     // CARREGAMENTO SEGURO DO ESTADO:
     // Se não há usuário logado e não há estado salvo para visitante, CARREGA O DIDÁTICO!
-    // NUNCA CARREGA DADOS DO DAVI PARA AMIGOS!
+    // NUNCA CARREGA DADOS REAIS PARA VISITANTES!
     window.state = null;
     let state = (() => {
       // 1. Se estiver logado em uma conta específica
@@ -5431,51 +5353,9 @@ text-decoration:none;padding:12px;margin:8px 0}
           likes: 5
         }
       ],
-      bodyMeasures: [
-        {
-          id: 'mea-1',
-          memberId: 'davi',
-          date: '2026-11-14',
-          biceps: 38.5,
-          forearm: 31.0,
-          thigh: 58.5,
-          calf: 39.0,
-          chest: 104.0,
-          waist: 80.0,
-          weight: 75.4,
-          notes: 'Medição atual: bíceps cresceu +1.5cm, coxa +2.0cm e cintura reduziu!'
-        },
-        {
-          id: 'mea-0',
-          memberId: 'davi',
-          date: '2026-08-10',
-          biceps: 37.0,
-          forearm: 30.0,
-          thigh: 56.5,
-          calf: 38.0,
-          chest: 101.0,
-          waist: 82.0,
-          weight: 77.2,
-          notes: 'Medição inicial antes do ciclo de hipertrofia e corrida'
-        }
-      ],
-      workouts: [
-        { id: 'wo-1', division: 'A', name: 'Supino Inclinado com Halteres', sets: '4', reps: '10-12', weight: '32 kg cada lado', completedToday: true },
-        { id: 'wo-2', division: 'A', name: 'Desenvolvimento Militar Ombro', sets: '4', reps: '10', weight: '24 kg', completedToday: true },
-        { id: 'wo-3', division: 'A', name: 'Tríceps Corda na Polia', sets: '4', reps: '12-15', weight: '35 kg', completedToday: false },
-        { id: 'wo-4', division: 'B', name: 'Puxada Alta Frontal Aberta', sets: '4', reps: '10', weight: '65 kg', completedToday: false },
-        { id: 'wo-5', division: 'B', name: 'Rosca Direta com Barra W (Bíceps)', sets: '4', reps: '10-12', weight: '16 kg cada lado', completedToday: false },
-        { id: 'wo-6', division: 'B', name: 'Rosca Martelo (Antebraço & Braquial)', sets: '3', reps: '12', weight: '18 kg cada lado', completedToday: false },
-        { id: 'wo-7', division: 'C', name: 'Agachamento Livre no Smith/Livre', sets: '4', reps: '10', weight: '40 kg cada lado', completedToday: false },
-        { id: 'wo-8', division: 'C', name: 'Leg Press 45° (Quadríceps)', sets: '4', reps: '12', weight: '220 kg', completedToday: false },
-        { id: 'wo-9', division: 'C', name: 'Panturrilha em Pé na Máquina', sets: '5', reps: '15', weight: '70 kg', completedToday: false }
-      ],
-      supplements: [
-        { id: 'sup-1', name: 'Creatina Monoidratada Creapure', dose: '5g diárias', time: 'Pós-treino / Almoço', takenToday: true },
-        { id: 'sup-2', name: 'Whey Protein Isolado / 100%', dose: '30g', time: 'Pós-treino ou Lanche', takenToday: true },
-        { id: 'sup-3', name: 'Ômega 3 Ultra Concentrado', dose: '2 cápsulas', time: 'Almoço', takenToday: false },
-        { id: 'sup-4', name: 'Vitamina D3 2000UI + Multivitamínico', dose: '1 cápsula', time: 'Café da manhã', takenToday: true }
-      ],
+      bodyMeasures: [],
+      workouts: [],
+      supplements: [],
       pomodoro: {
         studentId: 'single-user-1',
         subject: 'Foco Puro nos Estudos / Trabalho',
@@ -5673,7 +5553,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       if (footerNameElem) footerNameElem.textContent = `${active.name} (${active.role === 'parent' ? 'Administrador' : 'Filho'})`;
 
       const coinsBadge = document.getElementById('coinsBadge');
-      if (active.role === 'child' && active.id !== 'theo') {
+      if (active.role === 'child' && Number(active.age || 0) > 2) {
         coinsBadge.style.display = 'flex';
         document.getElementById('coinsCount').textContent = active.points;
       } else {
@@ -5681,7 +5561,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
 
       // Trilha das Crianças Tabs
-      const kids = state.members.filter(m => m.role === 'child' && m.id !== 'theo');
+      const kids = state.members.filter(m => m.role === 'child' && Number(m.age || 0) > 2);
       const tabsContainer = document.getElementById('childSelectorTabs');
       if (kids.length > 0) {
         if (!kids.find(k => k.id === state.activeChildId)) {
@@ -6365,7 +6245,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         document.getElementById('lbl-title').textContent = 'Título da Missão';
         document.getElementById('lbl-desc').textContent = 'Instruções e orientações';
         document.getElementById('lbl-member').textContent = 'Para qual Criança?';
-        const kids = state.members.filter(m => m.role === 'child' && m.id !== 'theo');
+        const kids = state.members.filter(m => m.role === 'child' && Number(m.age || 0) > 2);
         memberSelect.innerHTML = kids.map(k => `<option value="${k.id}">${k.avatar} ${k.name} (${k.age}a)</option>`).join('');
         document.getElementById('lbl-number').textContent = 'Moedas de Recompensa';
         document.getElementById('lbl-cat').textContent = 'Área Pedagógica / Categoria';
@@ -6432,7 +6312,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         }
       }
       else if (type === 'milestone') {
-        document.getElementById('modalTitle').textContent = isEdit ? 'Editar Marco do Theo' : 'Registrar Novo Marco';
+        document.getElementById('modalTitle').textContent = isEdit ? 'Editar Marco do Bebê' : 'Registrar Novo Marco';
         document.getElementById('lbl-title').textContent = 'Título do Marco';
         document.getElementById('lbl-desc').textContent = 'Comportamento Observado';
         document.getElementById('group-member').style.display = 'none';
@@ -6521,7 +6401,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           if (item) {
             item.title = title;
             item.tip = desc;
-            item.member = p ? p.name : 'Davi';
+            item.member = p ? p.name : 'Você';
             item.memberId = memberId;
             item.category = cat || 'Saúde';
           }
@@ -6530,7 +6410,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             id: 'h-' + Date.now(),
             title,
             tip: desc || 'Manter consistência',
-            member: p ? p.name : 'Davi',
+            member: p ? p.name : 'Você',
             memberId,
             category: cat || 'Saúde',
             streak: 0,
@@ -6546,7 +6426,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           if (item) {
             item.title = title;
             item.desc = desc;
-            item.member = p ? p.name : 'Davi';
+            item.member = p ? p.name : 'Você';
             item.memberId = memberId;
             item.progress = Math.min(100, Math.max(0, number || 0));
             item.horizon = cat || 'Médio Prazo';
@@ -6556,7 +6436,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             id: 'g-' + Date.now(),
             title,
             desc,
-            member: p ? p.name : 'Davi',
+            member: p ? p.name : 'Você',
             memberId,
             horizon: cat || 'Médio Prazo',
             target: '31/12/2027',
@@ -7222,7 +7102,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       if (false) {
         openAdminPinModal(() => {
           unlockDaviAdminSession();
-        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar que é o Davi');
+        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar a identidade do administrador');
         return;
       }
       state.googleAuth = {
@@ -7323,7 +7203,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     let pomodoroInterval = null;
 
     function renderPomodoro() {
-      const p = state.pomodoro || { minutes: 25, secondsLeft: 1500, isRunning: false, completedSessionsToday: 3, studentId: 'davi' };
+      const p = state.pomodoro || { minutes: 25, secondsLeft: 1500, isRunning: false, completedSessionsToday: 3, studentId: '' };
       const memberSelect = document.getElementById('pomodoroMember');
       if (memberSelect) {
         memberSelect.innerHTML = state.members.map(m => `
@@ -7345,10 +7225,9 @@ text-decoration:none;padding:12px;margin:8px 0}
       const mem = state.members.find(m => m.id === memberId);
       const subjectInput = document.getElementById('pomodoroSubject');
       if (mem && subjectInput) {
-        if (mem.id === 'davi') subjectInput.value = 'Engenharia de Software / Laboratório Cloud';
-        else if (mem.id === 'marina') subjectInput.value = 'Gestão Estratégica / TCC MBA';
-        else if (mem.id === 'benjamin') subjectInput.value = 'Lição de Matemática / Tabuada do 8';
-        else if (mem.id === 'iris') subjectInput.value = 'Letrinhas e Coordenação Motora';
+        if (mem.role === 'parent') subjectInput.value = 'Estudo / trabalho focado';
+        else if (Number(mem.age || 0) >= 8) subjectInput.value = 'Lição de Matemática / Tabuada';
+        else if (Number(mem.age || 0) >= 4) subjectInput.value = 'Letrinhas e Coordenação Motora';
         else subjectInput.value = 'Estímulos e Vocabulário';
       }
       saveState();
@@ -8122,7 +8001,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         return;
       }
 
-      // Se for a conta do Davi, exige o PIN de administrador antes de alterar a senha
+      // Se for a conta administradora, exige o PIN de administrador antes de alterar a senha
       if (false) {
         openAdminPinModal(async () => {
           await executePasswordReset(email, newPass);
@@ -8233,11 +8112,11 @@ text-decoration:none;padding:12px;margin:8px 0}
         return;
       }
 
-      // Proteção de Identidade: Não permite que terceiros se cadastrem se passando pelo Davi
+      // Proteção de Identidade: Não permite que terceiros se cadastrem se passando pelo administrador
       if (false) {
         openAdminPinModal(() => {
           unlockDaviAdminSession();
-        }, 'Identidade do Administrador', 'Digite o PIN de 4 dígitos para confirmar que é o Davi');
+        }, 'Identidade do Administrador', 'Digite o PIN de 4 dígitos para confirmar a identidade do administrador');
         return;
       }
 
@@ -8351,11 +8230,11 @@ text-decoration:none;padding:12px;margin:8px 0}
         return;
       }
 
-      // Proteção de Identidade: Não permite que terceiros entrem como Davi sem digitar o PIN
+      // Proteção de Identidade: Não permite que terceiros entrem como administrador sem digitar o PIN
       if (false) {
         openAdminPinModal(() => {
           unlockDaviAdminSession();
-        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar que é o Davi');
+        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar a identidade do administrador');
         return;
       }
 
@@ -8443,7 +8322,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       if (false) {
         openAdminPinModal(() => {
           unlockDaviAdminSession();
-        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar que é o Davi');
+        }, 'Acesso do Administrador', 'Digite o PIN de 4 dígitos para confirmar a identidade do administrador');
         return;
       }
       currentSessionUser = email;
@@ -10074,7 +9953,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     function isUserPro() {
       // 1. Se estiver marcado como PRO no state
       if (state.plan === 'pro' || state.isProActive === true) return true;
-      // 2. Se a conta atual for de administrador (Davi)
+      // 2. Se a conta atual for de administrador
       
       // 3. Se houver chave salva neste dispositivo
       if (localStorage.getItem('family_app_pro_unlocked') === 'true') return true;
@@ -10251,7 +10130,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const q = query.toLowerCase().trim();
       
       if (!q) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Digite palavras como "leite", "estudo", "fii", "vacina", "benjamin"...</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Digite palavras como "leite", "estudo", "fii", "vacina", "escola"...</p>`;
         return;
       }
 
@@ -10437,7 +10316,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     // ==========================================
     // SISTEMA DE PROTEÇÃO POR PIN DE 4 DÍGITOS 
     // ==========================================
-    let isAdminUnlocked = false; // Inicialmente liberado se o próprio Davi estiver mexendo
+    let isAdminUnlocked = false; // Inicialmente liberado se o próprio administrador estiver mexendo
     let currentPinInput = '';
     let pendingAdminCallback = null;
 
@@ -11437,9 +11316,9 @@ else setTimeout(init,600);
     save();render();
   };
   window.vidaSeedDay=function(){
-    var day=[['🙏 Deus: oração, leitura e gratidão (06:10)','fe'],['💪 Treino do dia ou freestyle (11:30)','forca'],
-      ['💻 Programar sem celular (08:00)','dinheiro'],['📚 Estudar ADS + inglês (16:15)','inteligencia'],
-      ['👨‍👩‍👧 Presença sem celular: esposa e filhos (19:00)','familia'],['🎯 Check-in do dia e planejar amanhã (20:50)','disciplina']];
+    var day=[['🙏 Deus: oração, leitura e gratidão','fe'],['💪 Movimento do dia','forca'],
+      ['💻 Trabalho focado sem celular','dinheiro'],['📚 Estudar 45 min','inteligencia'],
+      ['👨‍👩‍👧 Presença sem celular com a família','familia'],['🎯 Check-in do dia e planejar amanhã','disciplina']];
     var have={};S.tasks.forEach(function(t){have[t.title]=1;});
     day.forEach(function(d){if(!have[d[0]])S.tasks.push({id:id(),title:d[0],attr:d[1],when:'',done:false});});
     save();render();
@@ -11471,16 +11350,11 @@ else setTimeout(init,600);
     document.getElementById('vidaProjName').value='';document.getElementById('vidaProjNext').value='';save();render();
   };
   window.vidaSeedProjects=function(){
-    var seed=[['Rian Bot (bot WhatsApp)','Em andamento','Testar com cliente real e vender'],
-      ['Pacote Local (negócio de bairro)','Em andamento','Abordar os 5 primeiros negócios'],
-      ['Biblioteca de prompts','Em andamento','Divulgar e medir cliques'],
-      ['Bola na Rede: Carreira','Em andamento','Gate: jogar no dedo + Pix real'],
-      ['FutGamer (comunidade)','Em andamento','Enxugar grupos e bot nos 8'],
-      ['Família em Foco (este app)','Em andamento','Marina instalar e usar junto'],
-      ['Canais e redes (fut/gamer/tech)','Em andamento','Semana 1: postar âncoras'],
-      ['FutStore Brasil','Pausado','Item e link reais antes de divulgar'],
-      ['Modelos CapCut','Em andamento','1 modelo novo por semana'],
-      ['Faculdade ADS','Em andamento','Passar disciplinas e datas pro app']];
+    var seed=[['Exemplo: projeto de renda','Ideia','Conversar com o primeiro cliente'],
+      ['Exemplo: curso ou faculdade','Em andamento','Passar disciplinas e datas pro app'],
+      ['Exemplo: canal de conteúdo','Ideia','Gravar o primeiro vídeo'],
+      ['Exemplo: organizar a casa','Em andamento','Escolher um cômodo por semana'],
+      ['Exemplo: reserva da família','Em andamento','Definir valor mensal']];
     var have={};S.projects.forEach(function(p){have[p.name]=1;});
     seed.forEach(function(s){if(!have[s[0]])S.projects.push({id:id(),name:s[0],status:s[1],next:s[2]});});
     save();render();
@@ -11782,7 +11656,7 @@ else setTimeout(init,600);
       if(foods.length){
         var kcal=foods.reduce(function(a,f){return a+(+f.kcal||0);},0);
         var prot=foods.reduce(function(a,f){return a+(+f.prot||0);},0);
-        var meta=v2.goals||{kcal:3000,prot:160};
+        var meta=v2.goals||{kcal:2000,prot:100};
         lines.push('🥗 Comida hoje: '+kcal+'/'+meta.kcal+' kcal · '+prot+'/'+meta.prot+'g proteína.');
       }
       var agua=(v2.water||{})[today];
@@ -12265,7 +12139,7 @@ html.dark .ff-status{color:#34d399}
     {t:'🎮 Jogos, filmes & séries',d:'Quero, jogando/assistindo e zerado/visto',tab:'vida',cartao:'vida-jogos|tab-hub-vida',termos:'jogo filme serie video lazer assistir jogar'},
     {t:'📅 Calendário Familiar',d:'Consultas, vacinas e provas',tab:'calendar',cartao:'calendar|tab-hub-familia',termos:'calendario agenda consulta vacina compromisso prova medico dentista aniversario evento'},
     {t:'⭐ Missões das Crianças',d:'Moedas & tarefas',tab:'kids',cartao:'kids|tab-hub-familia',termos:'missao crianca filho tarefa moeda mesada'},
-    {t:'👶 Diário do Theo / Bebê',d:'Marcos e crescimento',tab:'milestones',cartao:'milestones|tab-hub-familia',termos:'bebe theo diario marco crescimento filho crianca vacina'},
+    {t:'👶 Diário do Bebê',d:'Marcos e crescimento',tab:'milestones',cartao:'milestones|tab-hub-familia',termos:'bebe diario marco crescimento filho crianca vacina'},
     {t:'💌 Mural de Afeto & Recados',d:'Recados da família',tab:'mural',cartao:'mural|tab-hub-familia',termos:'mural recado afeto mensagem familia'},
     {t:'👥 Membros da família',d:'Quem faz parte da casa',tab:'members',cartao:'members|tab-hub-familia',termos:'membro familia perfil pessoa casa cadastro'},
     {t:'💚 Apoio ao projeto',d:'Doação opcional, sem cobrança',tab:'developer',cartao:'developer|tab-hub-familia',termos:'apoio doacao projeto desenvolvedor pix ajudar'},

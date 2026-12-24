@@ -189,3 +189,16 @@ test('regressao: banner de instalacao nao vaza botao no celular e headers de seg
   assert.ok(chaves['Content-Security-Policy-Report-Only']?.includes("object-src 'none'"),
     'CSP report-only sumiu (enforce so depois de console limpo)');
 });
+
+/* ---------- placeholder: sem nomes/rotina reais no /app publico ---------- */
+test('regressao: app publico usa placeholders, sem nomes de menores/familia nem seed pessoal', () => {
+  const nomes = ['Ben' + 'jamin', 'Ir' + 'is', 'Th' + 'eo', 'Mar' + 'ina', 'Sa' + 'ul', 'Ju' + 'an', 'Guil' + 'herme'];
+  for (const nome of nomes) {
+    assert.ok(!new RegExp(`\\b${nome}\\b`, 'i').test(app), `nome real voltou ao app.html: ${nome}`);
+  }
+  for (const trecho of ['memberId: \'da' + 'vi\'', 'Carregar meus projetos atuais', 'Estudar ADS + inglês', 'kcal:3000']) {
+    assert.ok(!app.includes(trecho), `seed/rotina pessoal voltou: ${trecho}`);
+  }
+  assert.ok(app.includes('Diário do Bebê'));
+  assert.ok(app.includes('Carregar exemplos de projetos'));
+});
