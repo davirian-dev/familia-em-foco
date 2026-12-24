@@ -25,6 +25,8 @@ export default defineConfig({
         // Fallback de navegação continua sendo o app, mas nunca a raiz
         // (landing) nem as páginas legais.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json}'],
+        // OG/capa sao imagem de compartilhamento (nao precisa offline) e GSAP e decorativo idle:
+        globIgnores: ['**/og-image.png', '**/capa_aplicativo.png', '**/vendor/gsap.min.js'],
         navigateFallback: 'app.html',
         navigateFallbackDenylist: [/^\/$/, /^\/(privacidade|termos)(\.html)?$/]
       },
