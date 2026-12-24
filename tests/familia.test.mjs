@@ -219,3 +219,45 @@ test('regressao S23: rotulo do diario generico e dist fora do git', () => {
   assert.ok(!/Diário do Theo/.test(app), 'nome real voltou pro rotulo do app');
   assert.ok(ler('.gitignore').includes('\ndist/'), 'dist/ fora do .gitignore (build velho com nomes reais volta)');
 });
+
+/* ---------- equilibrio 24/12: virada de dia + teto diario de XP ---------- */
+test('equilibrio: seed renova na virada, teto 30/atributo e 90/dia, manual intacta', () => {
+  const codigo = trecho('function today(){var d=new Date();', 'function level(xp)')
+    + trecho('function addXp(attr,n)', 'function fmtWhen');
+  const ctx = {
+    console, Date, Math, String, Object,
+    ATTRS: { forca: 1, inteligencia: 1, fe: 1, familia: 1, dinheiro: 1, disciplina: 1 },
+    S: {
+      xp: { forca: 0, inteligencia: 0, fe: 0, familia: 0, dinheiro: 0, disciplina: 0 },
+      tasks: [
+        // seed antiga (sem flag) feita ontem: adota e renova, XP fica
+        { id: 'seed1', title: '💪 Movimento do dia', attr: 'forca', done: true, xpGiven: true },
+        // manual feita: nunca tocada pela virada
+        { id: 'man1', title: 'Comprar presente', attr: 'familia', done: true, xpGiven: true },
+      ],
+    },
+    save() {}, render() {},
+  };
+  vm.createContext(ctx);
+  vm.runInContext(codigo + '\nthis.__roll = rolloverDay; this.__add = addXp; this.__today = today;', ctx);
+  assert.equal(ctx.__roll(), true, 'virada nao detectou seed antiga');
+  const seed = ctx.S.tasks.find((t) => t.id === 'seed1');
+  assert.equal(seed.recurring, true);
+  assert.equal(seed.done, false, 'seed nao voltou desmarcada no dia novo');
+  assert.equal(seed.xpGiven, false, 'seed nao pode pontuar de novo');
+  assert.equal(seed.seedDate, ctx.__today());
+  const manual = ctx.S.tasks.find((t) => t.id === 'man1');
+  assert.equal(manual.done, true, 'virada mexeu em tarefa manual');
+  assert.equal(ctx.__roll(), false, 'segunda chamada no mesmo dia nao muda nada');
+  // Farm de Fe: 160 registros num dia = 30 XP (era 1600, nv5 numa tarde)
+  let ganho = 0;
+  for (let i = 0; i < 160; i++) ganho += ctx.__add('fe', 10);
+  assert.equal(ganho, 30, `farm Fe rendeu ${ganho}, teto e 30/dia`);
+  // Teto total: mesmo espalhando atributos, para em 90/dia
+  for (const attr of ['forca', 'inteligencia', 'familia', 'dinheiro', 'disciplina']) {
+    for (let i = 0; i < 10; i++) ctx.__add(attr, 10);
+  }
+  const total = Object.values(ctx.S.xp).reduce((a, b) => a + b, 0);
+  assert.equal(total, 90, `total do dia ${total}, teto e 90`);
+  assert.ok(app.includes('if (t && !t.verified)'), 'verifyTask sem guarda de clique duplo');
+});

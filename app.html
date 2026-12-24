@@ -5688,7 +5688,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
     function verifyTask(id) {
       const t = state.tasks.find(item => item.id === id);
-      if (t) {
+      if (t && !t.verified) {
         t.verified = true;
         const child = state.members.find(m => m.id === t.child);
         if (child) child.points += t.points;
@@ -11257,10 +11257,36 @@ else setTimeout(init,600);
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
   function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-  function today(){return new Date().toISOString().slice(0,10);}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  /* Equilibrio (auditoria 24/12/2026): XP mede constancia, nao clique.
+     Teto de 30 XP/dia por atributo e 90 XP/dia no total; nivel nunca cai;
+     sem ranking de casal/irmaos. Tarefas do "Montar meu dia" sao recorrentes:
+     na virada do dia voltam desmarcadas (mesma tarefa, sem duplicar nem
+     apagar nada) — antes o XP parava em 60 sem recriar na mao todo dia. */
+  var XP_CAP_ATTR=30,XP_CAP_DAY=90;
+  var SEED_DAY=[['🙏 Deus: oração, leitura e gratidão','fe'],['💪 Movimento do dia','forca'],
+    ['💻 Trabalho focado sem celular','dinheiro'],['📚 Estudar 45 min','inteligencia'],
+    ['👨‍👩‍👧 Presença sem celular com a família','familia'],['🎯 Check-in do dia e planejar amanhã','disciplina']];
+  function xpDay(){if(!S.xpDay||S.xpDay.date!==today())S.xpDay={date:today(),per:{},total:0};return S.xpDay;}
+  function rolloverDay(){
+    var t=today(),changed=false,seedTitles={};
+    SEED_DAY.forEach(function(d){seedTitles[d[0]]=d[1];});
+    S.tasks.forEach(function(task){
+      if(!task.recurring&&seedTitles[task.title]){task.recurring=true;changed=true;}
+      if(task.recurring&&task.seedDate!==t){
+        task.done=false;task.xpGiven=false;task.seedDate=t;changed=true;
+      }
+    });
+    if(S.xpDay&&S.xpDay.date!==t){S.xpDay={date:t,per:{},total:0};changed=true;}
+    if(changed)save();
+    return changed;
+  }
   function level(xp){return Math.floor(Math.sqrt((xp||0)/100))+1;}
   function barPct(xp){var l=level(xp),cur=(l-1)*(l-1)*100,next=l*l*100;return Math.min(100,Math.round(((xp||0)-cur)/(next-cur)*100));}
-  function addXp(attr,n){if(!ATTRS[attr])attr='disciplina';S.xp[attr]=(S.xp[attr]||0)+n;save();render();}
+  function addXp(attr,n){if(!ATTRS[attr])attr='disciplina';
+    var d=xpDay(),grant=Math.max(0,Math.min(n,XP_CAP_ATTR-(d.per[attr]||0),XP_CAP_DAY-d.total));
+    if(grant>0){S.xp[attr]=(S.xp[attr]||0)+grant;d.per[attr]=(d.per[attr]||0)+grant;d.total+=grant;}
+    save();render();return grant;}
   function fmtWhen(w){if(!w)return'';var d=new Date(w);return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 
   function render(){
@@ -11272,7 +11298,7 @@ else setTimeout(init,600);
         '<span class="flex-1 h-2.5 rounded-full bg-white/25 overflow-hidden"><span class="block h-full rounded-full" style="width:'+barPct(xp)+'%;background:'+ATTRS[k][1]+'"></span></span>'+
         '<span class="w-16 text-right">'+xp+' XP</span></div>';
     }).join('');
-    document.getElementById('vidaXpTotal').textContent='XP total: '+total+' · nível geral '+level(total)+' — XP só sobe com ação registrada, nunca cai.';
+    document.getElementById('vidaXpTotal').textContent='XP total: '+total+' · nível geral '+level(total)+' — XP só sobe com ação registrada, nunca cai. Teto de '+XP_CAP_DAY+' XP/dia ('+XP_CAP_ATTR+' por atributo): vale a constância, não o clique. Hoje: '+xpDay().total+'/'+XP_CAP_DAY+' XP.';
 
     var now=Date.now();
     var tasks=S.tasks.slice().sort(function(a,b){return (a.done-b.done)||String(a.when||'9999').localeCompare(String(b.when||'9999'));});
@@ -11332,11 +11358,9 @@ else setTimeout(init,600);
     save();render();
   };
   window.vidaSeedDay=function(){
-    var day=[['🙏 Deus: oração, leitura e gratidão','fe'],['💪 Movimento do dia','forca'],
-      ['💻 Trabalho focado sem celular','dinheiro'],['📚 Estudar 45 min','inteligencia'],
-      ['👨‍👩‍👧 Presença sem celular com a família','familia'],['🎯 Check-in do dia e planejar amanhã','disciplina']];
-    var have={};S.tasks.forEach(function(t){have[t.title]=1;});
-    day.forEach(function(d){if(!have[d[0]])S.tasks.push({id:id(),title:d[0],attr:d[1],when:'',done:false});});
+    rolloverDay();
+    var have={};S.tasks.forEach(function(t){if(t.recurring)have[t.title]=1;});
+    SEED_DAY.forEach(function(d){if(!have[d[0]])S.tasks.push({id:id(),title:d[0],attr:d[1],when:'',done:false,recurring:true,seedDate:today()});});
     save();render();
   };
   window.vidaAddFaith=function(){
@@ -11395,6 +11419,7 @@ else setTimeout(init,600);
   /* Lembretes: confere a cada minuto enquanto o app está aberto */
   var notified={};
   setInterval(function(){
+    if(rolloverDay())render();
     var now=Date.now();
     S.tasks.forEach(function(t){
       if(t.done||!t.when||notified[t.id])return;
@@ -11408,9 +11433,10 @@ else setTimeout(init,600);
       }
     });
   },60000);
+  rolloverDay();
   document.addEventListener('DOMContentLoaded',render);
   if(document.readyState!=='loading')render();
-  window.vidaRender=render;
+  window.vidaRender=function(){rolloverDay();render();};
 })();
 </script>
 <!-- ===== FALTAS: onboarding, push, conta/recuperacao, capa automatica, retrospectiva, convite casal ===== -->
