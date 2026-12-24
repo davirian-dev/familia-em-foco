@@ -171,3 +171,21 @@ test('peso: app.html e vendor dentro do teto', () => {
     assert.ok(!fs.existsSync(path.join(raiz, dup)), `${dup} voltou pro deploy (duplicado/sem uso)`);
   }
 });
+
+
+/* ---------- matriz 24/12: banner mobile + headers ---------- */
+test('regressao: banner de instalacao nao vaza botao no celular e headers de seguranca existem', () => {
+  assert.ok(app.includes('min-w-0 flex-1'), 'coluna do banner sem flex-1 (texto empurra o botao)');
+  assert.ok(/Instalar App<\/span>/.test(app) && app.includes('shrink-0 whitespace-nowrap'),
+    'botao do banner sem whitespace-nowrap (texto quebra/vaza)');
+  const vercel = JSON.parse(ler('vercel.json'));
+  const geral = vercel.headers.find((h) => h.source === '/(.*)');
+  assert.ok(geral, 'vercel.json sem headers gerais de seguranca');
+  const chaves = Object.fromEntries(geral.headers.map((h) => [h.key, h.value]));
+  assert.equal(chaves['X-Content-Type-Options'], 'nosniff');
+  assert.equal(chaves['X-Frame-Options'], 'SAMEORIGIN');
+  assert.ok(chaves['Referrer-Policy'], 'sem Referrer-Policy');
+  assert.ok(chaves['Permissions-Policy']?.includes('camera='), 'sem Permissions-Policy');
+  assert.ok(chaves['Content-Security-Policy-Report-Only']?.includes("object-src 'none'"),
+    'CSP report-only sumiu (enforce so depois de console limpo)');
+});

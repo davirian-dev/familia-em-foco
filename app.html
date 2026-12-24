@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>
-/* Dialogo proprio do app v2.8.3: confirm/alert/prompt nativos morrem em
+/* Dialogo proprio do app v2.8.4: confirm/alert/prompt nativos morrem em
    silencio quando o navegador/PWA dispensa o dialogo (bug do excluir
    contador). Tudo passa por modal do app: cancelar nao muda nada. */
 (function(){
@@ -721,7 +721,7 @@ window.appAlert=function(message){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8.3
+                  <span>✨</span> Família em Foco • Versão 2.8.4
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2891,7 +2891,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.3</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.4</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -9979,7 +9979,7 @@ text-decoration:none;padding:12px;margin:8px 0}
                 ${exercises.length === 0 ? '<p class="text-[11px] text-slate-400 py-3 text-center">Nenhum exercício cadastrado nesta divisão.</p>' : ''}
                 ${exercises.map(ex => `
                   <div class="p-2.5 rounded-xl border ${ex.completedToday ? 'bg-emerald-50/50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'} flex items-center justify-between transition">
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-0">
                       <div class="flex items-center space-x-2">
                         <input type="checkbox" ${ex.completedToday ? 'checked' : ''} onchange="toggleWorkoutExercise('${ex.id}')" class="w-4 h-4 rounded text-indigo-600 cursor-pointer">
                         <span class="text-xs font-bold ${ex.completedToday ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'} truncate">${ex.name}</span>
@@ -10382,7 +10382,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.3`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.4`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -10666,7 +10666,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             if (bannerDesc) bannerDesc.innerText = 'Adicione à tela inicial para usar em tela cheia sem barras de navegador!';
             if (bannerActions) {
               bannerActions.innerHTML = `
-                <button onclick="handleInstallAppClick()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-black text-xs shadow-md transition flex items-center space-x-1.5 shrink-0">
+                <button onclick="handleInstallAppClick()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-black text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
                   <span>📲</span><span>Instalar App</span>
                 </button>
                 <button onclick="openDeviceModal('apk')" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition items-center space-x-1 shrink-0">
@@ -10685,7 +10685,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             if (bannerDesc) bannerDesc.innerText = 'Aproveite a tela ampla com atalhos de teclado (Ctrl+K). Dados neste aparelho; backup manual.';
             if (bannerActions) {
               bannerActions.innerHTML = `
-                <button onclick="openDeviceModal('mobile')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5 shrink-0">
+                <button onclick="openDeviceModal('mobile')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
                   <span>📲</span><span>Abrir no Celular</span>
                 </button>
                 <button onclick="openDeviceModal('pc')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition flex items-center space-x-1 shrink-0">
