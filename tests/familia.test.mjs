@@ -1,0 +1,173 @@
+// Testes minimos do Familia em Foco (lote 24/12/2026).
+// Sem dependencia nova: runner nativo do Node (`npm test`).
+// O app e um HTML unico; em vez de refatorar, extraimos os trechos reais
+// de app.html e rodamos num contexto com stubs minimos de navegador.
+// Se um trecho mudar de lugar/nome, o teste falha alto (nao passa em silencio).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ler = (p) => fs.readFileSync(path.join(raiz, p), 'utf8');
+const app = ler('app.html');
+
+function trecho(inicio, fim) {
+  const i = app.indexOf(inicio);
+  assert.notEqual(i, -1, `trecho nao achado em app.html: ${inicio}`);
+  const j = app.indexOf(fim, i);
+  assert.notEqual(j, -1, `fim do trecho nao achado: ${fim}`);
+  return app.slice(i, j);
+}
+
+/* ---------- (a) hash/verificacao de PIN e senha ---------- */
+function carregarHash() {
+  const codigo = trecho('function ffHex(', '// Migra o que ja estava salvo');
+  const ctx = { window: {}, crypto: globalThis.crypto, TextEncoder, console };
+  ctx.window = ctx; // ffHashSecret usa window.crypto
+  vm.createContext(ctx);
+  vm.runInContext(codigo + '\nthis.__hash = ffHashSecret; this.__verify = ffVerifySecret;', ctx);
+  return ctx;
+}
+
+test('hash: PIN/senha certos passam, errados falham, guardado nao e texto puro', async () => {
+  const { __hash, __verify } = carregarHash();
+  const guardado = await __hash('4821');
+  assert.equal(guardado.algo, 'pbkdf2-sha256');
+  assert.notEqual(guardado.hash, '4821');
+  assert.ok(!JSON.stringify(guardado).includes('"4821"'));
+  assert.equal(await __verify('4821', guardado), true);
+  assert.equal(await __verify('0000', guardado), false);
+  assert.equal(await __verify('', guardado), false);
+  const outro = await __hash('4821');
+  assert.notEqual(outro.salt, guardado.salt, 'salt muda a cada hash');
+  assert.notEqual(outro.hash, guardado.hash);
+});
+
+/* ---------- (b)+(c) backup ida-e-volta, import invalido, escape ---------- */
+function carregarBackup(estadoInicial) {
+  // Bloco real: esc/cleanStr/sanitize + pausa + backup seguro (export/import).
+  const codigo = trecho('function esc(s){', '/* ---- Compartilhar compras');
+  const toasts = [];
+  let blobExportado = null;
+  const ctx = {
+    console, Blob, JSON, Date, Object, Array, String, Number, Boolean, RegExp, Error,
+    setTimeout, clearTimeout,
+    state: estadoInicial,
+    document: {
+      readyState: 'loading',
+      addEventListener() {},
+      getElementById() { return null; },
+      createElement() { return { click() {}, remove() {}, setAttribute() {} }; },
+      body: { appendChild() {} },
+    },
+    localStorage: { _d: {}, setItem(k, v) { this._d[k] = v; }, getItem(k) { return this._d[k] ?? null; } },
+    MutationObserver: class { observe() {} },
+    FileReader: class {
+      readAsText(file) { this.result = file._texto; this.onload(); }
+    },
+    URL: {
+      createObjectURL(blob) { blobExportado = blob; return 'blob:teste'; },
+      revokeObjectURL() {},
+    },
+    showToast(msg) { toasts.push(msg); },
+    appAlert(msg) { toasts.push(msg); },
+    saveState() { ctx._salvou = (ctx._salvou || 0) + 1; },
+    renderAll() {},
+    closeAccountManagerModal() {},
+    closeGoogleAccountModal() {},
+  };
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(codigo, ctx);
+  return { ctx, toasts, blob: () => blobExportado };
+}
+
+const estadoBase = () => ({
+  familyName: 'Família Teste <script>alert(1)</script>',
+  members: [{ id: 'm1', name: 'Ana' }, { id: 'm2', name: 'Beto' }],
+  goals: [{ id: 'g1', title: 'Ler juntos' }],
+  habits: [], studies: [],
+  adminPinHash: { algo: 'pbkdf2-sha256', salt: 'aa', hash: 'bb' },
+  pinVersion: 3, plan: 'x', isProActive: true,
+  googleAuth: { isLoggedIn: true, email: 'a@b.c' },
+  currentAccountEmail: 'a@b.c',
+});
+
+test('escape: texto do usuario nao entra cru na tela', () => {
+  const { ctx } = carregarBackup(estadoBase());
+  assert.equal(ctx.window.escapeHtml('<script>alert("x")</script>'),
+    '&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;');
+  assert.equal(ctx.window.escapeHtml("a & b 'c'"), 'a &amp; b &#39;c&#39;');
+  assert.equal(ctx.window.escapeHtml(null), '');
+});
+
+test('backup: export nao vaza PIN/plano/conta e import restaura ida-e-volta', async () => {
+  const { ctx, blob } = carregarBackup(estadoBase());
+  ctx.window.exportBackupJson();
+  const texto = await blob().text();
+  const exportado = JSON.parse(texto);
+  for (const k of ['adminPin', 'adminPinHash', 'pinVersion', 'plan', 'isProActive', 'googleAuth', 'currentAccountEmail']) {
+    assert.equal(k in exportado, false, `backup vazou ${k}`);
+  }
+  assert.equal(exportado.__familiaBackup.app, 'familia-em-foco');
+  assert.equal(exportado.members.length, 2);
+
+  // Aparelho novo: estado vazio com PIN proprio; importar mantem o PIN local.
+  const novo = carregarBackup({ familyName: '', members: [], adminPinHash: { algo: 'pbkdf2-sha256', salt: 'cc', hash: 'dd' }, pinVersion: 3 });
+  novo.ctx.window.importBackupJson({ target: { files: [{ size: texto.length, _texto: texto }], value: 'x' } });
+  novo.ctx.window.confirmImportBackup();
+  assert.equal(novo.ctx.state.members.length, 2);
+  assert.equal(novo.ctx.state.goals[0].title, 'Ler juntos');
+  assert.equal(novo.ctx.state.adminPinHash.hash, 'dd', 'PIN do aparelho nao e sobrescrito pelo backup');
+  assert.ok(!novo.ctx.state.familyName.includes('<script>'), 'nome importado vem sanitizado');
+});
+
+test('backup: import invalido/vazio nao apaga o estado', () => {
+  for (const lixo of ['', '   ', '{quebrado', '{}', '[]', '"texto"', '{"members":"nao-array"}', '{"outraCoisa":[1]}']) {
+    const { ctx, toasts } = carregarBackup(estadoBase());
+    const antes = JSON.stringify(ctx.state);
+    ctx.window.importBackupJson({ target: { files: [{ size: lixo.length, _texto: lixo }], value: 'x' } });
+    ctx.window.confirmImportBackup(); // sem pendente valido, nao pode mexer
+    assert.equal(JSON.stringify(ctx.state), antes, `import de ${JSON.stringify(lixo)} alterou o estado`);
+    assert.ok(toasts.some((t) => /inválido/.test(t)), `sem aviso de invalido para ${JSON.stringify(lixo)}`);
+  }
+});
+
+/* ---------- (d) guarda de regressao: PIN padrao / RLS aberta / sync falso ---------- */
+test('regressao: nenhum PIN padrao nem USING(true) no repo publicado', () => {
+  const readme = ler('README.md');
+  const sql = (ler('supabase/COPIAR_NO_SUPABASE.sql') + '\n' + ler('supabase/schema.sql'))
+    .replace(/--.*$/gm, '');
+  assert.ok(!/PIN[^<\n]{0,40}1234/.test(readme), 'README voltou a publicar PIN padrao');
+  assert.ok(!/PIN[^<\n]{0,40}1234/.test(app), 'app voltou a ter PIN padrao');
+  assert.ok(!/USING\s*\(\s*true\s*\)/i.test(sql), 'RLS aberta (USING true) voltou');
+  assert.ok(/auth\.jwt\(\)\s*->>\s*'email'/.test(sql), 'RLS por e-mail do JWT sumiu');
+});
+
+test('regressao: textos nao prometem sincronizacao que nao existe', () => {
+  for (const frase of [
+    'Backup & Sincronização Ativa', 'Última sincronização', 'Salvo na Nuvem',
+    'sincronização contínua', 'sincronização automática entre',
+    'sincronizados com a nuvem', 'Tudo sincronizado', 'Nuvem integrada com banco Supabase',
+  ]) {
+    assert.ok(!app.includes(frase), `texto contraditorio voltou: ${frase}`);
+  }
+  assert.ok(app.includes('Nuvem pausada — backup manual'));
+});
+
+/* ---------- (e) teto de peso do /app ---------- */
+test('peso: app.html e vendor dentro do teto', () => {
+  const KB = 1024;
+  const appKB = Buffer.byteLength(app) / KB;
+  assert.ok(appKB <= 780, `app.html ${appKB.toFixed(1)}KB estourou o teto de 780KB`);
+  const vendor = fs.readdirSync(path.join(raiz, 'public/vendor'))
+    .reduce((s, f) => s + fs.statSync(path.join(raiz, 'public/vendor', f)).size, 0) / KB;
+  assert.ok(vendor <= 160, `public/vendor ${vendor.toFixed(1)}KB estourou o teto de 160KB`);
+  // Duplicados pesados fora do deploy: PNG identico ao webp e video sem referencia.
+  for (const dup of ['public/capa_aplicativo.png', 'public/og-image.png', 'public/videos/familia_em_foco_momentos.mp4']) {
+    assert.ok(!fs.existsSync(path.join(raiz, dup)), `${dup} voltou pro deploy (duplicado/sem uso)`);
+  }
+});
