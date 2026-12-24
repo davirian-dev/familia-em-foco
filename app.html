@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>
-/* Dialogo proprio do app v2.8.5: confirm/alert/prompt nativos morrem em
+/* Dialogo proprio do app v2.8.6: confirm/alert/prompt nativos morrem em
    silencio quando o navegador/PWA dispensa o dialogo (bug do excluir
    contador). Tudo passa por modal do app: cancelar nao muda nada. */
 (function(){
@@ -475,6 +475,11 @@ window.appAlert=function(message){
         <!-- Botão Dark Mode - Neutro com Contorno -->
         <button onclick="toggleDarkMode()" id="btnDarkMode" class="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-xs text-sm" title="Alternar Modo Escuro / Claro">
           <span id="darkModeIcon">🌙</span>
+        </button>
+
+        <!-- Som de toque -->
+        <button onclick="toggleSomToque()" id="btnSomToque" data-sem-som="1" aria-pressed="true" class="p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-xs text-sm" title="Som de toque: ligado">
+          <span id="somToqueIcon">🔊</span>
         </button>
 
         <!-- CONTA GOOGLE / GMAIL (NOVO!) -->
@@ -737,7 +742,7 @@ window.appAlert=function(message){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8.5
+                  <span>✨</span> Família em Foco • Versão 2.8.6
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2907,7 +2912,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.5</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.6</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -7003,6 +7008,67 @@ text-decoration:none;padding:12px;margin:8px 0}
       updateThemeIcon(isDark);
     }
 
+    // ================= SOM DE TOQUE (v2.8.6) =================
+    // WebAudio gerado em codigo: zero peso/download. Preferencia em chave
+    // propria (familiaSomToque), fora do save: nao quebra migracao/backup.
+    // Sem som em PIN, campos de texto/senha nem no proprio toggle.
+    var _somToqueCtx = null, _somToqueUltimo = 0;
+    function somToqueLigado() {
+      try { return localStorage.getItem('familiaSomToque') !== 'off'; } catch (e) { return true; }
+    }
+    function atualizarBtnSomToque() {
+      var ligado = somToqueLigado();
+      var icon = document.getElementById('somToqueIcon');
+      if (icon) icon.textContent = ligado ? '🔊' : '🔇';
+      var btn = document.getElementById('btnSomToque');
+      if (btn) {
+        btn.title = ligado ? 'Som de toque: ligado (tocar pra desligar)' : 'Som de toque: desligado (tocar pra ligar)';
+        btn.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+        btn.setAttribute('aria-label', btn.title);
+      }
+    }
+    function tocarSomToque() {
+      if (!somToqueLigado()) return;
+      var agora = Date.now();
+      if (agora - _somToqueUltimo < 60) return; // anti-metralhadora
+      _somToqueUltimo = agora;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_somToqueCtx) _somToqueCtx = new AC();
+        if (_somToqueCtx.state === 'suspended') _somToqueCtx.resume();
+        var t = _somToqueCtx.currentTime;
+        var osc = _somToqueCtx.createOscillator();
+        var gain = _somToqueCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, t);
+        osc.frequency.exponentialRampToValueAtTime(520, t + 0.07);
+        gain.gain.setValueAtTime(0.04, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+        osc.connect(gain); gain.connect(_somToqueCtx.destination);
+        osc.start(t); osc.stop(t + 0.09);
+      } catch (e) { /* som e enfeite: nunca quebra o toque */ }
+    }
+    function toggleSomToque() {
+      var ligar = !somToqueLigado();
+      try { localStorage.setItem('familiaSomToque', ligar ? 'on' : 'off'); } catch (e) {}
+      atualizarBtnSomToque();
+      if (ligar) tocarSomToque();
+      showToast(ligar ? '🔊 Som de toque ligado' : '🔇 Som de toque desligado', '🔊', 2000);
+    }
+    document.addEventListener('click', function (ev) {
+      var alvo = ev.target;
+      if (!alvo || !alvo.closest) return;
+      if (alvo.closest('[data-sem-som]')) return;
+      if (alvo.closest('#adminPinModal')) return; // PIN: silencio total
+      if (alvo.closest('input, textarea, select, [contenteditable="true"]')) return;
+      var clicavel = alvo.closest('button, a, [role="button"], .nav-btn, .hub-card');
+      if (!clicavel) return;
+      if (clicavel.closest('#adminPinModal')) return;
+      tocarSomToque();
+    }, true);
+    document.addEventListener('DOMContentLoaded', atualizarBtnSomToque);
+
     // ================= ADAPTAÇÃO DINÂMICA: SOLTEIRO, CASAL & FAMÍLIA COM FILHOS =================
     function handleProfileTypeChange(type) {
       const nameInput = document.getElementById('regFamilyName');
@@ -10277,7 +10343,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.5`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.6`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `

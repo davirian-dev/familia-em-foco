@@ -261,3 +261,23 @@ test('equilibrio: seed renova na virada, teto 30/atributo e 90/dia, manual intac
   assert.equal(total, 90, `total do dia ${total}, teto e 90`);
   assert.ok(app.includes('if (t && !t.verified)'), 'verifyTask sem guarda de clique duplo');
 });
+
+/* ---------- som de toque v2.8.6 ---------- */
+test('som de toque: toggle header, chave fora do save, sem PIN/campos', () => {
+  assert.ok(app.includes('id="btnSomToque"'), 'toggle som sumiu do header');
+  assert.ok(app.includes("localStorage.getItem('familiaSomToque')"), 'chave propria sumiu');
+  assert.ok(app.includes("closest('#adminPinModal')"), 'exclusao PIN sumiu');
+  assert.ok(app.includes("closest('input, textarea, select"), 'exclusao campos sumiu');
+  assert.ok(app.includes('data-sem-som'), 'toggle sem data-sem-som (som duplicado)');
+  assert.ok(app.includes('660'), 'frequencia suave sumiu');
+  assert.ok(app.includes('Versão 2.8.6') || app.includes('v2.8.6'), 'versao nao subiu');
+  // logica pura: padrao ligado, off persiste
+  const codigo = trecho('function somToqueLigado()', 'function atualizarBtnSomToque()');
+  const store = {};
+  const ctx = { localStorage: { getItem: (k) => store[k] ?? null } };
+  vm.createContext(ctx);
+  vm.runInContext(codigo + '\nthis.__ligado = somToqueLigado;', ctx);
+  assert.equal(ctx.__ligado(), true, 'padrao devia ser ligado');
+  store.familiaSomToque = 'off';
+  assert.equal(ctx.__ligado(), false, 'off nao respeitado');
+});
