@@ -38,11 +38,15 @@ regra('skeleton no head + div no body', head.includes('ff-skeleton-css') && app.
 
 if (process.argv.includes('--live')) {
   const base = 'https://familia.davirian.live';
-  const pegar = async (p) => {
-    const r = await fetch(base + p, { headers: { 'accept-encoding': 'br,gzip' } });
-    const buf = Buffer.from(await r.arrayBuffer());
-    return { status: r.status, bytes: buf.length, cache: r.headers.get('cache-control') || '', enc: r.headers.get('content-encoding') || '' };
-  };
+  // https.get sem descomprimir: conta byte de fio (fetch descomprime e mente o tamanho)
+  const { get } = await import('node:https');
+  const pegar = (p) => new Promise((resolve, reject) => {
+    get(base + p, { headers: { 'accept-encoding': 'br,gzip' } }, (r) => {
+      let bytes = 0;
+      r.on('data', (c) => { bytes += c.length; });
+      r.on('end', () => resolve({ status: r.statusCode, bytes, cache: r.headers['cache-control'] || '', enc: r.headers['content-encoding'] || '' }));
+    }).on('error', reject);
+  });
   const appLive = await pegar('/app');
   console.log(`live /app ${appLive.status} enc=${appLive.enc} cache=${appLive.cache}`);
   check('live /app comprimido', appLive.bytes / KB, 540);
