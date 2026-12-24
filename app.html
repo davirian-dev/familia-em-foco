@@ -202,6 +202,22 @@ html.dark #mobileNav5 button.aba-ativa{color:#a5b4fc;background:#1e1b4b}
 .sidebar-grupo{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#64748b;padding:12px 8px 4px;display:flex;align-items:center;gap:6px}
 html.dark .sidebar-grupo{color:#94a3b8}
 @media (prefers-reduced-motion:reduce){.hub-card{transition:none}}
+/* Cartao Instalar (bug S23+ 24/12): a versao anterior so pos nowrap e o botao
+   encolhia com o texto vazando e o X sobre ele. Regra propria, sem depender
+   de utilitario: texto encolhe (min-w-0), acoes nao encolhem, alvo >=44px e
+   no celular o cartao quebra em 2 linhas (texto em cima, botao+X embaixo). */
+#deviceBanner{flex-wrap:wrap;box-sizing:border-box;max-width:100%}
+#deviceBanner .device-banner-main{flex:1 1 220px;min-width:0}
+#deviceBanner .device-banner-side{flex:0 0 auto;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+#deviceBannerActions{flex:0 0 auto}
+#deviceBanner .device-banner-cta{flex:0 0 auto;box-sizing:border-box;min-height:44px;white-space:nowrap}
+#deviceBanner .device-banner-close{flex:0 0 auto;box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+@media(max-width:560px){
+  #deviceBanner .device-banner-main{flex:1 1 100%}
+  #deviceBanner .device-banner-side{flex:1 1 100%;width:100%}
+  #deviceBannerActions{flex:1 1 auto;min-width:0}
+  #deviceBanner .device-banner-cta{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen flex flex-col font-sans transition-colors duration-200">
@@ -226,7 +242,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 <script>
-/* Dialogo proprio do app v2.8.4: confirm/alert/prompt nativos morrem em
+/* Dialogo proprio do app v2.8.5: confirm/alert/prompt nativos morrem em
    silencio quando o navegador/PWA dispensa o dialogo (bug do excluir
    contador). Tudo passa por modal do app: cancelar nao muda nada. */
 (function(){
@@ -635,7 +651,7 @@ window.appAlert=function(message){
 
       <!-- ================= BANNER ADAPTATIVO MULTI-DISPOSITIVO (PC & CELULAR) ================= -->
       <div id="deviceBanner" class="p-3.5 sm:p-4 rounded-3xl bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-purple-950/95 border border-indigo-500/30 text-white shadow-xl flex items-center justify-between gap-3 mb-5 transition-all">
-        <div class="flex items-center space-x-3 min-w-0">
+        <div class="device-banner-main flex items-center space-x-3 min-w-0">
           <div id="deviceBannerIcon" class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center text-xl shrink-0 shadow-md">
             💻
           </div>
@@ -647,11 +663,11 @@ window.appAlert=function(message){
             <p id="deviceBannerDesc" class="text-[10px] sm:text-xs text-indigo-200/90 truncate">Aproveite a tela ampla com atalhos rápidos (Ctrl+K). Dados neste aparelho; backup manual.</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="device-banner-side flex items-center gap-2 shrink-0">
           <div id="deviceBannerActions" class="flex items-center gap-2">
             <!-- Populado via JS: Instalar no celular ou dicas no PC -->
           </div>
-          <button onclick="dismissDeviceBanner()" class="p-1.5 text-indigo-300 hover:text-white text-xs font-bold rounded-lg hover:bg-white/10 transition" title="Fechar aviso">
+          <button onclick="dismissDeviceBanner()" class="device-banner-close p-1.5 text-indigo-300 hover:text-white text-xs font-bold rounded-lg hover:bg-white/10 transition" title="Fechar aviso" aria-label="Fechar aviso de instalação">
             ✕
           </button>
         </div>
@@ -721,7 +737,7 @@ window.appAlert=function(message){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8.4
+                  <span>✨</span> Família em Foco • Versão 2.8.5
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -2891,7 +2907,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.4</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.5</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -10261,7 +10277,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.4`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.5`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -10545,7 +10561,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             if (bannerDesc) bannerDesc.innerText = 'Adicione à tela inicial para usar em tela cheia sem barras de navegador!';
             if (bannerActions) {
               bannerActions.innerHTML = `
-                <button onclick="handleInstallAppClick()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-black text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
+                <button onclick="handleInstallAppClick()" class="device-banner-cta px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-black text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
                   <span>📲</span><span>Instalar App</span>
                 </button>
                 <button onclick="openDeviceModal('apk')" class="hidden sm:flex px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition items-center space-x-1 shrink-0">
@@ -10564,7 +10580,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             if (bannerDesc) bannerDesc.innerText = 'Aproveite a tela ampla com atalhos de teclado (Ctrl+K). Dados neste aparelho; backup manual.';
             if (bannerActions) {
               bannerActions.innerHTML = `
-                <button onclick="openDeviceModal('mobile')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
+                <button onclick="openDeviceModal('mobile')" class="device-banner-cta px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center space-x-1.5 shrink-0 whitespace-nowrap">
                   <span>📲</span><span>Abrir no Celular</span>
                 </button>
                 <button onclick="openDeviceModal('pc')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition flex items-center space-x-1 shrink-0">

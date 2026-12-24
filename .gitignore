@@ -10,3 +10,6 @@ node_modules/
 .env*
 
 .bla-stage/
+# Build gerado no deploy (Vercel roda o buildCommand); dist commitado
+# ficou velho com nomes reais (bug 24/12) - nunca versionar.
+dist/

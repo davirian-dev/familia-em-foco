@@ -202,3 +202,20 @@ test('regressao: app publico usa placeholders, sem nomes de menores/familia nem 
   assert.ok(app.includes('Diário do Bebê'));
   assert.ok(app.includes('Carregar exemplos de projetos'));
 });
+
+/* ---------- bugs S23+ 24/12: cartao Instalar + rotulo generico ---------- */
+test('regressao S23: cartao Instalar nao encolhe botao nem sobrepoe o X', () => {
+  assert.ok(app.includes('#deviceBanner{flex-wrap:wrap'), 'banner sem flex-wrap (cartao nao quebra no celular)');
+  assert.ok(app.includes('.device-banner-main{flex:1 1 220px;min-width:0}'), 'coluna de texto sem min-width:0');
+  assert.ok(/\.device-banner-cta\{[^}]*min-height:44px/.test(app), 'CTA do banner sem alvo >=44px');
+  assert.ok(/\.device-banner-close\{[^}]*width:44px;height:44px/.test(app), 'X do banner sem alvo 44x44');
+  assert.ok(app.includes('@media(max-width:560px)') && app.includes('.device-banner-side{flex:1 1 100%'),
+    'celular: acoes nao descem pra segunda linha');
+  assert.ok(app.includes('class="device-banner-cta px-3.5'), 'botao Instalar sem classe propria');
+});
+
+test('regressao S23: rotulo do diario generico e dist fora do git', () => {
+  assert.ok(app.includes('Diário do Bebê'), 'rotulo generico sumiu do app');
+  assert.ok(!/Diário do Theo/.test(app), 'nome real voltou pro rotulo do app');
+  assert.ok(ler('.gitignore').includes('\ndist/'), 'dist/ fora do .gitignore (build velho com nomes reais volta)');
+});
