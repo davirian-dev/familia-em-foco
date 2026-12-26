@@ -2912,7 +2912,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <span>•</span>
           <a href="/termos.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500 transition-colors">Termos de Uso</a>
           <span>•</span>
-          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.8.6</span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Família em Foco v2.9.0</span>
         </div>
         <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Família em Foco • Gestão Familiar, Estudos & Crescimento. Todos os direitos reservados.</p>
       </footer>
@@ -3393,7 +3393,10 @@ text-decoration:none;padding:12px;margin:8px 0}
               <option value="weekly_3x">📅 3 Vezes por Semana</option>
               <option value="weekly_4x">🔥 4 Vezes por Semana</option>
               <option value="weekends">🌴 Finais de Semana</option>
-              <option value="custom">🎯 Personalizado</option>
+              <option value="weekdays_custom">🗓️ Dias da semana que eu escolher</option>
+              <option value="weekly_count">📅 Vezes por semana (eu escolho)</option>
+              <option value="monthly_days">🌙 Dia(s) do mês</option>
+              <option value="monthly_count">🌙 Vezes por mês</option>
             </select>
           </div>
           <div>
@@ -3407,8 +3410,37 @@ text-decoration:none;padding:12px;margin:8px 0}
           </div>
         </div>
 
+        <div id="ahab-dias-wrap" style="display:none">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Quais dias?</label>
+          <div class="flex flex-wrap gap-1.5">
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="1" checked> seg</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="2"> ter</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="3" checked> qua</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="4"> qui</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="5" checked> sex</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="6"> sáb</label>
+            <label class="px-2 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px"><input type="checkbox" class="ahab-dia" value="0"> dom</label>
+          </div>
+        </div>
+        <div id="ahab-count-wrap" style="display:none">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Quantas vezes?</label>
+          <input type="number" id="ahab-count" min="1" max="31" value="3" class="w-full px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold outline-none" style="min-height:44px">
+        </div>
+        <div id="ahab-mes-wrap" style="display:none">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Dia(s) do mês (ex.: 1, 15)</label>
+          <input type="text" id="ahab-mes" value="1" class="w-full px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold outline-none" style="min-height:44px">
+        </div>
+        <details>
+          <summary class="text-xs font-bold text-indigo-600 cursor-pointer" style="min-height:44px">Mais opções: meta mensurável e lembrete</summary>
+          <div class="grid grid-cols-3 gap-2 mt-2">
+            <label class="text-xs font-bold">Meta (ex.: 8)<input type="number" id="ahab-meta" min="0" placeholder="—" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>
+            <label class="text-xs font-bold">Unidade<input type="text" id="ahab-unidade" placeholder="copos, min" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>
+            <label class="text-xs font-bold">Lembrete<input type="time" id="ahab-lembrete" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Lembrete toca com o app aberto. Com o app fechado, quem lembra é o calendário: usa o botão 📅 no hábito pra baixar o .ics.</p>
+        </details>
         <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <button type="button" onclick="closeAdvancedHabitModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100">Cancelar</button>
+          <button type="button" onclick="closeAdvancedHabitModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100" style="min-height:44px">Cancelar</button>
           <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md">Salvar Hábito</button>
         </div>
       </form>
@@ -11354,6 +11386,7 @@ else setTimeout(init,600);
     if(grant>0){S.xp[attr]=(S.xp[attr]||0)+grant;d.per[attr]=(d.per[attr]||0)+grant;d.total+=grant;}
     save();render();return grant;}
   function fmtWhen(w){if(!w)return'';var d=new Date(w);return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+  window.familiaAddXp=addXp;
 
   function render(){
     var bars=document.getElementById('vidaXpBars');if(!bars)return;
@@ -12364,6 +12397,405 @@ html.dark .ff-status{color:#34d399}
     }
   }
   </script>
+
+<script>
+/* ===== Hábitos estilo Loop + Ciclo menstrual (v2.9.0, 26/12/2026) =====
+   Mecanismo adaptado do Loop Habit Tracker (open source GPLv3): agenda de
+   verdade, força que não zera por uma falta, mensurável com meta, arquivar,
+   lembrete por hábito. Nenhum código/texto copiado.
+   Ciclo: estimativa por calendário (ovulação ~14 dias antes da próxima
+   menstruação; janela fértil 5 dias antes + dia + 1 de margem). Fontes:
+   Ministério da Saúde, Caderno de Atenção Básica nº 26; FIGO/FEBRASGO
+   (ciclo usual 24–38 dias). Estimativa, não diagnóstico, não contraceptivo.
+   Dado do ciclo fica em chave local própria, fora de compartilhamento. */
+/*HABITOS_LOOP_PURE_START*/
+var FamiliaHabitos = (function () {
+  function parse(d) { var p = String(d).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(dt) { return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+  function addDays(d, n) { var dt = parse(d); dt.setDate(dt.getDate() + n); return fmt(dt); }
+  function diffDays(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
+
+  function dueOn(schedule, dateStr) {
+    if (!schedule) return true;
+    var dt = parse(dateStr);
+    if (schedule.kind === 'daily') return true;
+    if (schedule.kind === 'weekdays') return (schedule.days || []).indexOf(dt.getDay()) >= 0;
+    if (schedule.kind === 'monthlyDays') return (schedule.monthDays || []).indexOf(dt.getDate()) >= 0;
+    return true; // weeklyCount/monthlyCount: decidido por dueHabit com histórico
+  }
+  function doneOn(h, dateStr) {
+    var v = (h.history || {})[dateStr];
+    if (v == null) return false;
+    if (h.measure && h.measure.target > 0) return +v >= h.measure.target;
+    return !!v;
+  }
+  function weekStart(dateStr) { var dt = parse(dateStr); var dow = (dt.getDay() + 6) % 7; return addDays(dateStr, -dow); }
+  function countDoneBetween(h, from, to) {
+    var n = 0, d = from;
+    while (d <= to) { if (doneOn(h, d)) n++; d = addDays(d, 1); }
+    return n;
+  }
+  function dueHabit(h, dateStr) {
+    if (!h || h.archived) return false;
+    var s = h.schedule || { kind: 'daily' };
+    if (s.kind === 'weeklyCount') {
+      if (doneOn(h, dateStr)) return true;
+      return countDoneBetween(h, weekStart(dateStr), addDays(weekStart(dateStr), 6)) < (s.count || 1);
+    }
+    if (s.kind === 'monthlyCount') {
+      if (doneOn(h, dateStr)) return true;
+      var p = dateStr.split('-');
+      return countDoneBetween(h, p[0] + '-' + p[1] + '-01', p[0] + '-' + p[1] + '-31') < (s.count || 1);
+    }
+    return dueOn(s, dateStr);
+  }
+  /* Força 0–100: cada dia devido cumprido aproxima de 100, falta devida
+     afasta devagar; dia fora da agenda não mexe. Uma falta nunca zera. */
+  function strength(h, todayStr) {
+    var s = h.schedule || { kind: 'daily' };
+    var start = h.createdAt || Object.keys(h.history || {}).sort()[0] || todayStr;
+    if (start > todayStr) start = todayStr;
+    var score = 0, d = start, guard = 0;
+    while (d <= todayStr && guard++ < 3660) {
+      var devido = (s.kind === 'weeklyCount' || s.kind === 'monthlyCount')
+        ? true : dueOn(s, d);
+      if (devido) {
+        if (doneOn(h, d)) score += (100 - score) * 0.12;
+        else if (d < todayStr) score -= score * 0.04 + 0.5;
+      }
+      d = addDays(d, 1);
+    }
+    return Math.max(0, Math.min(100, Math.round(score)));
+  }
+  function migrate(h, todayStr) {
+    if (!h.schedule) {
+      var f = h.frequency || 'daily';
+      if (f === 'weekdays') h.schedule = { kind: 'weekdays', days: [1, 2, 3, 4, 5] };
+      else if (f === 'weekends') h.schedule = { kind: 'weekdays', days: [0, 6] };
+      else if (f === 'weekly_3x') h.schedule = { kind: 'weeklyCount', count: 3 };
+      else if (f === 'weekly_4x') h.schedule = { kind: 'weeklyCount', count: 4 };
+      else h.schedule = { kind: 'daily' };
+    }
+    if (!h.history || typeof h.history !== 'object') h.history = {};
+    if ((h.completedToday || h.done) && h.history[todayStr] == null) h.history[todayStr] = 1;
+    if (h.archived == null) h.archived = false;
+    if (!h.createdAt) h.createdAt = todayStr;
+    if (!Array.isArray(h.xpDates)) h.xpDates = [];
+    return h;
+  }
+  function scheduleLabel(s) {
+    if (!s) return 'Todo dia';
+    var nomes = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+    if (s.kind === 'daily') return 'Todo dia';
+    if (s.kind === 'weekdays') return (s.days || []).slice().sort().map(function (d) { return nomes[d]; }).join(' · ') || 'Dias escolhidos';
+    if (s.kind === 'weeklyCount') return (s.count || 1) + 'x por semana';
+    if (s.kind === 'monthlyDays') return 'Dia ' + (s.monthDays || []).join(', ') + ' do mês';
+    if (s.kind === 'monthlyCount') return (s.count || 1) + 'x por mês';
+    return 'Personalizado';
+  }
+  /* Ciclo: média dos intervalos registrados manda; sem histórico usa o
+     informado. Ovulação ~14 dias antes da próxima; janela fértil = 5 dias
+     antes da ovulação até 1 dia depois (margem). Irregular se variação
+     entre ciclos >= 10 dias ou média fora de 21–38. */
+  function cycleEstimate(c) {
+    var starts = (c.starts || []).filter(Boolean).slice().sort();
+    if (!starts.length) return null;
+    var intervals = [];
+    for (var i = 1; i < starts.length; i++) intervals.push(diffDays(starts[i - 1], starts[i]));
+    var avg = intervals.length
+      ? Math.round(intervals.reduce(function (a, b) { return a + b; }, 0) / intervals.length)
+      : Math.min(45, Math.max(15, +c.cycleLen || 28));
+    var periodLen = Math.min(10, Math.max(1, +c.periodLen || 5));
+    var last = starts[starts.length - 1];
+    var nextStart = addDays(last, avg);
+    var ovulation = addDays(nextStart, -14);
+    var spread = intervals.length ? Math.max.apply(null, intervals) - Math.min.apply(null, intervals) : 0;
+    return {
+      avgLen: avg, lastStart: last, nextStart: nextStart,
+      periodEnd: addDays(nextStart, periodLen - 1),
+      ovulation: ovulation,
+      fertileStart: addDays(ovulation, -5), fertileEnd: addDays(ovulation, 1),
+      irregular: spread >= 10 || avg < 21 || avg > 38, cycles: intervals.length
+    };
+  }
+  return { dueOn: dueOn, dueHabit: dueHabit, doneOn: doneOn, strength: strength,
+    migrate: migrate, scheduleLabel: scheduleLabel, cycleEstimate: cycleEstimate,
+    addDays: addDays, diffDays: diffDays, fmt: fmt, parse: parse };
+})();
+/*HABITOS_LOOP_PURE_END*/
+
+(function () {
+  var H = FamiliaHabitos;
+  function hoje() { var d = new Date(); return H.fmt(d); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function habitos() {
+    if (typeof state === 'undefined' || !Array.isArray(state.habits)) return [];
+    state.habits.forEach(function (h) { H.migrate(h, hoje()); });
+    return state.habits;
+  }
+  function salvar() { if (typeof saveState === 'function') saveState(); }
+
+  /* ---------- bloco Hoje + lista com força/mensurável/arquivar ---------- */
+  function linhaHabito(h, compacto) {
+    var t = hoje(), feito = H.doneOn(h, t), forca = H.strength(h, t);
+    var valor = (h.history || {})[t] || 0;
+    var acao = h.measure
+      ? '<span class="flex items-center gap-1 shrink-0">' +
+        '<button onclick="habitoMedir(\'' + h.id + '\',-1)" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 font-black" aria-label="Diminuir">−</button>' +
+        '<span class="text-xs font-black min-w-14 text-center">' + valor + '/' + h.measure.target + ' ' + esc(h.measure.unit || '') + '</span>' +
+        '<button onclick="habitoMedir(\'' + h.id + '\',1)" class="w-11 h-11 rounded-xl bg-indigo-600 text-white font-black" aria-label="Aumentar">+</button></span>'
+      : '<button onclick="toggleHabit(\'' + h.id + '\')" class="w-11 h-11 shrink-0 rounded-xl text-xl ' + (feito ? 'bg-emerald-100 dark:bg-emerald-950' : 'bg-slate-100 dark:bg-slate-800') + '" aria-label="Marcar hábito" style="min-height:44px">' + (feito ? '✅' : '⚪') + '</button>';
+    return '<div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">' +
+      acao +
+      '<div class="flex-1 min-w-0"><p class="text-sm font-bold truncate ' + (feito ? 'line-through opacity-60' : '') + '">' + esc(h.title) + '</p>' +
+      '<p class="text-[11px] text-slate-400">' + esc(H.scheduleLabel(h.schedule)) + (h.reminder ? ' · 🔔 ' + esc(h.reminder) : '') + ' · força ' + forca + '%</p>' +
+      '<div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-1 overflow-hidden"><div class="h-full bg-indigo-500" style="width:' + forca + '%"></div></div></div>' +
+      (compacto ? '' :
+        '<span class="flex flex-col shrink-0">' +
+        '<button onclick="habitoIcs(\'' + h.id + '\')" class="px-2 text-xs font-bold text-slate-400" style="min-height:44px;min-width:44px" title="Lembrete no calendário (.ics)">📅</button>' +
+        '<button onclick="habitoArquivar(\'' + h.id + '\')" class="px-2 text-xs font-bold text-slate-400" style="min-height:44px;min-width:44px" title="' + (h.archived ? 'Desarquivar' : 'Arquivar/pausar') + '">' + (h.archived ? '↩️' : '🗄️') + '</button></span>') +
+      '</div>';
+  }
+  function renderHoje() {
+    var box = document.getElementById('habitosHojeBox');
+    if (!box) return;
+    var t = hoje();
+    var devidos = habitos().filter(function (h) { return H.dueHabit(h, t); });
+    box.innerHTML = '<div class="flex items-center justify-between gap-2"><h4 class="font-bold text-base">🎯 Hábitos de hoje</h4>' +
+      '<button onclick="navigate(\'habits-goals\')" class="px-3 text-xs font-bold text-indigo-600" style="min-height:44px">Ver todos</button></div>' +
+      (devidos.length ? '<div class="space-y-2 mt-2">' + devidos.map(function (h) { return linhaHabito(h, true); }).join('') + '</div>'
+        : '<p class="text-sm text-slate-400 mt-1">Nenhum hábito devido hoje. Dia fora da agenda não pune — descansa sem culpa.</p>');
+  }
+  var renderHabitsOriginal = window.renderHabits;
+  window.renderHabits = function () {
+    var container = document.getElementById('habitsList');
+    if (!container) { if (renderHabitsOriginal) renderHabitsOriginal(); return; }
+    var lista = habitos().filter(function (h) {
+      return typeof state === 'undefined' || !state.habitFilter || state.habitFilter === 'all' || h.memberId === state.habitFilter;
+    });
+    var ativos = lista.filter(function (h) { return !h.archived; });
+    var arquivados = lista.filter(function (h) { return h.archived; });
+    container.innerHTML =
+      (ativos.length ? ativos.map(function (h) { return linhaHabito(h, false); }).join('')
+        : '<div class="p-6 text-center text-xs text-slate-400">Nenhum hábito ativo. Cria o primeiro em “Novo Hábito” — nome, quando, pronto.</div>') +
+      (arquivados.length ? '<p class="text-xs font-black text-slate-400 pt-2">Arquivados/pausados (histórico guardado)</p>' +
+        arquivados.map(function (h) { return linhaHabito(h, false); }).join('') : '');
+    renderHoje();
+  };
+  function pontuar(h) {
+    var t = hoje();
+    if (H.doneOn(h, t) && h.xpDates.indexOf(t) < 0) {
+      h.xpDates.push(t);
+      if (typeof window.familiaAddXp === 'function') window.familiaAddXp('disciplina', 5);
+    }
+  }
+  window.toggleHabit = function (id) {
+    var h = habitos().filter(function (x) { return x.id === id; })[0];
+    if (!h) return;
+    var t = hoje();
+    if (H.doneOn(h, t)) delete h.history[t]; else h.history[t] = 1;
+    h.done = h.completedToday = H.doneOn(h, t);
+    h.streak = H.strength(h, t);
+    pontuar(h); salvar(); window.renderHabits();
+  };
+  window.habitoMedir = function (id, delta) {
+    var h = habitos().filter(function (x) { return x.id === id; })[0];
+    if (!h) return;
+    var t = hoje();
+    h.history[t] = Math.max(0, (+h.history[t] || 0) + delta);
+    if (!h.history[t]) delete h.history[t];
+    h.done = h.completedToday = H.doneOn(h, t);
+    pontuar(h); salvar(); window.renderHabits();
+  };
+  window.habitoArquivar = function (id) {
+    var h = habitos().filter(function (x) { return x.id === id; })[0];
+    if (!h) return;
+    h.archived = !h.archived; salvar(); window.renderHabits();
+    if (typeof showToast === 'function') showToast(h.archived ? 'Hábito arquivado — histórico guardado, sem culpa.' : 'Hábito de volta à rotina.', '🗄️');
+  };
+
+  /* ---------- .ics honesto (quem lembra com app fechado é o calendário) ---------- */
+  function baixarIcs(nome, conteudo) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([conteudo], { type: 'text/calendar' }));
+    a.download = nome; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function icsData(dateStr, hora) {
+    return dateStr.replace(/-/g, '') + 'T' + (hora || '09:00').replace(':', '') + '00';
+  }
+  window.habitoIcs = function (id) {
+    var h = habitos().filter(function (x) { return x.id === id; })[0];
+    if (!h) return;
+    var s = h.schedule || { kind: 'daily' }, rrule = 'RRULE:FREQ=DAILY';
+    var dias = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+    if (s.kind === 'weekdays') rrule = 'RRULE:FREQ=WEEKLY;BYDAY=' + (s.days || []).map(function (d) { return dias[d]; }).join(',');
+    else if (s.kind === 'weeklyCount') rrule = 'RRULE:FREQ=WEEKLY;COUNT=' + (52 * (s.count || 1));
+    else if (s.kind === 'monthlyDays') rrule = 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + (s.monthDays || []).join(',');
+    else if (s.kind === 'monthlyCount') rrule = 'RRULE:FREQ=MONTHLY;COUNT=24';
+    baixarIcs('habito.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Familia em Foco//Habitos//PT-BR',
+      'BEGIN:VEVENT', 'UID:' + h.id + '@familia-em-foco', 'DTSTART:' + icsData(hoje(), h.reminder),
+      rrule, 'SUMMARY:Hábito: ' + String(h.title).replace(/[\n,;]/g, ' '),
+      'DESCRIPTION:Lembrete do Família em Foco (' + H.scheduleLabel(s) + ').',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+    if (typeof showToast === 'function') showToast('Arquivo .ics baixado: abre no calendário do celular pra lembrar com o app fechado.', '📅');
+  };
+
+  /* ---------- lembrete local por hábito (app aberto; sem fingir push) ---------- */
+  function checarLembretes() {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var agora = new Date();
+    var hhmm = String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
+    habitos().forEach(function (h) {
+      if (h.reminder !== hhmm || !H.dueHabit(h, hoje()) || H.doneOn(h, hoje())) return;
+      var chave = 'familia_lembrete_' + h.id + '_' + hoje();
+      try {
+        if (localStorage.getItem(chave)) return;
+        localStorage.setItem(chave, '1');
+        new Notification('Hábito de hoje: ' + h.title, { body: H.scheduleLabel(h.schedule) + ' · força ' + H.strength(h, hoje()) + '%' });
+      } catch (e) {}
+    });
+  }
+  setInterval(checarLembretes, 60000);
+
+  /* ---------- criar hábito: nome → quando → pronto (+ mais opções) ---------- */
+  window.handleHabitFreqChange = function (val) {
+    ['ahab-dias-wrap', 'ahab-count-wrap', 'ahab-mes-wrap'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.style.display = 'none';
+    });
+    var mostrar = { weekdays_custom: 'ahab-dias-wrap', weekly_count: 'ahab-count-wrap', monthly_count: 'ahab-count-wrap', monthly_days: 'ahab-mes-wrap' }[val];
+    if (mostrar) document.getElementById(mostrar).style.display = '';
+  };
+  window.saveAdvancedHabit = function (e) {
+    if (e) e.preventDefault();
+    var titulo = (document.getElementById('ahab-title').value || '').trim();
+    if (!titulo) return;
+    var freq = document.getElementById('ahab-freq').value;
+    var cat = document.getElementById('ahab-cat').value;
+    var schedule;
+    if (freq === 'weekdays') schedule = { kind: 'weekdays', days: [1, 2, 3, 4, 5] };
+    else if (freq === 'weekends') schedule = { kind: 'weekdays', days: [0, 6] };
+    else if (freq === 'weekdays_custom') {
+      var dias = Array.prototype.slice.call(document.querySelectorAll('.ahab-dia:checked')).map(function (c) { return +c.value; });
+      schedule = { kind: 'weekdays', days: dias.length ? dias : [1, 3, 5] };
+    }
+    else if (freq === 'weekly_3x') schedule = { kind: 'weeklyCount', count: 3 };
+    else if (freq === 'weekly_4x') schedule = { kind: 'weeklyCount', count: 4 };
+    else if (freq === 'weekly_count') schedule = { kind: 'weeklyCount', count: Math.min(7, Math.max(1, +document.getElementById('ahab-count').value || 3)) };
+    else if (freq === 'monthly_days') {
+      var md = (document.getElementById('ahab-mes').value || '1').split(/[,\s]+/).map(Number).filter(function (n) { return n >= 1 && n <= 31; });
+      schedule = { kind: 'monthlyDays', monthDays: md.length ? md : [1] };
+    }
+    else if (freq === 'monthly_count') schedule = { kind: 'monthlyCount', count: Math.min(31, Math.max(1, +document.getElementById('ahab-count').value || 1)) };
+    else schedule = { kind: 'daily' };
+    var meta = +document.getElementById('ahab-meta').value || 0;
+    var unidade = (document.getElementById('ahab-unidade').value || '').trim();
+    var lembrete = document.getElementById('ahab-lembrete').value || null;
+    if (typeof state !== 'undefined') {
+      if (!Array.isArray(state.habits)) state.habits = [];
+      state.habits.push(H.migrate({
+        id: 'hab-' + Date.now(), title: titulo, category: cat,
+        member: state.members && state.members[0] ? state.members[0].name : 'Você',
+        schedule: schedule, history: {}, archived: false, createdAt: hoje(),
+        measure: meta > 0 ? { unit: unidade || 'vezes', target: meta } : null,
+        reminder: lembrete, streak: 0, done: false, completedToday: false
+      }, hoje()));
+    }
+    salvar();
+    if (typeof closeAdvancedHabitModal === 'function') closeAdvancedHabitModal();
+    window.renderHabits();
+    if (typeof showToast === 'function') showToast('Hábito criado: ' + H.scheduleLabel(schedule) + '. Força sobe com constância, falta não zera.', '🎯');
+  };
+
+  /* ---------- ciclo menstrual (local, fora de compartilhamento) ---------- */
+  var CICLO_KEY = 'familia_ciclo_v1';
+  function cicloLer() {
+    try { var c = JSON.parse(localStorage.getItem(CICLO_KEY) || 'null'); if (c && Array.isArray(c.starts)) return c; } catch (e) {}
+    return { starts: [], cycleLen: 28, periodLen: 5, remindDays: 2 };
+  }
+  function cicloSalvar(c) { try { localStorage.setItem(CICLO_KEY, JSON.stringify(c)); } catch (e) {} }
+  function dataBR(d) { var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function renderCiclo() {
+    var box = document.getElementById('cicloBox');
+    if (!box) return;
+    var c = cicloLer(), est = H.cycleEstimate(c);
+    var html = '<div class="flex items-center justify-between gap-2 flex-wrap"><h4 class="font-bold text-base">🌸 Ciclo menstrual</h4>' +
+      '<span class="text-[11px] font-bold px-2 py-1 rounded-full bg-pink-100 dark:bg-pink-950 text-pink-700 dark:text-pink-300">só neste aparelho</span></div>' +
+      '<p class="text-xs text-slate-500 mt-1">Estimativa por calendário pra se organizar. <b>Não é diagnóstico e não é método contraceptivo</b> — ciclo varia, e janela fértil de app não evita gravidez.</p>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">' +
+      '<label class="text-xs font-bold">1º dia da última menstruação<input type="date" id="cicloInicio" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>' +
+      '<label class="text-xs font-bold">Duração média do ciclo (dias)<input type="number" id="cicloLen" min="15" max="45" value="' + c.cycleLen + '" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>' +
+      '<label class="text-xs font-bold">Dias de menstruação<input type="number" id="cicloPeriodo" min="1" max="10" value="' + c.periodLen + '" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label>' +
+      '<label class="text-xs font-bold">Lembrar quantos dias antes<input type="number" id="cicloLembrete" min="0" max="7" value="' + c.remindDays + '" class="w-full mt-1 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" style="min-height:44px"></label></div>' +
+      '<div class="flex flex-wrap gap-2 mt-3">' +
+      '<button onclick="cicloRegistrar()" class="px-4 rounded-xl bg-pink-600 text-white text-xs font-bold" style="min-height:44px">Registrar início</button>' +
+      '<button onclick="cicloIcs()" class="px-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold" style="min-height:44px">📅 Lembrete no calendário (.ics)</button></div>';
+    if (est) {
+      html += '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center">' +
+        [['Próxima menstruação (estimativa)', dataBR(est.nextStart) + ' a ' + dataBR(est.periodEnd)],
+         ['Ovulação provável', dataBR(est.ovulation)],
+         ['Janela fértil estimada', dataBR(est.fertileStart) + ' a ' + dataBR(est.fertileEnd)],
+         ['Média usada', est.avgLen + ' dias' + (est.cycles ? ' (' + est.cycles + ' ciclo(s) registrado(s))' : '')]
+        ].map(function (x) {
+          return '<div class="p-3 rounded-2xl bg-pink-50 dark:bg-pink-950/30 border border-pink-100 dark:border-pink-900/50"><p class="text-[11px] font-bold text-slate-400">' + x[0] + '</p><p class="text-sm font-black mt-1">' + x[1] + '</p></div>';
+        }).join('') + '</div>';
+      if (est.irregular) html += '<p class="text-xs font-bold text-amber-600 mt-2">⚠️ Teus ciclos registrados variam bastante: a estimativa fica menos confiável. Se isso se repetir, vale conversar com ginecologista/UBS.</p>';
+      html += '<p class="text-xs text-slate-400 mt-2">Registrados: ' + c.starts.slice().sort().map(dataBR).join(' · ') + '</p>';
+    } else {
+      html += '<p class="text-sm text-slate-400 mt-3">Registra o 1º dia da última menstruação pra ver a estimativa. Com mais registros, a média fica mais tua.</p>';
+    }
+    html += '<p class="text-[11px] text-slate-400 mt-3">Procura profissional de saúde se houver dor forte, sangramento muito intenso ou fora do ciclo, atraso com sintomas, ou ciclo repetidamente menor que 21 ou maior que 38 dias. Estes dados ficam só neste aparelho: não entram em compartilhamento nem saem daqui sem tu exportares.</p>';
+    box.innerHTML = html;
+  }
+  window.cicloRegistrar = function () {
+    var inicio = document.getElementById('cicloInicio').value;
+    var c = cicloLer();
+    c.cycleLen = Math.min(45, Math.max(15, +document.getElementById('cicloLen').value || 28));
+    c.periodLen = Math.min(10, Math.max(1, +document.getElementById('cicloPeriodo').value || 5));
+    c.remindDays = Math.min(7, Math.max(0, +document.getElementById('cicloLembrete').value || 0));
+    if (inicio && c.starts.indexOf(inicio) < 0) c.starts.push(inicio);
+    cicloSalvar(c); renderCiclo();
+    if (typeof showToast === 'function') showToast(inicio ? 'Início registrado. Estimativa atualizada.' : 'Preferências do ciclo salvas.', '🌸');
+  };
+  window.cicloIcs = function () {
+    var c = cicloLer(), est = H.cycleEstimate(c);
+    if (!est) { if (typeof showToast === 'function') showToast('Registra um início primeiro pra gerar o lembrete.', '🌸'); return; }
+    var quando = H.addDays(est.nextStart, -(c.remindDays || 0));
+    baixarIcs('ciclo-lembrete.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Familia em Foco//Ciclo//PT-BR',
+      'BEGIN:VEVENT', 'UID:ciclo-' + est.nextStart + '@familia-em-foco',
+      'DTSTART:' + icsData(quando, '09:00'),
+      'SUMMARY:Estimativa de menstruação em ' + dataBR(est.nextStart),
+      'DESCRIPTION:Estimativa por calendário do Família em Foco. Não é diagnóstico nem método contraceptivo.',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+  };
+
+  /* ---------- monta bloco Hoje + cartão do ciclo ---------- */
+  function montar() {
+    var dash = document.getElementById('tab-dashboard');
+    if (dash && !document.getElementById('habitosHojeBox')) {
+      var box = document.createElement('div');
+      box.id = 'habitosHojeBox';
+      box.className = 'bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm';
+      dash.insertBefore(box, dash.children[1] || null);
+    }
+    var secao = document.getElementById('tab-habits-goals');
+    if (secao && !document.getElementById('cicloBox')) {
+      var ciclo = document.createElement('div');
+      ciclo.id = 'cicloBox';
+      ciclo.className = 'bg-white dark:bg-slate-900 rounded-3xl p-5 border border-pink-200 dark:border-pink-900/60 shadow-sm';
+      var lista = document.getElementById('habitsList');
+      var cartao = lista ? lista.closest('.bg-white, .dark\\:bg-slate-900') : null;
+      if (cartao && cartao.parentNode === secao) secao.insertBefore(ciclo, cartao.nextSibling);
+      else secao.appendChild(ciclo);
+    }
+    habitos(); renderHoje(); renderCiclo();
+    if (document.getElementById('habitsList')) window.renderHabits();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
+  else montar();
+  window.renderCicloFamilia = renderCiclo;
+})();
+</script>
 
 </body>
 </html>

@@ -281,3 +281,89 @@ test('som de toque: toggle header, chave fora do save, sem PIN/campos', () => {
   store.familiaSomToque = 'off';
   assert.equal(ctx.__ligado(), false, 'off nao respeitado');
 });
+
+/* ---------- habitos estilo Loop + ciclo (v2.9.0) ---------- */
+function carregarHabitosCiclo() {
+  const codigo = trecho('/*HABITOS_LOOP_PURE_START*/', '/*HABITOS_LOOP_PURE_END*/');
+  const ctx = { console, Date, Math, String, Object, Array, Number, JSON };
+  vm.createContext(ctx);
+  vm.runInContext(codigo + '\nthis.__H = FamiliaHabitos;', ctx);
+  return ctx.__H;
+}
+
+test('habitos: agenda diaria/semanal/mensal sabe o dia devido', () => {
+  const H = carregarHabitosCiclo();
+  // 2026-12-26 e sabado; 2026-12-28 segunda
+  assert.equal(H.dueOn({ kind: 'daily' }, '2026-12-26'), true);
+  assert.equal(H.dueOn({ kind: 'weekdays', days: [1, 3, 5] }, '2026-12-28'), true);
+  assert.equal(H.dueOn({ kind: 'weekdays', days: [1, 3, 5] }, '2026-12-26'), false);
+  assert.equal(H.dueOn({ kind: 'monthlyDays', monthDays: [1, 15] }, '2027-01-15'), true);
+  assert.equal(H.dueOn({ kind: 'monthlyDays', monthDays: [1, 15] }, '2027-01-16'), false);
+  // Nx/semana: devido enquanto nao bateu a meta da semana (seg-dom)
+  const h3 = { schedule: { kind: 'weeklyCount', count: 3 }, history: { '2026-12-21': 1, '2026-12-23': 1 } };
+  assert.equal(H.dueHabit(h3, '2026-12-26'), true, '2/3 na semana ainda deve');
+  h3.history['2026-12-25'] = 1;
+  assert.equal(H.dueHabit(h3, '2026-12-26'), false, '3/3 na semana nao deve mais');
+  // mensal Nx: meta do mes
+  const hm = { schedule: { kind: 'monthlyCount', count: 2 }, history: { '2026-12-02': 1 } };
+  assert.equal(H.dueHabit(hm, '2026-12-26'), true);
+  hm.history['2026-12-20'] = 1;
+  assert.equal(H.dueHabit(hm, '2026-12-26'), false);
+  assert.equal(H.dueHabit({ schedule: { kind: 'daily' }, archived: true, history: {} }, '2026-12-26'), false, 'arquivado nao deve');
+});
+
+test('habitos: forca sobe com repeticao e nao zera por uma falta', () => {
+  const H = carregarHabitosCiclo();
+  const hist = {};
+  for (let d = 1; d <= 20; d++) hist['2026-12-' + String(d).padStart(2, '0')] = 1;
+  const forte = H.strength({ schedule: { kind: 'daily' }, history: hist, createdAt: '2026-12-01' }, '2026-12-20');
+  assert.ok(forte >= 70, `20 dias seguidos devia ser forte, veio ${forte}`);
+  const aposFalta = H.strength({ schedule: { kind: 'daily' }, history: hist, createdAt: '2026-12-01' }, '2026-12-22');
+  assert.ok(aposFalta > 50, `uma falta zerou/derrubou demais: ${aposFalta}`);
+  assert.ok(aposFalta < forte, 'falta devia enfraquecer um pouco');
+  // dia fora da agenda nao pune
+  const seg = { schedule: { kind: 'weekdays', days: [1] }, history: { '2026-12-21': 1 }, createdAt: '2026-12-21' };
+  assert.equal(H.strength(seg, '2026-12-27'), H.strength(seg, '2026-12-21'), 'dia fora da agenda puniu');
+});
+
+test('habitos: mensuravel so completa na meta e migracao preserva legado', () => {
+  const H = carregarHabitosCiclo();
+  const agua = { measure: { unit: 'copos', target: 8 }, history: { '2026-12-26': 5 } };
+  assert.equal(H.doneOn(agua, '2026-12-26'), false);
+  agua.history['2026-12-26'] = 8;
+  assert.equal(H.doneOn(agua, '2026-12-26'), true);
+  const legado = H.migrate({ id: 'x', title: 'Ler', frequency: 'weekly_3x', streak: 4, completedToday: true }, '2026-12-26');
+  assert.equal(legado.schedule.kind, 'weeklyCount');
+  assert.equal(legado.schedule.count, 3);
+  assert.equal(legado.history['2026-12-26'], 1, 'completedToday legado perdido');
+  assert.equal(legado.archived, false);
+  const legado2 = H.migrate({ id: 'y', title: 'Treino', frequency: 'weekdays', streak: 2 }, '2026-12-26');
+  assert.deepEqual([...legado2.schedule.days], [1, 2, 3, 4, 5]);
+});
+
+test('ciclo: estimativa com virada de mes/ano e media do historico', () => {
+  const H = carregarHabitosCiclo();
+  const e = H.cycleEstimate({ starts: ['2026-12-10'], cycleLen: 28, periodLen: 5 });
+  assert.equal(e.nextStart, '2027-01-07');
+  assert.equal(e.ovulation, '2026-12-24', 'ovulacao ~14 dias antes da proxima');
+  assert.equal(e.fertileStart, '2026-12-19');
+  assert.equal(e.fertileEnd, '2026-12-25');
+  assert.equal(e.periodEnd, '2027-01-11');
+  // historico manda na media: ciclos de 30 e 32 -> media 31
+  const e2 = H.cycleEstimate({ starts: ['2026-10-01', '2026-10-31', '2026-12-02'], cycleLen: 28, periodLen: 4 });
+  assert.equal(e2.avgLen, 31);
+  assert.equal(e2.nextStart, '2027-01-02');
+  // irregular: variacao grande sinaliza incerteza
+  const e3 = H.cycleEstimate({ starts: ['2026-09-01', '2026-09-25', '2026-11-05'], cycleLen: 28, periodLen: 5 });
+  assert.equal(e3.irregular, true);
+  assert.equal(H.cycleEstimate({ starts: [], cycleLen: 28, periodLen: 5 }), null);
+});
+
+test('ciclo/habitos: avisos honestos e dado local fora de compartilhamento', () => {
+  assert.ok(/não é método contraceptivo/i.test(app), 'aviso contraceptivo sumiu');
+  assert.ok(/não é diagnóstico/i.test(app), 'aviso diagnostico sumiu');
+  assert.ok(app.includes('familia_ciclo_v1'), 'ciclo sem chave local propria');
+  assert.ok(!/allowed\.ciclo|perms\[.ciclo.\]|'ciclo',/.test(app), 'ciclo entrou no compartilhamento');
+  assert.ok(app.includes('v2.9.0'), 'versao nao subiu pra 2.9.0');
+  assert.ok(app.includes('min-height:44px'), 'alvo 44px do bloco hoje sumiu');
+});
