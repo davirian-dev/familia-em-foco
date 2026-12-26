@@ -367,3 +367,25 @@ test('ciclo/habitos: avisos honestos e dado local fora de compartilhamento', () 
   assert.ok(app.includes('v2.9.0'), 'versao nao subiu pra 2.9.0');
   assert.ok(app.includes('min-height:44px'), 'alvo 44px do bloco hoje sumiu');
 });
+
+/* ---------- correcao 26/12/2026 (grupo E) ---------- */
+test('correcao E: aba Apoio Financeiro oculta, sem PRO, versao unica, CSP ativa', () => {
+  // Ocultacao reversivel: conteudo segue no codigo, nav/tab fora da tela e
+  // navigate('developer') cai no dashboard (ultima aba salva nao abre vazio).
+  assert.ok(app.includes('#nav-developer,#tab-developer'), 'CSS que oculta aba Pix sumiu');
+  assert.ok(app.includes("if (tabId === 'developer') tabId = 'dashboard'"), 'redirect da aba oculta sumiu');
+  assert.ok(app.includes('id="tab-developer"'), 'conteudo da aba foi apagado (era so ocultar)');
+  assert.ok(!app.includes('Família em Foco PRO'), 'relatorio ainda diz PRO');
+  assert.ok(!app.includes('Versão 2.8.6'), 'badge de versao velho voltou');
+  assert.ok(app.includes('Versão 2.9.0') && app.includes('Família em Foco v2.9.0'), 'versao visivel nao e 2.9.0');
+  const home = ler('index.html');
+  assert.ok(!home.includes('na memória, O APK'), 'typo FAQ voltou');
+  assert.ok(home.includes('na memória. O APK'), 'FAQ corrigido sumiu');
+  const vercel = JSON.parse(ler('vercel.json'));
+  const hs = Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value]));
+  assert.equal(hs['Content-Security-Policy'], "object-src 'none'; base-uri 'self'; frame-ancestors 'self'");
+  assert.equal(hs['Access-Control-Allow-Origin'], 'https://familia.davirian.live');
+  assert.ok(hs['Content-Security-Policy-Report-Only'], 'report-only de monitoramento sumiu');
+  const bla = ler('scripts/bla-beacon.mjs');
+  assert.ok(bla.includes('dist/index.html,dist/privacidade.html,dist/termos.html'), 'BLA voltou pras paginas estaticas');
+});

@@ -742,7 +742,7 @@ window.appAlert=function(message){
             <div class="space-y-3 max-w-2xl">
               <div class="flex flex-wrap items-center gap-2">
                 <span id="appCoverEditionBadge" class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-black text-[11px] tracking-wide uppercase flex items-center gap-1.5 shadow-xs">
-                  <span>✨</span> Família em Foco • Versão 2.8.6
+                  <span>✨</span> Família em Foco • Versão 2.9.0
                 </span>
                 <span id="appCoverDeviceBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs">
                   ✓ Multi-dispositivo (Web • Celular • Tablet)
@@ -5163,7 +5163,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     }
 
     // NAVEGAÇÃO
-    function navigate(tabId, bypassPin = false) { try { localStorage.setItem('family_app_last_tab', tabId); } catch(e) {}
+    function navigate(tabId, bypassPin = false) { if (tabId === 'developer') tabId = 'dashboard'; /* aba Apoio Financeiro oculta: fora de venda/nuvem pausada */ try { localStorage.setItem('family_app_last_tab', tabId); } catch(e) {}
       // Proteger abas sensíveis (como finanças da casa) se estiver trancado
       if (tabId === 'finances' && !isAdminUnlocked && !bypassPin) {
         openAdminPinModal(() => navigate('finances', true), 'Finanças da Casa', 'Digite o PIN para visualizar saldos');
@@ -9336,7 +9336,7 @@ text-decoration:none;padding:12px;margin:8px 0}
             </div>
             <div style="text-align: right;">
               <strong>Data de Emissão:</strong> ${new Date().toLocaleDateString('pt-BR')}<br>
-              <strong>Aplicativo:</strong> Família em Foco PRO
+              <strong>Aplicativo:</strong> Família em Foco
             </div>
           </div>
 
@@ -9413,7 +9413,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           </table>
 
           <div class="footer">
-            Relatório gerado pelo aplicativo Família em Foco PRO • Suporte: Davi Rian (linktr.ee/daviriann)
+            Relatório gerado pelo aplicativo Família em Foco • Suporte: Davi Rian (linktr.ee/daviriann)
           </div>
         
 
@@ -10375,7 +10375,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       } else {
         titleElem.innerHTML = `Família em Foco <span class="text-indigo-400 text-2xl sm:text-3xl font-light block sm:inline">• Gestão & Crescimento</span>`;
         subtitleElem.innerHTML = `O ecossistema definitivo para organizar a rotina familiar, faculdade dos pais, educação escolar dos filhos e finanças inteligentes.`;
-        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.8.6`;
+        if (badgeElem) badgeElem.innerHTML = `<span>✨</span> Família em Foco • Versão 2.9.0`;
       }
 
       badgesContainer.innerHTML = (state.members || []).map(m => `
@@ -11757,6 +11757,11 @@ else setTimeout(init,600);
   /* Limpeza Premium/PRO: app pessoal, sem venda — botões e modal de upgrade fora da tela */
   button[onclick*="openUpgradeModal"],div[onclick*="openUpgradeModal"]{display:none!important}
   #upgradeModal{display:none!important}
+  /* Apoio Financeiro/PIX oculto (26/12/2026): app pessoal fora de venda,
+     nuvem pausada — custos de nuvem e botoes Pix/Admin nao vao pra tela.
+     Conteudo segue no codigo; reverter e tirar estas regras + o redirect
+     em navigate(). */
+  #nav-developer,#tab-developer,button[onclick*="navigate('developer')"]{display:none!important}
 </style>
 <script>
 (function(){

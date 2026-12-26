@@ -26,7 +26,9 @@ try {
     '--intensity', 'balanced', '--seed', seed,
     // sw.js/workbox fora: service worker endurecido arrisca push/offline e
     // nao guarda segredo (so logica de cache). Tradeoff assumido.
-    '--exclude', 'dist/sw.js,dist/workbox-*.js,dist/vendor/*.js'],
+    // Home/legais fora (26/12/2026): pagina estatica sem segredo nao paga
+    // ~90% de BLA no celular fraco; o app (app.html) segue endurecido.
+    '--exclude', 'dist/sw.js,dist/workbox-*.js,dist/vendor/*.js,dist/index.html,dist/privacidade.html,dist/termos.html'],
     { stdio: 'inherit', timeout: 25 * 60 * 1000 });
   status = r.status ?? 1;
   console.log(`[bla-beacon] BLA balanced exit=${status} em ${((Date.now() - t0) / 1000).toFixed(1)}s`);
