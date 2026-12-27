@@ -228,6 +228,7 @@ footer{padding:44px 0 124px;color:var(--muted);font-size:.98rem}
 (function(){document.documentElement.classList.add('js');var els=document.querySelectorAll('.reveal');
 if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+setTimeout(function(){els.forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight){e.classList.add('in');io.unobserve(e);}});},1200);
 els.forEach(function(e){io.observe(e)});})();
 </script>
 <!-- ecossistema: funil entrou -> cta_click (GTM/dataLayer existente) -->
