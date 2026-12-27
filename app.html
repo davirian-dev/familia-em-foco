@@ -366,7 +366,7 @@ window.appAlert=function(message){
           </button>
 
           <!-- Dropdown Menu Flutuante -->
-          <div id="memberDropdownMenu" class="hidden absolute top-full right-0 sm:left-0 mt-2 w-64 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-2 border-indigo-300 dark:border-indigo-800 rounded-3xl p-2 shadow-2xl z-50 animate-fade-in space-y-1">
+          <div id="memberDropdownMenu" class="hidden fixed sm:absolute top-16 sm:top-full left-3 right-3 sm:left-0 sm:right-auto mt-1 sm:mt-2 sm:w-64 bg-white dark:bg-slate-900 border-2 border-indigo-300 dark:border-indigo-700 rounded-3xl p-2 shadow-2xl z-50 animate-fade-in space-y-1">
             <div class="px-3 py-1.5 border-b border-indigo-100 dark:border-slate-800 text-[10px] font-black uppercase tracking-wider text-indigo-500">
               Alternar Usuário Ativo
             </div>
@@ -619,14 +619,14 @@ window.appAlert=function(message){
         </div>
 
         <!-- DESTAQUE DIRETO: APOIE O DESENVOLVEDOR -->
-        <button onclick="navigate('developer')" id="nav-developer" class="nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left text-sm transition-all bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60 shadow-xs">
-          <span class="text-base">💰</span>
+        <button onclick="navigate('developer')" id="nav-developer" class="nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left text-sm transition-all bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700/60 shadow-xs">
+          <span class="text-base">💚</span>
           <div class="flex-1 min-w-0">
             <div class="font-bold flex items-center justify-between text-xs">
-              <span class="truncate">Apoio Financeiro</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider animate-pulse">PIX 💸</span>
+              <span class="truncate">Apoio ao Projeto</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider">Opcional</span>
             </div>
-            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Ajude o dev via PIX</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Doação voluntária</div>
           </div>
         </button>
 
@@ -678,40 +678,35 @@ window.appAlert=function(message){
         </div>
       </div>
 
-      <!-- ================= HUBS 5 ABAS (Hoje/Corpo/Mente/Vida/Família) ================= -->
+      <!-- ================= HUBS 5 ABAS (Hoje/Corpo/Mente/Vida/Família) — Enxugado sem cards duplicados ================= -->
       <section id="tab-hub-corpo" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="💪 Corpo">
-        <div class="hub-head"><h2>💪 Corpo</h2><p>Treino, medidas e saúde da família num lugar só.</p></div>
+        <div class="hub-head"><h2>💪 Corpo</h2><p>Treino, medidas e biometria num lugar só.</p></div>
         <div class="hub-grid">
         <button type="button" class="hub-card" data-hub-card="fitness" onclick="navigate('fitness')"><span class="hub-toggle" data-hub-toggle="fitness" role="button" tabindex="0" aria-label="Mostrar ou esconder Treino, Medidas & Fit">ocultar</span><span class="hub-icone" aria-hidden="true">🏋️</span><strong>Treino, Medidas & Fit</strong><span>Fichas, treino do dia e medidas</span></button>
         <button type="button" class="hub-card" data-hub-card="members" onclick="navigate('members')"><span class="hub-toggle" data-hub-toggle="members" role="button" tabindex="0" aria-label="Mostrar ou esconder Membros & IMC">ocultar</span><span class="hub-icone" aria-hidden="true">📏</span><strong>Membros & IMC</strong><span>Peso, altura e IMC de cada um</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida-nutricao" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-nutricao" role="button" tabindex="0" aria-label="Mostrar ou esconder Nutrição">ocultar</span><span class="hub-icone" aria-hidden="true">🥗</span><strong>Nutrição</strong><span>Código de barras e macros na Minha Evolução</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida-passos" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-passos" role="button" tabindex="0" aria-label="Mostrar ou esconder Passos & relógio">ocultar</span><span class="hub-icone" aria-hidden="true">⌚</span><strong>Passos & relógio</strong><span>Saúde do celular na Minha Evolução</span></button>
         </div>
         <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
       </section>
 
       <section id="tab-hub-mente" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="🧠 Mente">
-        <div class="hub-head"><h2>🧠 Mente</h2><p>Estudos, foco e aprendizado.</p></div>
+        <div class="hub-head"><h2>🧠 Mente</h2><p>Estudos, foco e hábitos diários.</p></div>
         <div class="hub-grid">
         <button type="button" class="hub-card" data-hub-card="studies" onclick="navigate('studies')"><span class="hub-toggle" data-hub-toggle="studies" role="button" tabindex="0" aria-label="Mostrar ou esconder Centro de Estudos">ocultar</span><span class="hub-icone" aria-hidden="true">🎓</span><strong>Centro de Estudos</strong><span>Faculdade, escola, notas e provas</span></button>
         <button type="button" class="hub-card" data-hub-card="pomodoro" onclick="navigate('pomodoro')"><span class="hub-toggle" data-hub-toggle="pomodoro" role="button" tabindex="0" aria-label="Mostrar ou esconder Timer de Foco & Pomodoro">ocultar</span><span class="hub-icone" aria-hidden="true">⏱️</span><strong>Timer de Foco & Pomodoro</strong><span>Sessões de foco de 25 min</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida-livros" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-livros" role="button" tabindex="0" aria-label="Mostrar ou esconder Livros & podcasts">ocultar</span><span class="hub-icone" aria-hidden="true">📚</span><strong>Livros & podcasts</strong><span>Progresso de leitura na Minha Evolução</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida-notas" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-notas" role="button" tabindex="0" aria-label="Mostrar ou esconder Bloco de notas & Deus">ocultar</span><span class="hub-icone" aria-hidden="true">📝</span><strong>Bloco de notas & Deus</strong><span>Notas e registro de Deus na Minha Evolução</span></button>
+        <button type="button" class="hub-card" data-hub-card="habits-goals" onclick="navigate('habits-goals')"><span class="hub-toggle" data-hub-toggle="habits-goals" role="button" tabindex="0" aria-label="Mostrar ou esconder Metas & Hábitos">ocultar</span><span class="hub-icone" aria-hidden="true">🎯</span><strong>Metas & Hábitos</strong><span>Checklist e metas em andamento</span></button>
         </div>
         <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
       </section>
 
       <section id="tab-hub-vida" style="display: none;" class="space-y-4 mobile-safe-bottom" aria-label="🌱 Vida">
-        <div class="hub-head"><h2>🌱 Vida</h2><p>Dinheiro, compras, evolução e lazer.</p></div>
+        <div class="hub-head"><h2>🌱 Vida</h2><p>Dinheiro, compras e evolução pessoal.</p></div>
         <div class="hub-grid">
         <button type="button" class="hub-card" data-hub-card="finances" onclick="navigate('finances')"><span class="hub-toggle" data-hub-toggle="finances" role="button" tabindex="0" aria-label="Mostrar ou esconder Gestão Financeira">ocultar</span><span class="hub-icone" aria-hidden="true">💰</span><strong>Gestão Financeira</strong><span>Contas, dívidas e amortização (com PIN)</span></button>
         <button type="button" class="hub-card" data-hub-card="shopping" onclick="navigate('shopping')"><span class="hub-toggle" data-hub-toggle="shopping" role="button" tabindex="0" aria-label="Mostrar ou esconder Lista de Compras">ocultar</span><span class="hub-icone" aria-hidden="true">🛒</span><strong>Lista de Compras</strong><span>Mercado & farmácia</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida" role="button" tabindex="0" aria-label="Mostrar ou esconder Minha Evolução (XP)">ocultar</span><span class="hub-icone" aria-hidden="true">🌱</span><strong>Minha Evolução (XP)</strong><span>Barrinhas, tarefas, sonhos e mídia</span></button>
+        <button type="button" class="hub-card" data-hub-card="vida" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida" role="button" tabindex="0" aria-label="Mostrar ou esconder Minha Evolução (XP)">ocultar</span><span class="hub-icone" aria-hidden="true">🌱</span><strong>Minha Evolução (XP)</strong><span>XP, livros, notas, jogos e sonhos</span></button>
         <button type="button" class="hub-card" data-hub-card="trophies" onclick="navigate('trophies')"><span class="hub-toggle" data-hub-toggle="trophies" role="button" tabindex="0" aria-label="Mostrar ou esconder Troféus & Conquistas">ocultar</span><span class="hub-icone" aria-hidden="true">🏆</span><strong>Troféus & Conquistas</strong><span>Medalhas e vitórias</span></button>
-        <button type="button" class="hub-card" data-hub-card="rewards" onclick="navigate('rewards')"><span class="hub-toggle" data-hub-toggle="rewards" role="button" tabindex="0" aria-label="Mostrar ou esconder Loja de Recompensas">ocultar</span><span class="hub-icone" aria-hidden="true">🎁</span><strong>Loja de Recompensas</strong><span>Troca de moedas das crianças</span></button>
-        <button type="button" class="hub-card" data-hub-card="vida-jogos" onclick="navigate('vida')"><span class="hub-toggle" data-hub-toggle="vida-jogos" role="button" tabindex="0" aria-label="Mostrar ou esconder Jogos, filmes & séries">ocultar</span><span class="hub-icone" aria-hidden="true">🎮</span><strong>Jogos, filmes & séries</strong><span>Quero, jogando/assistindo e zerado/visto</span></button>
         </div>
         <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
@@ -722,10 +717,9 @@ window.appAlert=function(message){
         <div class="hub-grid">
         <button type="button" class="hub-card" data-hub-card="calendar" onclick="navigate('calendar')"><span class="hub-toggle" data-hub-toggle="calendar" role="button" tabindex="0" aria-label="Mostrar ou esconder Calendário Familiar">ocultar</span><span class="hub-icone" aria-hidden="true">📅</span><strong>Calendário Familiar</strong><span>Consultas, vacinas e provas</span></button>
         <button type="button" class="hub-card" data-hub-card="kids" onclick="navigate('kids')"><span class="hub-toggle" data-hub-toggle="kids" role="button" tabindex="0" aria-label="Mostrar ou esconder Missões das Crianças">ocultar</span><span class="hub-icone" aria-hidden="true">⭐</span><strong>Missões das Crianças</strong><span>Moedas & tarefas</span></button>
+        <button type="button" class="hub-card" data-hub-card="rewards" onclick="navigate('rewards')"><span class="hub-toggle" data-hub-toggle="rewards" role="button" tabindex="0" aria-label="Mostrar ou esconder Loja de Recompensas">ocultar</span><span class="hub-icone" aria-hidden="true">🎁</span><strong>Loja de Recompensas</strong><span>Troca de moedas das crianças</span></button>
         <button type="button" class="hub-card" data-hub-card="milestones" onclick="navigate('milestones')"><span class="hub-toggle" data-hub-toggle="milestones" role="button" tabindex="0" aria-label="Mostrar ou esconder Diário do Bebê">ocultar</span><span class="hub-icone" aria-hidden="true">👶</span><strong>Diário do Bebê</strong><span>Marcos e crescimento</span></button>
         <button type="button" class="hub-card" data-hub-card="mural" onclick="navigate('mural')"><span class="hub-toggle" data-hub-toggle="mural" role="button" tabindex="0" aria-label="Mostrar ou esconder Mural de Afeto & Recados">ocultar</span><span class="hub-icone" aria-hidden="true">💌</span><strong>Mural de Afeto & Recados</strong><span>Recados da família</span></button>
-        <button type="button" class="hub-card" data-hub-card="members" onclick="navigate('members')"><span class="hub-toggle" data-hub-toggle="members" role="button" tabindex="0" aria-label="Mostrar ou esconder Membros da família">ocultar</span><span class="hub-icone" aria-hidden="true">👥</span><strong>Membros da família</strong><span>Quem faz parte da casa</span></button>
-        <button type="button" class="hub-card" data-hub-card="developer" onclick="navigate('developer')"><span class="hub-toggle" data-hub-toggle="developer" role="button" tabindex="0" aria-label="Mostrar ou esconder Apoio ao projeto">ocultar</span><span class="hub-icone" aria-hidden="true">💚</span><strong>Apoio ao projeto</strong><span>Doação opcional, sem cobrança</span></button>
         </div>
         <button type="button" class="hub-personalizar" onclick="alternarPersonalizarHub(this)">Personalizar cartões</button>
         <p class="text-[11px] text-slate-500 dark:text-slate-400">Toque em “Personalizar cartões” pra mostrar ou esconder o que você usa. Nada é apagado.</p>
@@ -771,13 +765,13 @@ window.appAlert=function(message){
               <button onclick="navigate('pomodoro')" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 flex items-center justify-center space-x-2 transition transform active:scale-95">
                 <span>⏱️</span><span>Iniciar Sessão de Foco</span>
               </button>
-              <button onclick="toggleFamilyVideoAudio()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs backdrop-blur-md border border-white/15 flex items-center justify-center space-x-2 transition">
+              <button onclick="toggleFamilyVideoAudio()" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/15 font-bold text-xs backdrop-blur-md flex items-center justify-center space-x-2 transition">
                 <span>🎬</span><span>Ver Vídeo da Família</span>
               </button>
-              <button onclick="openSearchModal()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs backdrop-blur-md border border-white/15 flex items-center justify-center space-x-2 transition">
+              <button onclick="openSearchModal()" class="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/15 font-bold text-xs backdrop-blur-md flex items-center justify-center space-x-2 transition">
                 <span>🔍</span><span>Busca Rápida (Ctrl+K)</span>
               </button>
-              <button onclick="toggleAppCover()" id="btnToggleCover" class="text-slate-400 hover:text-white text-[11px] text-center pt-1 underline">
+              <button onclick="toggleAppCover()" id="btnToggleCover" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-[11px] text-center pt-1 underline">
                 Recolher Capa ▲
               </button>
             </div>
@@ -785,7 +779,7 @@ window.appAlert=function(message){
         </div>
 
         <!-- ================= CARD INSPIRADOR DE VÍDEO: CONEXÃO EM FAMÍLIA ================= -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900/40 via-purple-900/30 to-slate-900 border border-indigo-500/30 p-5 sm:p-6 shadow-xl">
+        <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-md">
           <div class="flex flex-col md:flex-row items-center gap-6">
             <!-- Mini Player de Vídeo em Looping -->
             <div class="relative w-full md:w-72 aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-lg shrink-0 group bg-black">
@@ -3903,7 +3897,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           placeholder="Buscar matérias, compras, finanças, hábitos, consultas..."
           class="flex-1 bg-transparent text-sm font-semibold text-slate-900 dark:text-white outline-none"
         />
-        <button onclick="closeSearchModal()" class="text-slate-400 hover:text-slate-600 text-xs p-1">ESC</button>
+        <button type="button" onclick="closeSearchModal()" aria-label="Fechar busca" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold shrink-0">✕</button>
       </div>
 
       <div class="space-y-1.5 max-h-72 overflow-y-auto pr-1" id="searchResultsContainer">
@@ -6672,9 +6666,9 @@ text-decoration:none;padding:12px;margin:8px 0}
               <div>
                 <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Índice IMC</p>
                 ${imcObj ? `
-                  <div class="flex items-center space-x-1 mt-0.5">
-                    <span class="text-lg font-black text-indigo-600 dark:text-indigo-400">${imcObj.imc}</span>
-                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${imcObj.cssClass}">${imcObj.label}</span>
+                  <div class="flex flex-col items-start gap-1 mt-1">
+                    <span class="text-lg font-black leading-none text-indigo-600 dark:text-indigo-400">${imcObj.imc}</span>
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold leading-tight ${imcObj.cssClass}">${imcObj.label}</span>
                   </div>
                 ` : `<h5 class="text-sm font-bold text-slate-400">Pendente</h5>`}
               </div>
@@ -11023,6 +11017,9 @@ button,a,input,select,textarea{touch-action:manipulation}
   label:has(>input[type="checkbox"]),label:has(>input[type="radio"]){min-height:44px;display:flex;align-items:center;gap:8px}
   #lgpd-cookie-banner button{min-height:44px;padding:10px 16px!important}
   #lgpd-cookie-banner a{display:inline-block;padding:12px 4px}
+}
+@media (max-width:767px){
+  #lgpd-cookie-banner{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;left:12px!important;right:12px!important;max-width:none!important}
 }
 </style>
 <script>
