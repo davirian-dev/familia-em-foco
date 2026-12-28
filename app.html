@@ -39,6 +39,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png?v=4">
   <link rel="shortcut icon" href="./favicon.ico?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4">
+  <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4F46E5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10616,7 +10617,22 @@ text-decoration:none;padding:12px;margin:8px 0}
     }
 
     function isAppInstalled() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      // Dentro do app instalado nao faz sentido oferecer "Instalar App"
+      // (bug 28/12/2026: botao do topo ignorava o standalone).
+      try {
+        if (localStorage.getItem('pwa_installed') === 'true') return true;
+      } catch (e) {}
+      return window.matchMedia('(display-mode: standalone)').matches
+        || window.matchMedia('(display-mode: minimal-ui)').matches
+        || window.matchMedia('(display-mode: fullscreen)').matches
+        || window.navigator.standalone === true
+        || (document.referrer || '').startsWith('android-app://');
+    }
+
+    function markPwaInstalled() {
+      try { localStorage.setItem('pwa_installed', 'true'); } catch (e) {}
+      deferredPwaPrompt = null;
+      updateDeviceUI();
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -10624,6 +10640,17 @@ text-decoration:none;padding:12px;margin:8px 0}
       deferredPwaPrompt = e;
       updateDeviceUI();
     });
+
+    window.addEventListener('appinstalled', () => {
+      markPwaInstalled();
+    });
+
+    // Aberto no navegador mas ja instalado: o Chrome sabe dizer.
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then((apps) => {
+        if (apps && apps.length) markPwaInstalled();
+      }).catch(() => {});
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       updateDeviceUI();
@@ -10696,6 +10723,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const headerIcon = document.getElementById('headerDeviceIcon');
       const headerText = document.getElementById('headerDeviceText');
       if (headerBtn && headerIcon && headerText) {
+        headerBtn.style.display = installed ? 'none' : '';
         if (isMobile) {
           headerBtn.className = 'flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xs shadow-md shadow-indigo-500/25 transition-all transform active:scale-95 shrink-0';
           headerIcon.innerText = '📲';
@@ -10714,6 +10742,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       const heroIcon = document.getElementById('heroDeviceIcon');
       const heroText = document.getElementById('heroDeviceText');
       if (heroBtn && heroIcon && heroText) {
+        heroBtn.style.display = installed ? 'none' : '';
         if (isMobile) {
           heroIcon.innerText = '📲';
           heroText.innerText = 'Instalar Aplicativo no Celular';
@@ -10725,7 +10754,10 @@ text-decoration:none;padding:12px;margin:8px 0}
 
       const coverDeviceBadge = document.getElementById('appCoverDeviceBadge');
       if (coverDeviceBadge) {
-        if (isMobile) {
+        if (installed) {
+          coverDeviceBadge.innerHTML = '<span>✅</span> App instalado neste aparelho';
+          coverDeviceBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] shadow-xs';
+        } else if (isMobile) {
           coverDeviceBadge.innerHTML = '<span>📲</span> App Instalável para Celular';
           coverDeviceBadge.className = 'px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950/80 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 font-bold text-[10px] shadow-xs';
         } else {
@@ -10771,6 +10803,7 @@ text-decoration:none;padding:12px;margin:8px 0}
         deferredPwaPrompt.userChoice.then((choiceResult) => {
           if (choiceResult.outcome === 'accepted') {
             dismissDeviceBanner();
+            markPwaInstalled();
             if (typeof showToast === 'function') {
               showToast('🎉 Aplicativo adicionado com sucesso!', '📲');
             }
@@ -10789,6 +10822,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           if (choiceResult.outcome === 'accepted') {
             closeDeviceModal();
             dismissDeviceBanner();
+            markPwaInstalled();
             if (typeof showToast === 'function') {
               showToast('🎉 Aplicativo instalado!', '📲');
             }
@@ -12466,9 +12500,20 @@ var FamiliaHabitos = (function () {
     if (start > todayStr) start = todayStr;
     var score = 0, d = start, guard = 0;
     while (d <= todayStr && guard++ < 3660) {
-      var devido = (s.kind === 'weeklyCount' || s.kind === 'monthlyCount')
-        ? true : dueOn(s, d);
-      if (devido) {
+      if (s.kind === 'weeklyCount' || s.kind === 'monthlyCount') {
+        /* Nx/periodo: descanso nao pune; so enfraquece uma vez, quando o
+           periodo fecha sem bater a meta. */
+        if (doneOn(h, d)) score += (100 - score) * 0.12;
+        else if (d < todayStr) {
+          var fimPeriodo = s.kind === 'weeklyCount'
+            ? addDays(weekStart(d), 6) === d
+            : addDays(d, 1).slice(8) === '01';
+          if (fimPeriodo) {
+            var ini = s.kind === 'weeklyCount' ? weekStart(d) : d.slice(0, 8) + '01';
+            if (countDoneBetween(h, ini, d) < (s.count || 1)) score -= score * 0.04 + 0.5;
+          }
+        }
+      } else if (dueOn(s, d)) {
         if (doneOn(h, d)) score += (100 - score) * 0.12;
         else if (d < todayStr) score -= score * 0.04 + 0.5;
       }
