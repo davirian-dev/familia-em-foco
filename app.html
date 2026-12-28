@@ -8796,8 +8796,12 @@ text-decoration:none;padding:12px;margin:8px 0}
 
     // 3. Hábitos com Frequência Personalizada
     function openAdvancedHabitModal() {
-      if (!isUserPro() && (state.habits || []).length >= 8) {
-        openUpgradeModal('Hábitos e Rotinas Ilimitadas');
+      // Limite de 100 hábitos ativos (28/12/2026, pedido de Davi): era 8 e a
+      // trava abria o modal de upgrade, oculto no app pessoal — o botão
+      // parecia morto. Arquivados não contam.
+      const ativos = (state.habits || []).filter(h => !h.archived).length;
+      if (ativos >= 100) {
+        showToast('Limite de 100 hábitos ativos — arquiva um pra criar outro.', '🗄️');
         return;
       }
       document.getElementById('ahab-title').value = '';

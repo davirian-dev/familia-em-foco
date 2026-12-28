@@ -389,3 +389,22 @@ test('correcao E: aba Apoio Financeiro oculta, sem PRO, versao unica, CSP ativa'
   const bla = ler('scripts/bla-beacon.mjs');
   assert.ok(bla.includes('dist/index.html,dist/privacidade.html,dist/termos.html'), 'BLA voltou pras paginas estaticas');
 });
+
+test('habitos: limite de 100 ativos, 9o abre formulario, arquivado nao conta', () => {
+  const codigo = trecho('function openAdvancedHabitModal()', 'function closeAdvancedHabitModal()');
+  const abrir = (habits) => {
+    let abriu = false; let toast = '';
+    const ctx = { state: { habits }, showToast: (m) => { toast = m; },
+      document: { getElementById: () => ({ value: '', classList: { add: () => { abriu = true; } } }) } };
+    vm.createContext(ctx);
+    vm.runInContext(codigo + '\nopenAdvancedHabitModal()', ctx);
+    return { abriu, toast };
+  };
+  const ativos = (n) => Array.from({ length: n }, (_, i) => ({ id: i }));
+  assert.equal(abrir(ativos(8)).abriu, true, '9o habito bloqueado (limite velho de 8)');
+  assert.equal(abrir(ativos(99)).abriu, true, '100o habito bloqueado');
+  const cheio = abrir(ativos(100));
+  assert.equal(cheio.abriu, false, '101o habito passou do limite');
+  assert.ok(cheio.toast.includes('100'), 'sem aviso honesto no limite');
+  assert.equal(abrir([...ativos(99), { id: 'x', archived: true }]).abriu, true, 'arquivado contou no limite');
+});
