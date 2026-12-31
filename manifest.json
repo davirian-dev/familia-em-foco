@@ -26,5 +26,12 @@
       "type": "image/png"
     }
   ],
-  "scope": "/"
+  "scope": "/",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://familia.davirian.live/manifest.json"
+    }
+  ],
+  "prefer_related_applications": false
 }

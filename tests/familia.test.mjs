@@ -389,3 +389,78 @@ test('correcao E: aba Apoio Financeiro oculta, sem PRO, versao unica, CSP ativa'
   const bla = ler('scripts/bla-beacon.mjs');
   assert.ok(bla.includes('dist/index.html,dist/privacidade.html,dist/termos.html'), 'BLA voltou pras paginas estaticas');
 });
+
+test('habitos: forca Nx/semana nao pune dia de descanso, pune meta perdida no fim do periodo', () => {
+  const H = carregarHabitosCiclo();
+  // 3x/semana cumprido seg/qua/sex (21/23/25 dez 2026): ter/qui/sab/dom sao descanso
+  const ok = { schedule: { kind: 'weeklyCount', count: 3 }, createdAt: '2026-12-21',
+    history: { '2026-12-21': 1, '2026-12-23': 1, '2026-12-25': 1 } };
+  assert.equal(H.strength(ok, '2026-12-27'), 32, 'descanso puniu forca de habito Nx/semana');
+  // 1/3 na semana: sem punicao enquanto a semana nao fecha; fecha e enfraquece uma vez
+  const falhou = { schedule: { kind: 'weeklyCount', count: 3 }, createdAt: '2026-12-21',
+    history: { '2026-12-21': 1 } };
+  assert.equal(H.strength(falhou, '2026-12-27'), 12, 'puniu antes de a semana fechar');
+  assert.ok(H.strength(falhou, '2026-12-28') < 12, 'meta semanal perdida nao enfraqueceu');
+});
+
+test('habitos: limite de 100 ativos, 9o abre formulario, arquivado nao conta', () => {
+  const codigo = trecho('function openAdvancedHabitModal()', 'function closeAdvancedHabitModal()');
+  const abrir = (habits) => {
+    let abriu = false; let toast = '';
+    const ctx = { state: { habits }, showToast: (m) => { toast = m; },
+      document: { getElementById: () => ({ value: '', classList: { add: () => { abriu = true; } } }) } };
+    vm.createContext(ctx);
+    vm.runInContext(codigo + '\nopenAdvancedHabitModal()', ctx);
+    return { abriu, toast };
+  };
+  const ativos = (n) => Array.from({ length: n }, (_, i) => ({ id: i }));
+  assert.equal(abrir(ativos(8)).abriu, true, '9o habito bloqueado (limite velho de 8)');
+  assert.equal(abrir(ativos(99)).abriu, true, '100o habito bloqueado');
+  const cheio = abrir(ativos(100));
+  assert.equal(cheio.abriu, false, '101o habito passou do limite');
+  assert.ok(cheio.toast.includes('100'), 'sem aviso honesto no limite');
+  assert.equal(abrir([...ativos(99), { id: 'x', archived: true }]).abriu, true, 'arquivado contou no limite');
+});
+
+test('pwa: botao Instalar some quando app ja instalado (standalone/appinstalled)', () => {
+  const codigo = trecho('let deferredPwaPrompt', 'function dismissDeviceBanner()');
+  const montar = (standalone) => {
+    const els = {};
+    const handlers = {};
+    const store = new Map();
+    const ctx = {
+      console,
+      navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile', standalone: false },
+      document: {
+        referrer: '',
+        getElementById: (id) => (els[id] ||= {
+          style: {}, innerText: '', innerHTML: '', className: '', src: '',
+          classList: { _s: new Set(), add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, contains(c) { return this._s.has(c); } },
+        }),
+      },
+      localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) },
+      addEventListener: (ev, fn) => { (handlers[ev] ||= []).push(fn); },
+      matchMedia: (q) => ({ matches: standalone && /standalone|minimal-ui|fullscreen/.test(q) }),
+      innerWidth: 390,
+      location: { href: 'https://familia.davirian.live/app' },
+    };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(codigo, ctx);
+    return { ctx, els, handlers, store };
+  };
+  // Dentro do app instalado (print do Davi 28/12): sem botao de instalar
+  const dentro = montar(true);
+  dentro.ctx.updateDeviceUI();
+  assert.equal(dentro.els.headerDeviceBtn.style.display, 'none', 'botao Instalar visivel dentro do app instalado');
+  assert.equal(dentro.els.heroDeviceBtn.style.display, 'none', 'hero Instalar visivel dentro do app instalado');
+  // No navegador, sem instalar: botao aparece
+  const navegador = montar(false);
+  navegador.ctx.updateDeviceUI();
+  assert.notEqual(navegador.els.headerDeviceBtn.style.display, 'none', 'botao Instalar sumiu no navegador');
+  // Instalou agora (appinstalled): some na hora e fica marcado
+  assert.ok(navegador.handlers.appinstalled?.length, 'sem listener appinstalled');
+  navegador.handlers.appinstalled.forEach((fn) => fn());
+  assert.equal(navegador.els.headerDeviceBtn.style.display, 'none', 'botao nao sumiu apos appinstalled');
+  assert.equal(navegador.store.get('pwa_installed'), 'true', 'instalacao nao ficou marcada');
+});
