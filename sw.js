@@ -48,6 +48,9 @@ self.addEventListener('activate', (event) => {
 // Para imagens e ícones: CACHE-FIRST com fallback para rede
 self.addEventListener('fetch', (event) => {
   const req = event.request;
+  if (req.method !== 'GET') return;
+  const reqUrl = new URL(req.url);
+  if (reqUrl.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
