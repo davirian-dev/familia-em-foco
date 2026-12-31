@@ -4993,7 +4993,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       return { v: 1, algo: 'fallback', salt: salt, iter: 5000, hash: ffFallbackHash(String(secret), salt) };
     }
     async function ffVerifySecret(secret, stored) {
-      if (!stored) return true;
+      if (!stored) return false;
       if (typeof stored === 'string') return String(secret) === stored; // legado, migra apos conferir
       if (stored.algo === 'pbkdf2-sha256' && window.crypto && crypto.subtle) {
         const saltBytes = new Uint8Array(stored.salt.match(/../g).map(h => parseInt(h, 16)));
@@ -8493,6 +8493,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           <option value="${m.id}" ${m.id === state.activeMemberId ? 'selected' : ''}>${m.name}</option>
         `).join('');
       }
+      currentMeasurePhotoBase64 = null;
       document.getElementById('mea-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('measureModal').classList.add('active');
     }
@@ -8796,7 +8797,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
     // 3. Hábitos com Frequência Personalizada
     function openAdvancedHabitModal() {
-      if (!isUserPro() && (state.habits || []).length >= 8) {
+      if (!isUserPro() && (state.habits || []).length >= 100) {
         openUpgradeModal('Hábitos e Rotinas Ilimitadas');
         return;
       }
@@ -9956,9 +9957,9 @@ text-decoration:none;padding:12px;margin:8px 0}
             <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                 <div class="flex items-center space-x-2">
-                  <span class="text-xl p-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600">${d.icon}</span>
+                  <span class="text-xl p-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600">${icon}</span>
                   <div>
-                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">${d.title}</h4>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">${title}</h4>
                     <p class="text-[10px] text-slate-400">${d.subtitle}</p>
                   </div>
                 </div>
@@ -11071,9 +11072,10 @@ window.handlePasswordReset=async function(e){
   if(e)e.preventDefault();
   var email=(document.getElementById('resetEmail').value||'').trim().toLowerCase();
   var nova=document.getElementById('resetNewPassword').value||'';
-  var conf=(document.getElementById('resetConfirmPassword')||{}).value||'';
+  var confEl=document.getElementById('resetConfirmPassword');
+  var conf=(confEl||{}).value||'';
   if(!email||nova.length<4){toast('Informe o e-mail e uma nova senha com pelo menos 4 caracteres.','⚠️');return;}
-  if(conf&&nova!==conf){toast('A confirmação não bate com a nova senha.','⚠️');return;}
+  if(confEl&&nova!==conf){toast('A confirmação não bate com a nova senha.','⚠️');return;}
   var db=getAccountsDB();var user=db[email];
   if(!user){toast('Conta não encontrada neste aparelho.','⚠️');return;}
   var atual=await appPrompt('Por segurança, digite a senha ATUAL desta conta para trocar:');
@@ -12462,9 +12464,26 @@ var FamiliaHabitos = (function () {
     if (start > todayStr) start = todayStr;
     var score = 0, d = start, guard = 0;
     while (d <= todayStr && guard++ < 3660) {
-      var devido = (s.kind === 'weeklyCount' || s.kind === 'monthlyCount')
-        ? true : dueOn(s, d);
-      if (devido) {
+      if (s.kind === 'weeklyCount') {
+        var dow = new Date(d + 'T12:00:00').getDay();
+        if (dow === 0 && d < todayStr) {
+          var wkStart = addDays(d, -6), hits = 0;
+          for (var wi = 0; wi < 7; wi++) if (doneOn(h, addDays(wkStart, wi))) hits++;
+          var metaW = Math.max(1, s.count || 1);
+          if (hits >= metaW) score += (100 - score) * 0.28;
+          else score -= score * 0.08 + 1;
+        }
+      } else if (s.kind === 'monthlyCount') {
+        var nextD = addDays(d, 1);
+        var isMonthEnd = nextD.slice(0, 7) !== d.slice(0, 7);
+        if (isMonthEnd && d < todayStr) {
+          var ym = d.slice(0, 7), mHits = 0;
+          Object.keys(h.history || {}).forEach(function (k) { if (k.slice(0, 7) === ym && doneOn(h, k)) mHits++; });
+          var metaM = Math.max(1, s.count || 1);
+          if (mHits >= metaM) score += (100 - score) * 0.45;
+          else score -= score * 0.1 + 1.5;
+        }
+      } else if (dueOn(s, d)) {
         if (doneOn(h, d)) score += (100 - score) * 0.12;
         else if (d < todayStr) score -= score * 0.04 + 0.5;
       }
@@ -12482,7 +12501,11 @@ var FamiliaHabitos = (function () {
       else h.schedule = { kind: 'daily' };
     }
     if (!h.history || typeof h.history !== 'object') h.history = {};
-    if ((h.completedToday || h.done) && h.history[todayStr] == null) h.history[todayStr] = 1;
+    if ((h.completedToday || h.done) && (!h.lastCompletedDate || h.lastCompletedDate === todayStr) && h.history[todayStr] == null) h.history[todayStr] = 1;
+    if (h.lastCompletedDate && h.lastCompletedDate !== todayStr) {
+      h.completedToday = false;
+      h.done = false;
+    }
     if (h.archived == null) h.archived = false;
     if (!h.createdAt) h.createdAt = todayStr;
     if (!Array.isArray(h.xpDates)) h.xpDates = [];
@@ -12635,13 +12658,18 @@ var FamiliaHabitos = (function () {
     var s = h.schedule || { kind: 'daily' }, rrule = 'RRULE:FREQ=DAILY';
     var dias = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
     if (s.kind === 'weekdays') rrule = 'RRULE:FREQ=WEEKLY;BYDAY=' + (s.days || []).map(function (d) { return dias[d]; }).join(',');
-    else if (s.kind === 'weeklyCount') rrule = 'RRULE:FREQ=WEEKLY;COUNT=' + (52 * (s.count || 1));
+    else if (s.kind === 'weeklyCount') {
+      var wc = Math.max(1, Math.min(7, s.count || 1));
+      var presetDays = wc === 1 ? ['MO'] : wc === 2 ? ['MO', 'TH'] : wc === 3 ? ['MO', 'WE', 'FR'] : wc === 4 ? ['MO', 'TU', 'TH', 'FR'] : wc === 5 ? ['MO', 'TU', 'WE', 'TH', 'FR'] : wc === 6 ? ['MO', 'TU', 'WE', 'TH', 'FR', 'SA'] : dias;
+      rrule = 'RRULE:FREQ=WEEKLY;COUNT=' + (52 * wc) + ';BYDAY=' + presetDays.join(',');
+    }
     else if (s.kind === 'monthlyDays') rrule = 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + (s.monthDays || []).join(',');
-    else if (s.kind === 'monthlyCount') rrule = 'RRULE:FREQ=MONTHLY;COUNT=24';
+    else if (s.kind === 'monthlyCount') rrule = 'RRULE:FREQ=MONTHLY;COUNT=' + (12 * Math.max(1, Math.min(28, s.count || 1)));
     baixarIcs('habito.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Familia em Foco//Habitos//PT-BR',
       'BEGIN:VEVENT', 'UID:' + h.id + '@familia-em-foco', 'DTSTART:' + icsData(hoje(), h.reminder),
       rrule, 'SUMMARY:Hábito: ' + String(h.title).replace(/[\n,;]/g, ' '),
       'DESCRIPTION:Lembrete do Família em Foco (' + H.scheduleLabel(s) + ').',
+      'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:Hábito: ' + String(h.title).replace(/[\n,;]/g, ' '), 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
     if (typeof showToast === 'function') showToast('Arquivo .ics baixado: abre no calendário do celular pra lembrar com o app fechado.', '📅');
   };
