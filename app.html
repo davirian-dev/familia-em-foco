@@ -2934,7 +2934,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </nav>
 
   <!-- DRAWER DESLIZANTE MÓVEL COMPLETO (ABERTO PELO BOTÃO MAIS) -->
-  <div id="mobileMoreDrawer" class="modal-backdrop">
+  <div id="mobileMoreDrawer" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-t-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto mt-auto space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2">
@@ -3045,7 +3045,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE NOVA DIVISÃO DE TREINO PERSONALIZADA ================= -->
-  <div id=workoutDivisionModal class="modal-backdrop">
+  <div id="workoutDivisionModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeWorkoutDivisionModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       
@@ -3087,7 +3087,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
     <!-- ================= MODAL DE REGISTRO DE MEDIDAS CORPORAIS ================= -->
-  <div id="measureModal" class="modal-backdrop">
+  <div id="measureModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeMeasureModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       
@@ -3168,7 +3168,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE EXERCÍCIO / TREINO ================= -->
-  <div id="workoutModal" class="modal-backdrop">
+  <div id="workoutModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeWorkoutModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Adicionar Exercício de Treino</h3>
@@ -3214,7 +3214,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE SUPLEMENTAÇÃO ================= -->
-  <div id="supplementModal" class="modal-backdrop">
+  <div id="supplementModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeSupplementModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Cadastrar Suplemento</h3>
@@ -3246,7 +3246,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE REGISTRO DE TROFÉU & CONQUISTA ================= -->
-  <div id="trophyModal" class="modal-backdrop">
+  <div id="trophyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeTrophyModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Registrar Conquista / Troféu</h3>
@@ -3310,7 +3310,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL EXCLUSIVO DE METAS COM SUBMETAS E DATA LIMITE ================= -->
-  <div id="advancedGoalModal" class="modal-backdrop">
+  <div id="advancedGoalModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeAdvancedGoalModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Planejar Meta & Submetas</h3>
@@ -3366,7 +3366,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL EXCLUSIVO DE HÁBITOS COM FREQUÊNCIA PERSONALIZADA ================= -->
-  <div id="advancedHabitModal" class="modal-backdrop">
+  <div id="advancedHabitModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeAdvancedHabitModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1">Cadastrar Hábito</h3>
@@ -3442,7 +3442,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
 <!-- ================= MODAL DO CENTRO DE ESTUDOS (NOVO!) ================= -->
-  <div id="studyModal" class="modal-backdrop">
+  <div id="studyModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeStudyModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -3522,7 +3522,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE MEMBRO ================= -->
-  <div id="memberModal" class="modal-backdrop">
+  <div id="memberModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeMemberModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="memberModalTitle">Membro da Família</h3>
@@ -3602,7 +3602,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DO CALENDÁRIO ================= -->
-  <div id="eventModal" class="modal-backdrop">
+  <div id="eventModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeEventModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="eventModalTitle">Agendar Compromisso</h3>
@@ -3653,7 +3653,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE ITEM DE COMPRAS ================= -->
-  <div id="shoppingModal" class="modal-backdrop">
+  <div id="shoppingModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeShoppingModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="shoppingModalTitle">Adicionar Item de Compra</h3>
@@ -3705,7 +3705,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE AUTENTICAÇÃO GOOGLE (NOVO!) ================= -->
-  <div id="googleAuthModal" class="modal-backdrop">
+  <div id="googleAuthModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeGoogleAuthModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -3743,7 +3743,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL / MENU DE GERENCIAMENTO DA CONTA GOOGLE ================= -->
-  <div id="googleAccountModal" class="modal-backdrop">
+  <div id="googleAccountModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative text-center">
       <button onclick="closeGoogleAccountModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -3784,7 +3784,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE NOTIFICAÇÕES INTELIGENTES ================= -->
-  <div id="notificationsModal" class="modal-backdrop">
+  <div id="notificationsModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeNotificationsModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -3803,7 +3803,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE RECADO DO MURAL ================= -->
-  <div id="muralModal" class="modal-backdrop">
+  <div id="muralModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeMuralModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -3848,7 +3848,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL CRUD UNIVERSAL ================= -->
-  <div id="crudModal" class="modal-backdrop">
+  <div id="crudModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
       <button onclick="closeCrudModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="modalTitle">Item</h3>
@@ -3886,7 +3886,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE BUSCA GLOBAL (SPOTLIGHT / CTRL+K) ================= -->
-  <div id="searchModal" class="modal-backdrop">
+  <div id="searchModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
       <div class="flex items-center space-x-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <span class="text-xl">🔍</span>
@@ -3907,7 +3907,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE AUTENTICAÇÃO UNIFICADA (E-MAIL + SENHA, GOOGLE E BACKUP) ================= -->
-  <div id="unifiedAuthModal" class="modal-backdrop">
+  <div id="unifiedAuthModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in max-h-[92vh] overflow-y-auto">
       
       <button onclick="closeUnifiedAuthModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">✕</button>
@@ -4076,7 +4076,7 @@ text-decoration:none;padding:12px;margin:8px 0}
 
 
   <!-- ================= MODAL DO PIN DE ADMINISTRADOR (ACESSO PROTEGIDO) ================= -->
-  <div id="adminPinModal" class="modal-backdrop">
+  <div id="adminPinModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xs w-full p-6 shadow-2xl relative space-y-4 text-center">
       <button onclick="closeAdminPinModal()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">✕</button>
 
@@ -4123,7 +4123,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DO CONTADOR DE SEQUÊNCIA (X DIAS SEM...) ================= -->
-  <div id="streakModal" class="modal-backdrop">
+  <div id="streakModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
       <button onclick="closeStreakModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">✕</button>
 
@@ -4210,7 +4210,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL / MENU DE GERENCIAMENTO DA CONTA ATIVA ================= -->
-  <div id="accountManagerModal" class="modal-backdrop">
+  <div id="accountManagerModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative text-center">
       <button onclick="closeAccountManagerModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
 
@@ -4278,7 +4278,7 @@ text-decoration:none;padding:12px;margin:8px 0}
     </div>
   </div>
   <!-- ================= MODAL DE INVESTIMENTO (NOVO!) ================= -->
-  <div id="investmentModal" class="modal-backdrop">
+  <div id="investmentModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeInvestmentModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="investmentModalTitle">Cadastrar Investimento</h3>
@@ -4345,7 +4345,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL DE DÍVIDA / FINANCIAMENTO (NOVO!) ================= -->
-  <div id="debtModal" class="modal-backdrop">
+  <div id="debtModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeDebtModal()" class="absolute top-5 right-5 p-1.5 rounded-xl text-slate-400 hover:text-slate-600">✕</button>
       <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1" id="debtModalTitle">Cadastrar Dívida / Financiamento</h3>
@@ -4415,7 +4415,7 @@ text-decoration:none;padding:12px;margin:8px 0}
   </div>
 
   <!-- ================= MODAL MULTIPLATAFORMA: PC (WEB COMPLETO) & CELULAR (INSTALAR APP) ================= -->
-  <div id="deviceGuideModal" class="modal-backdrop">
+  <div id="deviceGuideModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
         <div class="flex items-center space-x-2.5">
@@ -7457,29 +7457,30 @@ text-decoration:none;padding:12px;margin:8px 0}
         emerald: 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-100'
       };
 
+      const escMural = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
       container.innerHTML = notes.map(n => `
         <div class="rounded-3xl p-5 border shadow-xs flex flex-col justify-between ${colorMap[n.color] || colorMap.amber} transition-all hover:shadow-md relative group">
           <div>
             <div class="flex items-center justify-between mb-3">
               <div class="flex items-center space-x-2">
-                <span class="text-2xl">${n.authorAvatar || '👤'}</span>
+                <span class="text-2xl">${escMural(n.authorAvatar || '👤')}</span>
                 <div>
-                  <h5 class="font-bold text-xs">${n.authorName}</h5>
-                  <span class="text-[10px] opacity-70">${n.date}</span>
+                  <h5 class="font-bold text-xs">${escMural(n.authorName)}</h5>
+                  <span class="text-[10px] opacity-70">${escMural(n.date)}</span>
                 </div>
               </div>
-              <button onclick="deleteMuralNote('${n.id}')" class="opacity-0 group-hover:opacity-100 transition text-slate-400 hover:text-rose-600 p-1 text-xs" title="Apagar">✕</button>
+              <button data-note-id="${escMural(n.id)}" onclick="deleteMuralNote(this.dataset.noteId)" class="opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition text-slate-500 hover:text-rose-600 p-2 min-w-[36px] min-h-[36px] text-xs" title="Apagar" aria-label="Apagar recado">✕</button>
             </div>
             <p class="text-xs sm:text-sm font-medium leading-relaxed italic">
-              "${n.text}"
+              "${escMural(n.text)}"
             </p>
           </div>
 
           <div class="mt-4 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-xs">
             <span class="text-[11px] font-bold opacity-80">Mensagem da Família</span>
-            <button onclick="likeMuralNote('${n.id}')" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-slate-900/60 border border-black/10 dark:border-white/10 hover:scale-105 transition font-bold text-xs text-rose-600">
+            <button data-note-id="${escMural(n.id)}" onclick="likeMuralNote(this.dataset.noteId)" class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-slate-900/60 border border-black/10 dark:border-white/10 hover:scale-105 transition font-bold text-xs text-rose-600">
               <span>❤️</span>
-              <span>${n.likes || 0}</span>
+              <span>${Number(n.likes) || 0}</span>
             </button>
           </div>
         </div>
@@ -9301,13 +9302,15 @@ text-decoration:none;padding:12px;margin:8px 0}
         showToast('Permita popups no navegador para gerar o relatório impresso.', '⚠️');
         return;
       }
+      printWindow.opener = null;
+      const escRep = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
       printWindow.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="utf-8">
-          <title>Relatório de Saúde & Performance - ${member.name}</title>
+          <title>Relatório de Saúde & Performance - ${escRep(member.name)}</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 30px; color: #1e293b; line-height: 1.5; }
             h1 { color: #4338ca; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 5px; }
@@ -9329,8 +9332,8 @@ text-decoration:none;padding:12px;margin:8px 0}
           <h1>Relatório de Saúde & Performance</h1>
           <div class="header-info">
             <div>
-              <strong>Atleta / Aluno:</strong> ${member.name} (${member.role || 'Individual'})<br>
-              <strong>Idade:</strong> ${member.age || '-'} anos | <strong>Altura:</strong> ${member.heightCm || '-'} cm | <strong>Peso:</strong> ${latest.weight || member.weightKg || '-'} kg
+              <strong>Atleta / Aluno:</strong> ${escRep(member.name)} (${escRep(member.role || 'Individual')})<br>
+              <strong>Idade:</strong> ${escRep(member.age || '-')} anos | <strong>Altura:</strong> ${escRep(member.heightCm || '-')} cm | <strong>Peso:</strong> ${escRep(latest.weight || member.weightKg || '-')} kg
             </div>
             <div style="text-align: right;">
               <strong>Data de Emissão:</strong> ${new Date().toLocaleDateString('pt-BR')}<br>
@@ -9355,14 +9358,14 @@ text-decoration:none;padding:12px;margin:8px 0}
             <tbody>
               ${measures.map(m => `
                 <tr>
-                  <td><strong>${m.date}</strong></td>
-                  <td>${m.biceps} cm</td>
-                  <td>${m.forearm || '-'} cm</td>
-                  <td>${m.thigh} cm</td>
-                  <td>${m.calf} cm</td>
-                  <td>${m.chest || '-'} cm</td>
-                  <td>${m.weight ? m.weight + ' kg' : '-'}</td>
-                  <td>${m.notes || '-'}</td>
+                  <td><strong>${escRep(m.date)}</strong></td>
+                  <td>${escRep(m.biceps)} cm</td>
+                  <td>${escRep(m.forearm || '-')} cm</td>
+                  <td>${escRep(m.thigh)} cm</td>
+                  <td>${escRep(m.calf)} cm</td>
+                  <td>${escRep(m.chest || '-')} cm</td>
+                  <td>${m.weight ? escRep(m.weight) + ' kg' : '-'}</td>
+                  <td>${escRep(m.notes || '-')}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -9381,10 +9384,10 @@ text-decoration:none;padding:12px;margin:8px 0}
             <tbody>
               ${workouts.map(w => `
                 <tr>
-                  <td><span class="badge">Treino ${w.division}</span></td>
-                  <td><strong>${w.name}</strong></td>
-                  <td>${w.sets} séries x ${w.reps} reps</td>
-                  <td>${w.weight || 'Carga Livre'}</td>
+                  <td><span class="badge">Treino ${escRep(w.division)}</span></td>
+                  <td><strong>${escRep(w.name)}</strong></td>
+                  <td>${escRep(w.sets)} séries x ${escRep(w.reps)} reps</td>
+                  <td>${escRep(w.weight || 'Carga Livre')}</td>
                 </tr>
               `).join('')}
             </tbody>
@@ -9402,9 +9405,9 @@ text-decoration:none;padding:12px;margin:8px 0}
             <tbody>
               ${sups.map(s => `
                 <tr>
-                  <td><strong>${s.name}</strong></td>
-                  <td>${s.dose}</td>
-                  <td>${s.time}</td>
+                  <td><strong>${escRep(s.name)}</strong></td>
+                  <td>${escRep(s.dose)}</td>
+                  <td>${escRep(s.time)}</td>
                 </tr>
               `).join('')}
             </tbody>
