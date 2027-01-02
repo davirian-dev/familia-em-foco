@@ -10465,6 +10465,7 @@ text-decoration:none;padding:12px;margin:8px 0}
       if (titleElem) titleElem.textContent = title;
       if (subtitleElem) subtitleElem.textContent = subtitle;
       if (errorElem) errorElem.textContent = '';
+      if (pinLockRemainingMs() > 0) pinShowLocked(errorElem);
       
       updatePinDotsUI();
       if (modal) modal.classList.add('active');
@@ -10513,8 +10514,38 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
+    // Limite contra tentativa em massa: 5 erros seguidos bloqueiam o PIN por 30 s
+    // (dobra a cada novo bloqueio, teto de 15 min). Guardado so neste aparelho,
+    // sem o PIN; recarregar a pagina nao zera.
+    const PIN_GUARD_KEY = 'family_app_pin_guard_v1';
+    const PIN_MAX_FAILS = 5;
+    function pinGuardRead() { try { return JSON.parse(localStorage.getItem(PIN_GUARD_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function pinGuardWrite(g) { try { localStorage.setItem(PIN_GUARD_KEY, JSON.stringify(g)); } catch (e) {} }
+    function pinLockRemainingMs() { const g = pinGuardRead(); return Math.max(0, (g.until || 0) - Date.now()); }
+    function pinShowLocked(errorElem) {
+      const secs = Math.ceil(pinLockRemainingMs() / 1000);
+      if (errorElem) {
+        errorElem.className = 'text-xs font-bold text-rose-500 min-h-[16px]';
+        errorElem.textContent = '⏳ Muitas tentativas erradas. Aguarde ' + secs + ' s para tentar de novo.';
+      }
+      currentPinInput = '';
+      updatePinDotsUI();
+    }
+    function pinRegisterFail() {
+      const g = pinGuardRead();
+      g.fails = (g.fails || 0) + 1;
+      if (g.fails >= PIN_MAX_FAILS) {
+        g.level = (g.level || 0) + 1;
+        g.until = Date.now() + Math.min(30000 * Math.pow(2, g.level - 1), 15 * 60000);
+        g.fails = 0;
+      }
+      pinGuardWrite(g);
+      return g;
+    }
+
     async function verifyAdminPin() {
       const errorElem = document.getElementById('pinErrorMessage');
+      if (pinLockRemainingMs() > 0) { pinShowLocked(errorElem); return; }
       const pinOk = await ffVerifySecret(currentPinInput, state.adminPinHash || state.adminPin);
 
       if (pinOk) {
@@ -10523,6 +10554,7 @@ text-decoration:none;padding:12px;margin:8px 0}
           delete state.adminPin; state.pinVersion = 3; saveState();
         }
         isAdminUnlocked = true;
+        try { localStorage.removeItem(PIN_GUARD_KEY); } catch (e) {}
         if (errorElem) {
           errorElem.className = 'text-xs font-bold text-emerald-500 min-h-[16px]';
           errorElem.textContent = '✓ PIN Correto! Desbloqueando...';
@@ -10547,8 +10579,14 @@ text-decoration:none;padding:12px;margin:8px 0}
           container.classList.add('animate-pulse');
           setTimeout(() => container.classList.remove('animate-pulse'), 500);
         }
-        currentPinInput = '';
-        setTimeout(updatePinDotsUI, 400);
+        const g = pinRegisterFail();
+        if (pinLockRemainingMs() > 0) {
+          pinShowLocked(errorElem);
+        } else {
+          if (errorElem && g.fails > 0) errorElem.textContent = '✕ PIN Incorreto! Confira e tente de novo (' + (PIN_MAX_FAILS - g.fails) + ' tentativa(s) antes de bloquear)';
+          currentPinInput = '';
+          setTimeout(updatePinDotsUI, 400);
+        }
       }
     }
 
