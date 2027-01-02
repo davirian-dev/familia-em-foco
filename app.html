@@ -5112,6 +5112,21 @@ text-decoration:none;padding:12px;margin:8px 0}
       });
     }
 
+    // Modulos com chave propria (evolucao, saude, ciclo, conexoes...) entram no
+    // backup principal; antes ficavam de fora e se perdiam ao trocar de aparelho.
+    const MODULOS_LOCAIS = ['familia_vida_v1','familia_vida2_v1','familia_vida3_v1','familia_saude_v1','familia_conexoes_v1','familia_cartoes_v1','familia_ciclo_v1','familia_guias_v1','ff_modo_objetivos_v1','ff_hub_cartoes_ocultos'];
+    function coletarModulosLocais() {
+      const o = {};
+      MODULOS_LOCAIS.forEach(function (k) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) {} });
+      return o;
+    }
+    function restaurarModulosLocais(mods) {
+      if (!mods || typeof mods !== 'object' || Array.isArray(mods)) return 0;
+      let n = 0;
+      MODULOS_LOCAIS.forEach(function (k) { if (typeof mods[k] === 'string') { try { localStorage.setItem(k, mods[k]); n++; } catch (e) {} } });
+      return n;
+    }
+
     function saveState() {
       try { if (window.__familiaSanitize) __familiaSanitize(state);
         if (currentSessionUser) {
@@ -11267,6 +11282,7 @@ window.exportBackupJson=function(){
   try{
     var data=stripSensitive(state);
     data.__familiaBackup={app:'familia-em-foco',version:'2.6',exportedAt:new Date().toISOString(),familyName:state.familyName||''};
+    data.__familiaModulos=coletarModulosLocais();
     var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='familia-em-foco-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -11276,6 +11292,7 @@ window.exportBackupJson=function(){
   }catch(e){toast('Não consegui exportar agora. Tente de novo.','⚠️');}
 };
 var pendingImport=null;
+var pendingImportModulos=null;
 function closeImportConfirm(){var m=document.getElementById('importConfirmModal');if(m)m.classList.remove('active');pendingImport=null;}
 window.cancelImportBackup=function(){if(!pendingImport){closeImportConfirm();return;}closeImportConfirm();toast('Importação cancelada. Nada foi alterado.','ℹ️');};
 window.confirmImportBackup=function(){
@@ -11285,6 +11302,7 @@ window.confirmImportBackup=function(){
   var keep={};SENSITIVE.forEach(function(k){if(state[k]!=null)keep[k]=state[k];});
   state=parsed;
   Object.keys(keep).forEach(function(k){state[k]=keep[k];});
+  restaurarModulosLocais(pendingImportModulos); pendingImportModulos=null;
   window.state=state;
   saveState();
   try{renderAll();if(window.renderHoje)renderHoje();}catch(e){}
@@ -11329,6 +11347,8 @@ window.importBackupJson=function(event){
       SENSITIVE.forEach(function(k){delete parsed[k];});
       delete parsed.__familiaBackup;
       sanitize(parsed,0);
+      pendingImportModulos=(parsed.__familiaModulos&&typeof parsed.__familiaModulos==='object')?parsed.__familiaModulos:null;
+      delete parsed.__familiaModulos;
       showImportConfirm(parsed);
     }catch(e){toast('Arquivo de backup inválido. Nada foi alterado.','❌');}
     input.value='';
