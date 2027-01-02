@@ -10530,12 +10530,11 @@ text-decoration:none;padding:12px;margin:8px 0}
         showToast('Perfil de Administrador Liberado!', '🔓');
         
         setTimeout(() => {
+          // closeAdminPinModal zera pendingAdminCallback: guarda antes de fechar,
+          // senao o PIN correto fechava o modal sem abrir a area protegida.
+          const cb = pendingAdminCallback;
           closeAdminPinModal();
-          if (typeof pendingAdminCallback === 'function') {
-            const cb = pendingAdminCallback;
-            pendingAdminCallback = null;
-            cb();
-          }
+          if (typeof cb === 'function') cb();
         }, 300);
       } else {
         if (errorElem) {
