@@ -5112,21 +5112,6 @@ text-decoration:none;padding:12px;margin:8px 0}
       });
     }
 
-    // Modulos com chave propria (evolucao, saude, ciclo, conexoes...) entram no
-    // backup principal; antes ficavam de fora e se perdiam ao trocar de aparelho.
-    const MODULOS_LOCAIS = ['familia_vida_v1','familia_vida2_v1','familia_vida3_v1','familia_saude_v1','familia_conexoes_v1','familia_cartoes_v1','familia_ciclo_v1','familia_guias_v1','ff_modo_objetivos_v1','ff_hub_cartoes_ocultos'];
-    function coletarModulosLocais() {
-      const o = {};
-      MODULOS_LOCAIS.forEach(function (k) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) {} });
-      return o;
-    }
-    function restaurarModulosLocais(mods) {
-      if (!mods || typeof mods !== 'object' || Array.isArray(mods)) return 0;
-      let n = 0;
-      MODULOS_LOCAIS.forEach(function (k) { if (typeof mods[k] === 'string') { try { localStorage.setItem(k, mods[k]); n++; } catch (e) {} } });
-      return n;
-    }
-
     function saveState() {
       try { if (window.__familiaSanitize) __familiaSanitize(state);
         if (currentSessionUser) {
@@ -5175,101 +5160,10 @@ text-decoration:none;padding:12px;margin:8px 0}
       if (elStudies) elStudies.textContent = `${(state.studies || []).length} matérias`;
     }
 
-    // Duas abas/janelas do app no mesmo navegador: se a outra aba salvou depois
-    // da ultima leitura desta, esta junta as duas versoes antes de gravar, senao
-    // gravava a copia antiga por cima e apagava o que foi feito na outra aba.
-    // Juncao em 3 vias (base = ultimo estado visto por esta aba):
-    // item novo em qualquer aba entra; item apagado em qualquer aba sai;
-    // campo alterado nas duas: vale o desta aba.
-    (function () {
-      let baseSerial = null;
-      let baseObj = null;
-      let chaveVista = null;
-      function chaveAtual() { return currentSessionUser ? 'conta:' + currentSessionUser : 'visitante'; }
-      function lerSalvo() {
-        try {
-          if (currentSessionUser) {
-            const db = getAccountsDB();
-            return db[currentSessionUser] && db[currentSessionUser].data ? db[currentSessionUser].data : null;
-          }
-          const g = localStorage.getItem('family_app_guest_state_v5');
-          return g ? JSON.parse(g) : null;
-        } catch (e) { return null; }
-      }
-      const clone = (v) => v === undefined ? undefined : JSON.parse(JSON.stringify(v));
-      const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-      const ehObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
-      const listaComId = (v) => Array.isArray(v) && v.every(x => ehObj(x) && x.id !== undefined && x.id !== null);
-      function juntarLista(b, o, m) {
-        const id = (x) => String(x.id);
-        const bm = new Map(b.map(x => [id(x), x]));
-        const om = new Map(o.map(x => [id(x), x]));
-        const mm = new Map(m.map(x => [id(x), x]));
-        const apagado = (k) => bm.has(k) && (!om.has(k) || !mm.has(k));
-        const out = [];
-        const vistos = new Set();
-        m.forEach(x => {
-          const k = id(x); vistos.add(k);
-          if (apagado(k)) return;
-          out.push(om.has(k) ? juntar(bm.get(k), om.get(k), x) : clone(x));
-        });
-        o.forEach((x, i) => {
-          const k = id(x);
-          if (vistos.has(k) || apagado(k)) return;
-          let pos = out.length;
-          for (let j = i - 1; j >= 0; j--) { const p = out.findIndex(y => id(y) === id(o[j])); if (p >= 0) { pos = p + 1; break; } }
-          if (i === 0) pos = 0;
-          out.splice(pos, 0, clone(x));
-        });
-        return out;
-      }
-      function juntar(b, o, m) {
-        if (igual(o, b)) return clone(m);
-        if (igual(m, b) || igual(m, o)) return clone(o);
-        if (listaComId(m) && listaComId(o) && (b === undefined || listaComId(b))) return juntarLista(b || [], o, m);
-        if (ehObj(m) && ehObj(o) && (b === undefined || ehObj(b))) {
-          const out = {};
-          const chaves = new Set([...Object.keys(o), ...Object.keys(m)]);
-          chaves.forEach(k => {
-            const bb = b ? b[k] : undefined;
-            if (!(k in m)) { if (!(k in o)) return; if (b && k in b && igual(o[k], bb)) return; out[k] = clone(o[k]); return; }
-            if (!(k in o)) { if (b && k in b && igual(m[k], bb)) return; out[k] = clone(m[k]); return; }
-            out[k] = juntar(bb, o[k], m[k]);
-          });
-          return out;
-        }
-        return clone(m);
-      }
-      function marcarBase(d) { baseObj = d ? clone(d) : null; baseSerial = d ? JSON.stringify(d) : null; chaveVista = chaveAtual(); }
-      const salvarOriginal = saveState;
-      saveState = function () {
-        try {
-          if (chaveVista === chaveAtual() && baseSerial !== null) {
-            const salvo = lerSalvo();
-            if (salvo && typeof salvo === 'object' && JSON.stringify(salvo) !== baseSerial && !igual(salvo, state)) {
-              const junto = juntar(baseObj, salvo, state);
-              if (junto && typeof junto === 'object') { state = junto; window.state = state; }
-            }
-          }
-        } catch (e) { /* se a juncao falhar, salva como antes */ }
-        salvarOriginal();
-        try { marcarBase(lerSalvo()); } catch (e) {}
-      };
-      window.addEventListener('storage', function (e) {
-        if (!e.key || (e.key !== 'family_app_guest_state_v5' && e.key !== 'family_app_accounts_db_v1' && e.key !== 'family_app_current_session_email')) return;
-        if (chaveVista !== chaveAtual()) { try { marcarBase(lerSalvo()); } catch (err) {} return; }
-        const salvo = lerSalvo();
-        if (!salvo || typeof salvo !== 'object') return;
-        try {
-          const junto = baseObj ? juntar(baseObj, salvo, state) : salvo;
-          if (junto && typeof junto === 'object') { state = junto; window.state = state; }
-          baseObj = clone(salvo); baseSerial = JSON.stringify(salvo);
-          renderAll(); if (window.renderHoje) renderHoje();
-        } catch (err) {}
-      });
-      function iniciar() { try { marcarBase(lerSalvo()); } catch (e) {} }
-      if (document.readyState === 'complete') iniciar(); else window.addEventListener('load', iniciar);
-    })();
+    function __sessao() { return currentSessionUser; }
+    function __setState(d) { state = d; window.state = state; }
+    function __getState() { return state; }
+    window.__ffAbasPontes = { sessao: __sessao, setState: __setState, getState: __getState };
 
     // NAVEGAÇÃO
     function navigate(tabId, bypassPin = false) { if (tabId === 'developer') tabId = 'dashboard'; /* aba Apoio Financeiro oculta: fora de venda/nuvem pausada */ try { localStorage.setItem('family_app_last_tab', tabId); } catch(e) {}
@@ -10625,9 +10519,6 @@ text-decoration:none;padding:12px;margin:8px 0}
       }
     }
 
-    // Limite contra tentativa em massa: 5 erros seguidos bloqueiam o PIN por 30 s
-    // (dobra a cada novo bloqueio, teto de 15 min). Guardado so neste aparelho,
-    // sem o PIN; recarregar a pagina nao zera.
     const PIN_GUARD_KEY = 'family_app_pin_guard_v1';
     const PIN_MAX_FAILS = 5;
     function pinGuardRead() { try { return JSON.parse(localStorage.getItem(PIN_GUARD_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -10673,8 +10564,6 @@ text-decoration:none;padding:12px;margin:8px 0}
         showToast('Perfil de Administrador Liberado!', '🔓');
         
         setTimeout(() => {
-          // closeAdminPinModal zera pendingAdminCallback: guarda antes de fechar,
-          // senao o PIN correto fechava o modal sem abrir a area protegida.
           const cb = pendingAdminCallback;
           closeAdminPinModal();
           if (typeof cb === 'function') cb();
@@ -11275,6 +11164,18 @@ window.handlePasswordReset=async function(e){
   try{switchAuthTab('login');document.getElementById('loginEmail').value=email;}catch(err){}
 };
 
+const MODULOS_LOCAIS = ['familia_vida_v1','familia_vida2_v1','familia_vida3_v1','familia_saude_v1','familia_conexoes_v1','familia_cartoes_v1','familia_ciclo_v1','familia_guias_v1','ff_modo_objetivos_v1','ff_hub_cartoes_ocultos'];
+function coletarModulosLocais() {
+  const o = {};
+  MODULOS_LOCAIS.forEach(function (k) { try { const v = localStorage.getItem(k); if (v !== null) o[k] = v; } catch (e) {} });
+  return o;
+}
+function restaurarModulosLocais(mods) {
+  if (!mods || typeof mods !== 'object' || Array.isArray(mods)) return 0;
+  let n = 0;
+  MODULOS_LOCAIS.forEach(function (k) { if (typeof mods[k] === 'string') { try { localStorage.setItem(k, mods[k]); n++; } catch (e) {} } });
+  return n;
+}
 /* ---- Backup seguro ---- */
 var SENSITIVE=['adminPin','adminPinHash','pinVersion','plan','isProActive','customDevPixKey','googleAuth','currentAccountEmail'];
 function stripSensitive(st){var c=JSON.parse(JSON.stringify(st));SENSITIVE.forEach(function(k){delete c[k];});return c;}
@@ -13018,5 +12919,6 @@ var FamiliaHabitos = (function () {
 })();
 </script>
 
+<script src="/vendor/familia-abas.js"></script>
 </body>
 </html>
