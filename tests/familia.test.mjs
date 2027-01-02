@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (p) => fs.readFileSync(path.join(raiz, p), 'utf8');
@@ -218,6 +219,12 @@ test('regressao S23: rotulo do diario generico e dist fora do git', () => {
   assert.ok(app.includes('Diário do Bebê'), 'rotulo generico sumiu do app');
   assert.ok(!/Diário do Theo/.test(app), 'nome real voltou pro rotulo do app');
   assert.ok(ler('.gitignore').includes('\ndist/'), 'dist/ fora do .gitignore (build velho com nomes reais volta)');
+  // .gitignore nao destrackeia: dist ja commitado continua no git e suja a
+  // worktree a cada build. Guarda real: nenhum arquivo de dist trackeado.
+  if (fs.existsSync(path.join(raiz, '.git'))) {
+    const trackeados = execFileSync('git', ['ls-files', 'dist'], { cwd: raiz, encoding: 'utf8' }).trim();
+    assert.equal(trackeados, '', `dist trackeado no git (build velho volta): ${trackeados.split('\n').length} arquivo(s)`);
+  }
 });
 
 /* ---------- equilibrio 24/12: virada de dia + teto diario de XP ---------- */
@@ -463,4 +470,22 @@ test('pwa: botao Instalar some quando app ja instalado (standalone/appinstalled)
   navegador.handlers.appinstalled.forEach((fn) => fn());
   assert.equal(navegador.els.headerDeviceBtn.style.display, 'none', 'botao nao sumiu apos appinstalled');
   assert.equal(navegador.store.get('pwa_installed'), 'true', 'instalacao nao ficou marcada');
+});
+
+/* ---------- data local: depois das 21h em Salvador nao e amanha ---------- */
+test('data local: hoje usa o dia do aparelho, nao o dia UTC', () => {
+  const codigo = trecho('function localTodayISO(', 'function ffHex(');
+  const ctx = { Date, String };
+  vm.createContext(ctx);
+  vm.runInContext(codigo + '\nthis.__hoje = localTodayISO;', ctx);
+  // 23:30 no aparelho ainda e dia 1, mesmo que em UTC ja seja dia 2.
+  assert.equal(ctx.__hoje(new Date(2027, 0, 1, 23, 30)), '2027-01-01');
+  assert.equal(ctx.__hoje(new Date(2027, 11, 31, 0, 5)), '2027-12-31');
+  // Nenhum campo de data do app principal volta a nascer em UTC.
+  assert.ok(!app.includes("new Date().toISOString().split('T')[0]"),
+    'data de hoje voltou a usar toISOString (UTC)');
+  // Modulos (comida/agua/peso/pedometro/resumo) idem: so o DTSTAMP do .ics
+  // pode seguir em UTC.
+  assert.equal(app.split('toISOString().slice(0,10)').length - 1, 1,
+    'algum hoje() voltou a usar toISOString (UTC)');
 });
