@@ -27,6 +27,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json}'],
         // OG/capa sao imagem de compartilhamento (nao precisa offline) e GSAP e decorativo idle:
         globIgnores: ['**/og-image.png', '**/capa_aplicativo.png', '**/vendor/gsap.min.js'],
+        // Arquivos pedidos com ?v=... (CSS do app, icones) precisam casar com o
+        // precache sem a query; senao, offline, o app abre sem estilo.
+        ignoreURLParametersMatching: [/^v$/],
         navigateFallback: 'app.html',
         navigateFallbackDenylist: [/^\/$/, /^\/(privacidade|termos)(\.html)?$/]
       },
